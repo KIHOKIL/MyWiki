@@ -13,7 +13,7 @@
 
 | 상태 | 책 제목 | 저자 | 카테고리 | 모바일 별칭 | 누적 메모 | 독서 노트 링크 |
 | :---: | :--- | :--- | :---: | :--- | :---: | :--- |
-| 🔥 **읽는 중(기본)** | **리더의 용기 (Dare to Lead)** | 브레네 브라운 (Brené Brown) | `Future-Insight` | `리더의 용기`, `리더의용기`, `용기` | 5건 | [노트 열기](file:////home/runner/work/MyWiki/MyWiki/_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md) |
+| 🔥 **읽는 중(기본)** | **리더의 용기 (Dare to Lead)** | 브레네 브라운 (Brené Brown) | `Future-Insight` | `리더의 용기`, `리더의용기`, `용기` | 6건 | [노트 열기](file:////home/runner/work/MyWiki/MyWiki/_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md) |
 
 ## 📂 기타 보관 자료
 - [Future-Insight/팀장에게_주어진_10번의_기회_v2.pptx](file:///c:/Users/kihok/내 드라이브/MyWiki/_sources/Books/Future-Insight/팀장에게_주어진_10번의_기회_v2.pptx) — 리더십 발표 자료
