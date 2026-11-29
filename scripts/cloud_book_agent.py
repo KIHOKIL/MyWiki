@@ -755,6 +755,7 @@ def handle_issue_event(
             book=target_book,
             issue_number=issue_number,
             entry_markdown=entry_md,
+            full_note_markdown=updated_note_text,
             reg=reg,
             is_revision=False,
         )
@@ -898,6 +899,7 @@ def handle_comment_event(
             book=cur_book,
             issue_number=issue_number,
             entry_markdown=new_entry_md,
+            full_note_markdown=updated_txt,
             reg=reg,
             is_revision=True,
         )
@@ -912,6 +914,351 @@ def handle_comment_event(
 
 
 # ==============================================================================
+# Rich Full-Note Markdown -> Visually Appealing HTML Email Renderer
+# ==============================================================================
+def _format_inline_md(text: str, repo_slug: str = "KIHOKIL/MyWiki") -> str:
+    """Converts inline Markdown (bold, italic, code, links) to email-safe styled HTML."""
+    s = (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+    # Restore <br> tags used inside markdown table cells
+    s = re.sub(r"&lt;br\s*/?&gt;", "<br>", s, flags=re.IGNORECASE)
+
+    # Inline code `...`
+    s = re.sub(
+        r"`([^`]+)`",
+        r'<code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:12.5px;">\1</code>',
+        s,
+    )
+    # Bold **...**
+    s = re.sub(r"\*\*([^*]+)\*\*", r'<strong style="color:#ffffff;">\1</strong>', s)
+    # Italic *...*
+    s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r'<em style="color:#cbd5e1;">\1</em>', s)
+
+    # Markdown links [label](url) -> convert relative _raw/books/processed links to GitHub web URLs
+    def _link_repl(m: re.Match) -> str:
+        label = m.group(1)
+        url = m.group(2)
+        if "_raw/books/processed/" in url:
+            rel_idx = url.find("_raw/books/processed/")
+            rel_path = url[rel_idx:]
+            url = f"https://github.com/{repo_slug}/blob/main/{rel_path}"
+        elif url.startswith("file:///"):
+            url = f"https://github.com/{repo_slug}/blob/main/_sources/Books"
+        return f'<a href="{url}" style="color:#38bdf8;text-decoration:underline;font-weight:600;">{label}</a>'
+
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link_repl, s)
+    return s
+
+
+def render_markdown_segment_to_html(md_text: str, repo_slug: str = "KIHOKIL/MyWiki") -> str:
+    """Converts a Markdown segment (headings, tables, blockquotes, lists, 3-tier bullets) into rich inline-CSS HTML."""
+    # Strip YAML frontmatter if present at start
+    md_text = re.sub(r"\A---\s*\n.*?\n---\s*\n", "", md_text, flags=re.DOTALL)
+    # Strip any remaining raw HTML comments
+    md_text = re.sub(r"<!--.*?-->", "", md_text, flags=re.DOTALL)
+
+    lines = md_text.splitlines()
+    html_out: List[str] = []
+    i = 0
+    n = len(lines)
+
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        # Fenced code block ```...```
+        if stripped.startswith("```"):
+            lang = stripped[3:].strip()
+            code_lines = []
+            i += 1
+            while i < n and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            i += 1  # skip closing ```
+            code_escaped = (
+                "\n".join(code_lines)
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+            )
+            html_out.append(
+                f'<pre style="background:#090d16;border:1px solid #334155;color:#cbd5e1;padding:12px 14px;border-radius:8px;font-size:12px;overflow-x:auto;font-family:Consolas,monospace;margin:10px 0;">{code_escaped}</pre>'
+            )
+            continue
+
+        # Horizontal Rule ---
+        if re.match(r"^-{3,}$", stripped):
+            html_out.append('<hr style="border:none;border-top:1px solid #334155;margin:22px 0;">')
+            i += 1
+            continue
+
+        # Markdown Table | ... |
+        if stripped.startswith("|") and stripped.endswith("|"):
+            table_lines = []
+            while i < n and lines[i].strip().startswith("|"):
+                table_lines.append(lines[i].strip())
+                i += 1
+            if len(table_lines) >= 2:
+                headers = [c.strip() for c in table_lines[0].strip("|").split("|")]
+                rows = []
+                for tl in table_lines[2:]:
+                    if re.match(r"^[\|\s:-]+$", tl):
+                        continue
+                    rows.append([c.strip() for c in tl.strip("|").split("|")])
+                tbl_html = [
+                    '<div style="overflow-x:auto;margin:14px 0;">',
+                    '<table style="width:100%;border-collapse:collapse;font-size:12.5px;background:#111827;border:1px solid #334155;border-radius:8px;">',
+                    '<thead><tr style="background:#1e293b;color:#38bdf8;text-align:left;">',
+                ]
+                for h_cell in headers:
+                    tbl_html.append(
+                        f'<th style="padding:10px 12px;border-bottom:2px solid #334155;font-weight:bold;">{_format_inline_md(h_cell, repo_slug)}</th>'
+                    )
+                tbl_html.append("</tr></thead><tbody>")
+                for r_idx, r_cells in enumerate(rows):
+                    bg_row = "#111827" if r_idx % 2 == 0 else "#172033"
+                    tbl_html.append(f'<tr style="background:{bg_row};">')
+                    for c_val in r_cells:
+                        tbl_html.append(
+                            f'<td style="padding:9px 12px;border-bottom:1px solid #1e293b;color:#e2e8f0;vertical-align:top;line-height:1.5;">{_format_inline_md(c_val, repo_slug)}</td>'
+                        )
+                    tbl_html.append("</tr>")
+                tbl_html.append("</tbody></table></div>")
+                html_out.append("".join(tbl_html))
+            continue
+
+        # Blockquote > ...
+        if stripped.startswith(">"):
+            bq_lines = []
+            while i < n and lines[i].strip().startswith(">"):
+                clean_bq = re.sub(r"^>\s?", "", lines[i].strip())
+                bq_lines.append(_format_inline_md(clean_bq, repo_slug))
+                i += 1
+            html_out.append(
+                f'<blockquote style="margin:10px 0;background:rgba(56,189,248,0.08);border-left:4px solid #38bdf8;padding:12px 16px;border-radius:6px;color:#e2e8f0;font-size:13.5px;line-height:1.65;">{"<br>".join(bq_lines)}</blockquote>'
+            )
+            continue
+
+        # Headings #, ##, ###, ####
+        if stripped.startswith("# "):
+            html_out.append(
+                f'<h1 style="font-size:20px;color:#ffffff;margin:18px 0 10px;padding-bottom:8px;border-bottom:2px solid #38bdf8;">{_format_inline_md(stripped[2:], repo_slug)}</h1>'
+            )
+            i += 1
+            continue
+        if stripped.startswith("## "):
+            html_out.append(
+                f'<h2 style="font-size:17px;color:#38bdf8;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid #334155;">{_format_inline_md(stripped[3:], repo_slug)}</h2>'
+            )
+            i += 1
+            continue
+        if stripped.startswith("### "):
+            html_out.append(
+                f'<h3 style="font-size:15px;color:#fbbf24;margin:14px 0 8px;">{_format_inline_md(stripped[4:], repo_slug)}</h3>'
+            )
+            i += 1
+            continue
+        if stripped.startswith("#### "):
+            html_out.append(
+                f'<h4 style="font-size:14px;color:#a855f7;margin:12px 0 6px;">{_format_inline_md(stripped[5:], repo_slug)}</h4>'
+            )
+            i += 1
+            continue
+
+        # Special 3-Tier Reading Note Bullets (- 📖, - 🪞, - 🎯, - 💬, - 🖼️)
+        if stripped.startswith("- 📖") or stripped.startswith("- 🪞") or stripped.startswith("- 🎯") or stripped.startswith("- 💬") or stripped.startswith("- 🖼️"):
+            bullet_body = stripped[2:].strip()
+            # Collect any indented continuation lines (e.g. nested blockquotes or sub-bullets)
+            sub_lines = []
+            i += 1
+            while i < n and (lines[i].startswith("  ") or lines[i].startswith("\t")):
+                sub_s = lines[i].strip()
+                if sub_s.startswith(">"):
+                    sub_s = re.sub(r"^>\s?", "", sub_s)
+                sub_lines.append(_format_inline_md(sub_s, repo_slug))
+                i += 1
+
+            if bullet_body.startswith("📖"):
+                b_border, b_bg = "#38bdf8", "rgba(56,189,248,0.09)"
+            elif bullet_body.startswith("🪞"):
+                b_border, b_bg = "#a855f7", "rgba(168,85,247,0.09)"
+            elif bullet_body.startswith("🎯") or bullet_body.startswith("💬"):
+                b_border, b_bg = "#34d399", "rgba(52,211,153,0.09)"
+            else:
+                b_border, b_bg = "#94a3b8", "rgba(148,163,184,0.08)"
+
+            sub_html = f'<div style="margin-top:6px;padding-left:8px;color:#cbd5e1;font-size:13px;">{"<br>".join(sub_lines)}</div>' if sub_lines else ""
+            html_out.append(
+                f'<div style="background:{b_bg};border-left:3.5px solid {b_border};padding:10px 14px;border-radius:6px;margin:7px 0;font-size:13.5px;line-height:1.65;color:#f1f5f9;">{_format_inline_md(bullet_body, repo_slug)}{sub_html}</div>'
+            )
+            continue
+
+        # Standard Bullet / Numbered List
+        if stripped.startswith("- ") or stripped.startswith("* ") or re.match(r"^\d+\.\s", stripped):
+            list_items = []
+            while i < n:
+                cur_s = lines[i].strip()
+                if cur_s.startswith("- 📖") or cur_s.startswith("- 🪞") or cur_s.startswith("- 🎯") or cur_s.startswith("- 💬") or cur_s.startswith("- 🖼️"):
+                    break
+                if cur_s.startswith("- ") or cur_s.startswith("* "):
+                    list_items.append(_format_inline_md(cur_s[2:].strip(), repo_slug))
+                    i += 1
+                elif re.match(r"^\d+\.\s", cur_s):
+                    list_items.append(_format_inline_md(re.sub(r"^\d+\.\s+", "", cur_s), repo_slug))
+                    i += 1
+                elif lines[i].startswith("  ") and list_items:
+                    list_items[-1] += "<br>" + _format_inline_md(cur_s, repo_slug)
+                    i += 1
+                else:
+                    break
+            li_html = "".join(f'<li style="margin:5px 0;line-height:1.6;color:#e2e8f0;">{it}</li>' for it in list_items)
+            html_out.append(f'<ul style="margin:8px 0 12px 18px;padding:0;font-size:13.5px;">{li_html}</ul>')
+            continue
+
+        # Regular Paragraph
+        html_out.append(
+            f'<p style="margin:8px 0;font-size:13.5px;line-height:1.65;color:#cbd5e1;">{_format_inline_md(stripped, repo_slug)}</p>'
+        )
+        i += 1
+
+    return "\n".join(html_out)
+
+
+def build_full_note_email_html(
+    book: Dict[str, Any],
+    issue_number: int,
+    entry_markdown: str,
+    full_note_markdown: str,
+    reg: Dict[str, Any],
+    is_revision: bool = False,
+    repo_slug: str = "KIHOKIL/MyWiki",
+) -> str:
+    """
+    Builds a visually appealing full-note HTML email where:
+    1. Top Hero Spotlight card highlights the newly added/updated entry with a 1-click Comment Revision button.
+    2. Full Reading Note section renders the entire existing book note in rich HTML, AND visually highlights
+       the newly added/updated `issue-N` block in-context with a glowing gold/cyan border & NEW badge!
+    """
+    issue_url = f"https://github.com/{repo_slug}/issues/{issue_number}"
+    prefix = "♻️ [독서노트 댓글 수정 완료]" if is_revision else "📚 [독서노트 자동 정리 완료]"
+    badge_label = f"♻️ UPDATED · ISSUE #{issue_number}" if is_revision else f"✨ NEW ADDED · ISSUE #{issue_number}"
+
+    active = get_active_book(reg)
+    active_name = active["title"] if active else book["title"]
+    aliases_summary = ", ".join(
+        f"[{b.get('aliases', [b['title']])[0]}]➔{b['title']}" for b in reg.get("books", [])
+    )
+
+    # Render the Top Spotlight Card for the new entry
+    spotlight_inner_html = render_markdown_segment_to_html(entry_markdown, repo_slug)
+
+    # Split full_note_markdown into segments around <!-- BOOK_ENTRY_START: issue-K ... --> ... <!-- BOOK_ENTRY_END: issue-K -->
+    block_pattern = re.compile(
+        r"(<!-- BOOK_ENTRY_START: issue-(\d+)\b.*?<!-- BOOK_ENTRY_END: issue-\2 -->)",
+        flags=re.DOTALL,
+    )
+
+    full_note_parts: List[str] = []
+    last_idx = 0
+    for m in block_pattern.finditer(full_note_markdown or entry_markdown):
+        before_text = (full_note_markdown or entry_markdown)[last_idx : m.start()]
+        if before_text.strip():
+            full_note_parts.append(render_markdown_segment_to_html(before_text, repo_slug))
+
+        block_md = m.group(1)
+        block_issue_num = int(m.group(2))
+        rendered_block = render_markdown_segment_to_html(block_md, repo_slug)
+
+        if block_issue_num == issue_number:
+            # Highlight the newly added/updated block inside the full reading note timeline!
+            full_note_parts.append(
+                f"""
+                <div data-highlight="new-entry" data-issue="{block_issue_num}" style="background:linear-gradient(135deg,#1e293b 0%,#172554 100%);border:2px solid #f59e0b;border-left:6px solid #f59e0b;border-radius:12px;padding:18px;margin:20px 0;box-shadow:0 4px 18px rgba(245,158,11,0.22);">
+                  <div style="display:inline-block;background:#f59e0b;color:#0f172a;font-weight:800;font-size:11px;padding:3px 10px;border-radius:999px;letter-spacing:0.5px;margin-bottom:8px;">
+                    🌟 {badge_label} (전체 독서 노트에 새로 반영된 하이라이트)
+                  </div>
+                  {rendered_block}
+                </div>
+                """
+            )
+        else:
+            full_note_parts.append(
+                f"""
+                <div data-highlight="existing-entry" data-issue="{block_issue_num}" style="background:#131c2e;border:1px solid #334155;border-left:4px solid #38bdf8;border-radius:10px;padding:16px;margin:14px 0;">
+                  {rendered_block}
+                </div>
+                """
+            )
+        last_idx = m.end()
+
+    tail_text = (full_note_markdown or entry_markdown)[last_idx:]
+    if tail_text.strip():
+        full_note_parts.append(render_markdown_segment_to_html(tail_text, repo_slug))
+
+    full_note_rendered_html = "\n".join(full_note_parts)
+
+    html_body = f"""
+    <div style="font-family:'Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;max-width:760px;margin:0 auto;background:#090d16;color:#f8fafc;padding:24px;border-radius:16px;border:1px solid #1e293b;">
+      <!-- Top Header Banner -->
+      <div style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);padding:22px 24px;border-radius:14px;border:1px solid #334155;margin-bottom:22px;">
+        <div style="font-size:11.5px;color:#38bdf8;font-weight:bold;letter-spacing:1.2px;">
+          MYWIKI 2ND BRAIN · {book.get('category', 'Future-Insight').upper()} READING NOTE
+        </div>
+        <h1 style="margin:8px 0 6px;color:#ffffff;font-size:22px;line-height:1.35;">{prefix} 《{book['title']}》</h1>
+        <div style="color:#94a3b8;font-size:13px;">
+          저자: <b style="color:#e2e8f0;">{book.get('author', '미상')}</b> &nbsp;|&nbsp;
+          누적 하이라이트: <b style="color:#38bdf8;">{book.get('quote_count', 1)}건</b> &nbsp;|&nbsp;
+          파일: <code style="color:#cbd5e1;">{book['note_path']}</code>
+        </div>
+      </div>
+
+      <!-- Section 1: New Highlight Spotlight Card -->
+      <div style="background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);border:2px solid #38bdf8;border-left:6px solid #f59e0b;padding:20px;border-radius:14px;margin-bottom:24px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <span style="display:inline-block;background:#f59e0b;color:#090d16;font-weight:800;font-size:11.5px;padding:4px 12px;border-radius:999px;">
+            {badge_label} · 이번에 추가된 내용 요약
+          </span>
+        </div>
+        {spotlight_inner_html}
+        <div style="margin-top:18px;text-align:center;">
+          <a href="{issue_url}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:bold;font-size:13.5px;">
+            ✏️ 댓글로 이 항목 수정/보완 지시하기 (GitHub Issue #{issue_number} 열기)
+          </a>
+        </div>
+      </div>
+
+      <!-- Section 2: Full Reading Note with In-Context Highlight -->
+      <div style="background:#0f172a;border:1px solid #334155;border-radius:14px;padding:22px 24px;margin-bottom:22px;">
+        <div style="font-size:12px;color:#f59e0b;font-weight:bold;letter-spacing:0.8px;margin-bottom:4px;">
+          📖 FULL READING NOTE VIEW (전체 독서 노트 맥락 보기)
+        </div>
+        <p style="margin:0 0 16px;color:#94a3b8;font-size:12.5px;">
+          기존에 작성된 《{book['title']}》 전체 독서 노트와 하이라이트 타임라인입니다. 방금 추가된 항목은 하단에 <b style="color:#f59e0b;">금색 하이라이트 박스(🌟 {badge_label})</b>로 표시되어 있습니다.
+        </p>
+        <hr style="border:none;border-top:1px solid #334155;margin-bottom:18px;">
+        {full_note_rendered_html}
+      </div>
+
+      <!-- Footer: Multi-Book Mini Cheatsheet -->
+      <div style="font-size:12px;color:#94a3b8;line-height:1.65;background:#111827;padding:16px;border-radius:10px;border:1px solid #1e293b;">
+        <b style="color:#e2e8f0;">📌 [모바일 다중 도서 미니 치트시트]</b><br>
+        • <b>현재 기본 책(Active Book):</b> 《{active_name}》 (이슈 제목 <code>[독서]</code>만 적으면 이 책에 자동 기록)<br>
+        • <b>등록된 책 별칭:</b> {aliases_summary}<br>
+        • <b>다른 책으로 이 기록 옮기기:</b> 위 수정 버튼 클릭 후 댓글에 <code>책 변경: [새책제목]</code> 입력
+      </div>
+    </div>
+    """
+    return html_body
+
+
+# ==============================================================================
 # HTML Email Report Sender (REQ-03 & REQ-05-A Footer Cheatsheet)
 # ==============================================================================
 def send_html_email_report(
@@ -919,6 +1266,7 @@ def send_html_email_report(
     issue_number: int,
     entry_markdown: str,
     reg: Dict[str, Any],
+    full_note_markdown: str = "",
     is_revision: bool = False,
 ):
     sender = os.environ.get("EMAIL_SENDER")
@@ -930,48 +1278,25 @@ def send_html_email_report(
         print("[INFO] Email credentials not set in environment; skipping email send.")
         return
 
-    issue_url = f"https://github.com/{repo_slug}/issues/{issue_number}"
     prefix = "♻️ [독서노트 댓글 수정 완료]" if is_revision else "📚 [독서노트 자동 정리 완료]"
     subject = f"{prefix} 《{book['title']}》 (Issue #{issue_number})"
 
-    active = get_active_book(reg)
-    active_name = active["title"] if active else book["title"]
-    aliases_summary = ", ".join(
-        f"[{b.get('aliases', [b['title']])[0]}]➔{b['title']}" for b in reg.get("books", [])
-    )
+    if not full_note_markdown:
+        note_p = DEFAULT_VAULT_ROOT / book["note_path"]
+        if note_p.exists():
+            full_note_markdown = note_p.read_text(encoding="utf-8")
+        else:
+            full_note_markdown = entry_markdown
 
-    escaped_md = (
-        entry_markdown.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace("\n", "<br>")
+    html_body = build_full_note_email_html(
+        book=book,
+        issue_number=issue_number,
+        entry_markdown=entry_markdown,
+        full_note_markdown=full_note_markdown,
+        reg=reg,
+        is_revision=is_revision,
+        repo_slug=repo_slug,
     )
-
-    html_body = f"""
-    <div style="font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;max-width:680px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:28px;border-radius:16px;">
-      <div style="font-size:12px;color:#38bdf8;font-weight:bold;letter-spacing:1px;">MYWIKI MULTI-BOOK AUTOMATION · {book.get('category', 'Future-Insight').upper()}</div>
-      <h2 style="margin:8px 0 16px;color:#ffffff;">{prefix} 《{book['title']}》</h2>
-      <p style="color:#94a3b8;font-size:13.5px;margin-bottom:20px;">
-        위키 독서 노트(<code>{book['note_path']}</code>)에 아래 내용이 <b>100% 자동 반영</b>되었습니다.<br>
-        내용이 마음에 드시면 별도 승인 없이 바로 닫으셔도 되며, 수정/추가하고 싶은 내용이 있을 때만 아래 버튼을 눌러 댓글을 남겨주세요.
-      </p>
-      <div style="background:#1e293b;border-left:4px solid #38bdf8;padding:18px;border-radius:10px;font-size:14px;line-height:1.7;color:#e2e8f0;">
-        {escaped_md}
-      </div>
-      <div style="margin-top:24px;text-align:center;">
-        <a href="{issue_url}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold;font-size:14px;">
-          ✏️ 댓글로 수정/보완 지시하기 (GitHub Issue #{issue_number} 열기)
-        </a>
-      </div>
-      <hr style="border:none;border-top:1px solid #334155;margin:26px 0 16px;">
-      <div style="font-size:12px;color:#94a3b8;line-height:1.6;background:#090d16;padding:14px;border-radius:8px;">
-        <b>📌 [모바일 다중 도서 미니 치트시트]</b><br>
-        • <b>현재 기본 책(Active Book):</b> 《{active_name}》 (이슈 제목 <code>[독서]</code>만 적으면 이 책에 기록)<br>
-        • <b>등록된 책 별칭:</b> {aliases_summary}<br>
-        • <b>다른 책으로 이 기록 옮기기:</b> 위 버튼 클릭 후 댓글에 <code>책 변경: [새책제목]</code> 입력
-      </div>
-    </div>
-    """
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject

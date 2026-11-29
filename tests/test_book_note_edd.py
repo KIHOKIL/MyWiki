@@ -549,6 +549,35 @@ class BookNoteEDDSuite:
                 "Removed issue-102 from '리더의 용기' and migrated cleanly to '돈의 심리학'.",
             )
 
+            # TC-EMAIL-01: Full Reading Note Visually Appealing HTML & New Entry In-Context Highlight
+            reg_final = agent.load_registry(sandbox)
+            dare_book_obj = agent.find_book(reg_final, "리더의 용기")
+            email_html = agent.build_full_note_email_html(
+                book=dare_book_obj,
+                issue_number=101,
+                entry_markdown=res_rev["entry_markdown"],
+                full_note_markdown=dare_after_move,
+                reg=reg_final,
+                is_revision=True,
+            )
+            email01_ok = (
+                'data-highlight="new-entry" data-issue="101"' in email_html
+                and "FULL READING NOTE VIEW" in email_html
+                and "<table" in email_html
+                and "<blockquote" in email_html
+                and "BRAVING" in email_html
+                and "파트장 주간 회의에서 Paint Done 체크리스트 배포" in email_html
+                and "<!-- BOOK_ENTRY_START" not in email_html
+            )
+            self._record(
+                "TC-EMAIL-01",
+                "Email UX & Highlight",
+                "전체 독서 노트(표/인용구/기존 기록) HTML 렌더링 및 신규 추가 항목(issue-101) 인컨텍스트 하이라이트 검증",
+                "pass" if email01_ok else "fail",
+                1.0 if email01_ok else 0.0,
+                "Full note rendered with styled tables/blockquotes and glowing new-entry highlight box.",
+            )
+
             # Stage 2 Overall Rubric Summary
             eval_rev = RubricEvaluator.evaluate_entry(
                 res_rev["entry_markdown"],
