@@ -585,7 +585,7 @@ def format_entry_block(
     all_imgs = archived_image_rels or ([archived_image_rel] if archived_image_rel else [])
     if all_imgs:
         links = [
-            f"[📸 {Path(rel).name} ({page or '원본'} 보기)](file:///{(vault_root / rel).as_posix()})"
+            f"[📸 {Path(rel).name} ({page or '원본'} 보기)](../../../{rel})"
             for rel in all_imgs
         ]
         lines.append(f"- 🖼️ **원본 페이지 사진:** {' · '.join(links)}")
