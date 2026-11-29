@@ -384,6 +384,23 @@ class BookNoteEDDSuite:
                 "Both '리더의 용기' and '돈의 심리학' are dynamically listed in ISSUE_TEMPLATE/book_note.md.",
             )
 
+            # TC-ROUTE-05: HTML Template Comment Stripping & Gemini Model Fallback Chain Check
+            stripped_tpl = agent.strip_template_comments(tpl_text)
+            r05_ok = (
+                "장르: Tech" not in stripped_tpl
+                and "돈의 심리학" not in stripped_tpl
+                and agent.GEMINI_MODEL_CANDIDATES[0] == "gemini-3.8-flash"
+                and "gemini-3.5-flash" in agent.GEMINI_MODEL_CANDIDATES
+            )
+            self._record(
+                "TC-ROUTE-05",
+                "Routing & Vision",
+                "이슈 템플릿 HTML 주석 보일러플레이트 오염 제거 및 Gemini 3.8/3.5 멀티모델 폴백 체인 검증",
+                "pass" if r05_ok else "fail",
+                1.0 if r05_ok else 0.0,
+                f"Template HTML comments cleanly stripped; primary models={agent.GEMINI_MODEL_CANDIDATES[:2]}",
+            )
+
             # ==================================================================
             # GROUP C: GENRE LENS ISOLATION & COMMENT REVISION LOOP
             # ==================================================================
@@ -583,3 +600,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

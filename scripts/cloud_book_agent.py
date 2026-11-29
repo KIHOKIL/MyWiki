@@ -30,6 +30,72 @@ from PIL import Image, ImageOps
 
 DEFAULT_VAULT_ROOT = Path(__file__).resolve().parent.parent
 
+GEMINI_MODEL_CANDIDATES = [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
+    "gemini-3.8-pro",
+    "gemini-3.5-pro",
+    "gemini-2.5-flash",
+]
+
+
+def strip_template_comments(text: str) -> str:
+    """Removes <!-- ... --> HTML guide comments and template boilerplate from issue body."""
+    if not text:
+        return ""
+    cleaned = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+    cleaned = cleaned.replace("📷 아래에 책 페이지 사진(또는 표지 사진)을 첨부하고, 덧붙일 생각이 있다면 자유롭게 적어주세요:", "")
+    return cleaned.strip()
+
+
+def call_gemini_json(client: Any, contents: List[Any]) -> Dict[str, Any]:
+    """Calls Gemini with automatic model version fallback (3.8-flash -> 3.5-flash -> dynamic list)."""
+    last_err = None
+    for model_name in GEMINI_MODEL_CANDIDATES:
+        try:
+            print(f"[Gemini] Trying model: {model_name} ...")
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=contents,
+                config={"response_mime_type": "application/json"},
+            )
+            raw_text = (resp.text or "").strip()
+            if raw_text.startswith("```json"):
+                raw_text = raw_text[7:]
+            if raw_text.startswith("```"):
+                raw_text = raw_text[3:]
+            if raw_text.endswith("```"):
+                raw_text = raw_text[:-3]
+            start_i = raw_text.find("{")
+            end_i = raw_text.rfind("}")
+            if start_i != -1 and end_i != -1:
+                raw_text = raw_text[start_i : end_i + 1]
+            data = json.loads(raw_text)
+            print(f"[Gemini] Success with model: {model_name}")
+            return data
+        except Exception as e:
+            print(f"[WARN] Model {model_name} failed: {e}")
+            last_err = e
+
+    # Dynamic model fallback if all candidate names change in future
+    try:
+        for m in client.models.list():
+            m_name = getattr(m, "name", "")
+            if "gemini" in m_name and "flash" in m_name:
+                try:
+                    print(f"[Gemini] Trying dynamically discovered model: {m_name}")
+                    resp = client.models.generate_content(
+                        model=m_name,
+                        contents=contents,
+                        config={"response_mime_type": "application/json"},
+                    )
+                    return json.loads(resp.text.strip())
+                except Exception:
+                    continue
+    except Exception:
+        pass
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
+
 # ==============================================================================
 # 4-Genre Reflection Lens Configurations (REQ-06: Genre Lens Isolation)
 # ==============================================================================
@@ -343,6 +409,7 @@ def process_and_archive_image(
     issue_number: int,
     page_hint: str = "",
     vault_root: Path = DEFAULT_VAULT_ROOT,
+    img_index: int = 0,
 ) -> Path:
     """
     Auto-rotates landscape photos (width > height) upright (-90 deg) and archives to
@@ -353,7 +420,8 @@ def process_and_archive_image(
 
     today_str = datetime.date.today().strftime("%Y%m%d")
     page_clean = re.sub(r"[^a-zA-Z0-9_-]", "", page_hint.replace(".", "")) if page_hint else "page"
-    dst_path = dst_dir / f"{today_str}_issue{issue_number}_{page_clean}.jpg"
+    idx_suffix = f"_img{img_index}" if img_index > 0 else ""
+    dst_path = dst_dir / f"{today_str}_issue{issue_number}{idx_suffix}_{page_clean}.jpg"
 
     img = Image.open(image_path)
     img = ImageOps.exif_transpose(img)
@@ -407,8 +475,9 @@ def analyze_image_with_gemini(
     active_book: Optional[Dict[str, Any]],
     category_hint: str = "",
 ) -> Dict[str, Any]:
-    """Calls Gemini 2.5 Flash Vision to extract page, quote, book cover info, and 3-tier reflection."""
+    """Calls Gemini Vision (3.8-flash / 3.5-flash) to extract page, quote, book cover info, and 3-tier reflection."""
     api_key = os.environ.get("GEMINI_API_KEY", "")
+    clean_body = strip_template_comments(issue_body)
     active_title = active_book["title"] if active_book else "리더의 용기"
     active_cat = category_hint or (active_book.get("category", "Future-Insight") if active_book else "Future-Insight")
     genre_cfg = GENRE_CONFIGS.get(active_cat, GENRE_CONFIGS["Future-Insight"])
@@ -421,7 +490,7 @@ def analyze_image_with_gemini(
             "detected_author": "",
             "detected_category": active_cat,
             "page": "p.-",
-            "quote": issue_body.strip() or "촬영된 페이지 문구",
+            "quote": clean_body or "촬영된 페이지 문구",
             "reflection": f"{active_cat} 관점의 인사이트 정리",
             "action": "실무 적용 액션 아이템",
         }
@@ -432,11 +501,11 @@ def analyze_image_with_gemini(
     prompt = f"""당신은 사용자의 다중 도서 독서 노트를 정밀하게 정리하는 Vision 큐레이터입니다.
 현재 기본 독서 중인 책(Active Book): 《{active_title}》 (기본 카테고리: {active_cat})
 이슈 제목: {issue_title}
-사용자 추가 메모: {issue_body}
+사용자 추가 메모: {clean_body}
 
 [작업 지침]
 1. 첨부된 사진 중 '책 표지(Book Cover)'가 있거나 페이지 상·하단 헤더에 《{active_title}》가 아닌 다른 책 제목이 명확히 보이면 `is_cover: true`로 표시하고 `detected_book_title`, `detected_author`, `detected_category`(`Future-Insight`, `Tech`, `FinTech`, `Novels` 중 택1)를 추출하세요.
-2. 본문 페이지 사진에서 페이지 번호(`page`, 예: 'p.153')와 핵심 문구(`quote` - 특히 밑줄, 형광펜, 박스 표, 또는 손가락이 가리키는 문단 원문 그대로)를 빠짐없이 발췌하세요.
+2. 본문 페이지 사진(여러 장이면 모든 사진의 내용 통합)에서 페이지 번호(`page`, 예: 'p.153' 또는 'p.154~155')와 핵심 문구(`quote` - 특히 밑줄, 형광펜, 박스 표, 또는 손가락이 가리키는 문단 원문 그대로)를 빠짐없이 발췌하세요.
 3. 해당 책의 장르 렌즈 지침을 엄격히 준수하여 `reflection`과 `action`을 작성하세요:
    - 장르 지침: {genre_cfg['system_lens']}
 
@@ -457,12 +526,7 @@ def analyze_image_with_gemini(
         if p.exists():
             contents.append(Image.open(p))
 
-    resp = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=contents,
-        config={"response_mime_type": "application/json"},
-    )
-    return json.loads(resp.text)
+    return call_gemini_json(client, contents)
 
 
 def format_entry_block(
@@ -473,6 +537,7 @@ def format_entry_block(
     reflection: str,
     action: str,
     archived_image_rel: str = "",
+    archived_image_rels: Optional[List[str]] = None,
     vault_root: Path = DEFAULT_VAULT_ROOT,
 ) -> str:
     cat = book.get("category", "Future-Insight")
@@ -486,9 +551,13 @@ def format_entry_block(
         f"<!-- BOOK_ENTRY_START: issue-{issue_number} | book: {book['id']} -->",
         f"### 📌 [{today_str}{page_str} · Issue #{issue_number}] \"{short_title}\"",
     ]
-    if archived_image_rel:
-        img_url = f"file:///{(vault_root / archived_image_rel).as_posix()}"
-        lines.append(f"- 🖼️ **원본 페이지 사진:** [📸 {Path(archived_image_rel).name} ({page or '원본'} 보기)]({img_url})")
+    all_imgs = archived_image_rels or ([archived_image_rel] if archived_image_rel else [])
+    if all_imgs:
+        links = [
+            f"[📸 {Path(rel).name} ({page or '원본'} 보기)](file:///{(vault_root / rel).as_posix()})"
+            for rel in all_imgs
+        ]
+        lines.append(f"- 🖼️ **원본 페이지 사진:** {' · '.join(links)}")
 
     lines.extend([
         f"- {g_cfg['quote_header']} \"{quote}\"",
@@ -513,8 +582,9 @@ def resolve_or_create_book(
     # Extract explicit book hint from issue title: "[독서] 책이름"
     title_hint = re.sub(r"^\[(독서|독서노트|책|book|reading)\]\s*", "", (issue_title or "").strip(), flags=re.IGNORECASE).strip()
 
-    # Check explicit category hint in issue body ("장르: Tech" or "카테고리: FinTech")
-    cat_m = re.search(r"(?:장르|카테고리|category)\s*[:：]\s*([A-Za-z-]+)", issue_body or "", flags=re.IGNORECASE)
+    # Strip HTML comment guide before checking category hint!
+    clean_body = strip_template_comments(issue_body or "")
+    cat_m = re.search(r"(?:장르|카테고리|category)\s*[:：]\s*([A-Za-z-]+)", clean_body, flags=re.IGNORECASE)
     body_cat_hint = cat_m.group(1).strip() if cat_m else ""
 
     # Tier 1: Title Hint
@@ -541,7 +611,7 @@ def resolve_or_create_book(
         cat = normalize_category(
             body_cat_hint or vision_data.get("detected_category", ""),
             final_title,
-            issue_body,
+            clean_body,
         )
         book_id = slugify(final_title)
         short_alias = re.sub(r"\([^)]*\)", "", final_title).strip()
@@ -572,7 +642,7 @@ def resolve_or_create_book(
         return active
 
     # Ultimate fallback if registry was empty
-    return resolve_or_create_book(reg, "[독서] 리더의 용기", issue_body, vision_data, vault_root)
+    return resolve_or_create_book(reg, "[독서] 리더의 용기", clean_body, vision_data, vault_root)
 
 
 def upsert_entry_in_note(note_path: Path, issue_number: int, entry_block: str) -> Tuple[str, bool]:
@@ -615,9 +685,10 @@ def handle_issue_event(
     target_book = resolve_or_create_book(reg, issue_title, issue_body, vision_data, vault_root)
     note_abs = ensure_book_note_exists(target_book, vault_root)
 
-    archived_rel = ""
+    archived_rels: List[str] = []
     if image_paths:
-        for img_p in image_paths:
+        total_imgs = len([p for p in image_paths if p.exists()])
+        for idx, img_p in enumerate(image_paths, 1):
             if img_p.exists():
                 arch_p = process_and_archive_image(
                     image_path=img_p,
@@ -625,8 +696,9 @@ def handle_issue_event(
                     issue_number=issue_number,
                     page_hint=vision_data.get("page", ""),
                     vault_root=vault_root,
+                    img_index=idx if total_imgs > 1 else 0,
                 )
-                archived_rel = arch_p.relative_to(vault_root).as_posix()
+                archived_rels.append(arch_p.relative_to(vault_root).as_posix())
 
     entry_md = format_entry_block(
         issue_number=issue_number,
@@ -635,7 +707,7 @@ def handle_issue_event(
         quote=vision_data.get("quote", ""),
         reflection=vision_data.get("reflection", ""),
         action=vision_data.get("action", ""),
-        archived_image_rel=archived_rel,
+        archived_image_rels=archived_rels,
         vault_root=vault_root,
     )
 
@@ -763,12 +835,7 @@ def handle_comment_event(
 
 [사용자 수정 지시 댓글]
 {comment_body}"""
-            resp = client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=[prompt],
-                config={"response_mime_type": "application/json"},
-            )
-            rev_data = json.loads(resp.text)
+            rev_data = call_gemini_json(client, [prompt])
         else:
             rev_data = {
                 "page": "p.-",
