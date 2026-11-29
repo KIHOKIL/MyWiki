@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ko" class="theme-dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이해가 병목이다 — into × visualize Interactive Lecture Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script>Chart.defaults.animation = false;</script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { interpolate-size: allow-keywords; }
+
+    /* ===== THEMES (visualize skill mandatory class-based custom properties) ===== */
+    html.theme-dark {
+      --bg: #0A0A0A; --surface: #141414; --surface-hover: #1F1F23;
+      --border: rgba(255,255,255,0.08);
+      --text: #EDEDED; --text-secondary: #94A3B8;
+      --accent: #38BDF8; --accent-secondary: #8B5CF6;
+      --positive: #10B981; --negative: #F43F5E; --warning: #F59E0B;
+    }
+    html.theme-light {
+      --bg: #FAFAF9; --surface: #FFFFFF; --surface-hover: #F1F5F9;
+      --border: rgba(0,0,0,0.09);
+      --text: #0F172A; --text-secondary: #64748B;
+      --accent: #2563EB; --accent-secondary: #7C3AED;
+      --positive: #059669; --negative: #E11D48; --warning: #D97706;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.01em;
+      transition: background 0.3s, color 0.3s;
+      scrollbar-gutter: stable;
+    }
+    @media (max-width: 375px) { body { overflow-x: hidden; } }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+    h1 { font-size: clamp(2.5rem, 5vw, 3.25rem); font-weight: 800; }
+    h2 { font-size: clamp(2rem, 3.5vw, 2.35rem); font-weight: 700; margin-bottom: 12px; }
+    h3 { font-size: 1.5rem; font-weight: 600; }
+    body, p, li, td, th, span, label { font-size: 1rem; font-weight: 400; color: var(--text); }
+    .text-secondary { color: var(--text-secondary); }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+    section {
+      margin-bottom: 64px;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 0 0 1px var(--border), 0 10px 24px rgba(0,0,0,0.12);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate { animation: fadeInUp 0.55s ease-out both; }
+    .animate.delay-1 { animation-delay: 0.1s; }
+    .animate.delay-2 { animation-delay: 0.2s; }
+    .animate.delay-3 { animation-delay: 0.3s; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media print {
+      body { background: white !important; color: black !important; }
+      .viz-menu, .control-bar { display: none !important; }
+      .card { break-inside: avoid; border: 1px solid #ccc; box-shadow: none; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+
+    /* ===== UTILITY MENU (visualize mandatory) ===== */
+    .viz-menu { position: fixed; top: 16px; right: 16px; z-index: 9999; }
+    .viz-menu-toggle {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      backdrop-filter: blur(12px); transition: all 0.2s;
+    }
+    .viz-menu-toggle:hover { background: var(--surface-hover); }
+    .viz-menu-dropdown {
+      position: absolute; top: 52px; right: 0; min-width: 210px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px;
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: all 0.2s; backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+    .viz-menu-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0); }
+    .viz-menu-dropdown button {
+      width: 100%; padding: 10px 14px; border: none; border-radius: 8px;
+      background: transparent; color: var(--text); font-size: 14px;
+      font-family: inherit; cursor: pointer; text-align: left;
+      display: flex; align-items: center; gap: 10px; transition: background 0.15s;
+    }
+    .viz-menu-dropdown button:hover { background: var(--surface-hover); }
+
+    .skip-to-content {
+      position: absolute; top: -40px; left: 6px; background: var(--accent);
+      color: white; padding: 8px 12px; text-decoration: none;
+      border-radius: 4px; opacity: 0; pointer-events: none;
+      transition: all 0.2s; z-index: 10000;
+    }
+    .skip-to-content:focus { top: 6px; opacity: 1; pointer-events: auto; }
+
+    /* ===== STICKY CONTROL BAR (into Depth & Tone Live Switcher) ===== */
+    .control-bar {
+      position: sticky; top: 14px; z-index: 900;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 40px;
+      display: flex; flex-wrap: wrap; gap: 16px;
+      align-items: center; justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .control-group {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .control-label {
+      font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px;
+    }
+    .pill-btn {
+      padding: 7px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+      border: 1px solid var(--border); background: transparent; color: var(--text-secondary);
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .pill-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .pill-btn.active {
+      background: var(--accent); color: #090D16; border-color: var(--accent); font-weight: 700;
+    }
+    .pill-btn.tone-active {
+      background: var(--accent-secondary); color: #FFFFFF; border-color: var(--accent-secondary); font-weight: 700;
+    }
+
+    /* ===== DEPTH VISIBILITY CLASSES (into 3-level progressive disclosure) ===== */
+    .depth-2, .depth-3 { display: none; }
+    body.show-depth-2 .depth-2 { display: block; animation: fadeInUp 0.35s ease-out both; }
+    body.show-depth-3 .depth-2,
+    body.show-depth-3 .depth-3 { display: block; animation: fadeInUp 0.35s ease-out both; }
+
+    /* ===== HERO & KPI GRID ===== */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(56,189,248,0.12) 0%, rgba(139,92,246,0.12) 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+      background: rgba(56,189,248,0.15); color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .stat-num {
+      font-size: 2.35rem; font-weight: 800; line-height: 1.1; margin: 8px 0 6px;
+    }
+
+    /* ===== INTERACTIVE 5-BOX PIPELINE (into rule: 1 diagram, ~5 boxes, labeled arrows) ===== */
+    .pipeline-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .pipe-node {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+    .pipe-node:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .pipe-node.active-node {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.22);
+      background: var(--surface-hover);
+    }
+    .pipe-step-num {
+      font-size: 0.78rem; font-weight: 800; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .pipe-title {
+      font-size: 1.12rem; font-weight: 700; margin: 6px 0 8px;
+    }
+    .pipe-arrow-label {
+      display: inline-block; margin-top: 10px; padding: 3px 9px;
+      border-radius: 6px; font-size: 0.78rem;
+      background: rgba(139,92,246,0.14); color: var(--accent-secondary);
+      font-weight: 600;
+    }
+    .inspector-box {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    /* ===== 12 FORMATS EXPLORER ===== */
+    .format-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+    }
+    .format-tab {
+      padding: 8px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-secondary); cursor: pointer; transition: all 0.18s;
+      font-family: inherit;
+    }
+    .format-tab:hover { color: var(--text); border-color: var(--accent); }
+    .format-tab.active {
+      background: var(--accent); color: #090D16; border-color: var(--accent); font-weight: 800;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .tier-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .tier-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 6px;
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 12px;
+    }
+
+    /* ===== 15 SKILLS CATALOG & FILTER ===== */
+    .search-bar {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1; min-width: 240px; padding: 11px 16px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-size: 0.95rem; font-family: inherit;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .skill-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cmd-box {
+      margin-top: 14px; padding: 10px 12px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      font-family: Consolas, Monaco, monospace; font-size: 0.82rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .copy-btn {
+      padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--accent); font-size: 0.78rem;
+      font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--accent); color: #090D16; }
+
+    /* ===== INTO QUIZ ENGINE ===== */
+    .quiz-card {
+      margin-bottom: 20px;
+    }
+    .quiz-opt {
+      display: block; width: 100%; text-align: left;
+      padding: 12px 16px; margin: 8px 0; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; font-family: inherit; font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .quiz-opt.selected { border-color: var(--accent); background: rgba(56,189,248,0.14); font-weight: 600; }
+    .conf-group {
+      display: flex; gap: 10px; margin-top: 10px; align-items: center;
+    }
+    .feedback-box {
+      margin-top: 14px; padding: 16px; border-radius: 10px;
+      border-left: 4px solid var(--positive); background: var(--bg);
+      display: none;
+    }
+
+    table.data-table {
+      width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem;
+    }
+    table.data-table th, table.data-table td {
+      padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+    }
+    table.data-table th {
+      background: var(--surface-hover); color: var(--accent); font-weight: 700;
+    }
+  </style>
+</head>
+<body class="show-depth-2">
+  <a href="#main-content" class="skip-to-content">본문으로 건너뛰기</a>
+
+  <!-- MANDATORY VISUALIZE UTILITY MENU -->
+  <div class="viz-menu">
+    <button class="viz-menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/>
+      </svg>
+    </button>
+    <div class="viz-menu-dropdown" id="vizMenuDropdown">
+      <button onclick="cycleTheme()"><span id="themeIcon">🌙</span><span id="themeLabel">Dark</span></button>
+      <button onclick="downloadImage()"><span>📥</span><span>Download PNG</span></button>
+      <button onclick="window.print()"><span>🖨️</span><span>Print / PDF</span></button>
+    </div>
+  </div>
+
+  <main id="main-content" class="container" role="main">
+
+    <!-- STICKY INTERACTIVE CONTROL BAR: into 3-Level Depth + Tone Switcher -->
+    <div class="control-bar animate">
+      <div class="control-group">
+        <span class="control-label">🎚️ into 설명 깊이 (Depth):</span>
+        <button class="pill-btn" id="btnDepth1" onclick="setDepth(1)">1단계: 간단히 (핵심만)</button>
+        <button class="pill-btn active" id="btnDepth2" onclick="setDepth(2)">2단계: 자세히 (+코드지도·조건)</button>
+        <button class="pill-btn" id="btnDepth3" onclick="setDepth(3)">3단계: 아주 자세히 (+파일:줄·한계·검증)</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">🗣️ 말투 변환 (Tone):</span>
+        <button class="pill-btn tone-active" id="btnToneStd" onclick="setTone('std')">기본 테크리드 말투</button>
+        <button class="pill-btn" id="btnToneEli5" onclick="setTone('eli5')">🧒 ELI5 (5살 비유)</button>
+        <button class="pill-btn" id="btnToneSte" onclick="setTone('ste')">✈️ ASD-STE100 (항공 표준어)</button>
+      </div>
+    </div>
+
+    <!-- SECTION 1: HERO & TONE-ADAPTIVE SUMMARY -->
+    <section id="sec-hero" class="animate delay-1">
+      <div class="hero-card">
+        <span class="badge">AI 시대의 병목 1편 · 실밸개발자(메타 시니어 엔지니어 하재상) × into &amp; visualize 스킬 적용</span>
+        <h1>이해가 병목이다: AI 답을 내 것으로 만드는 법</h1>
+        <p id="heroToneText" style="font-size:1.15rem; margin-top:16px; color:var(--text);">
+          <strong>[기본 말투]</strong> "생각(코드 작성)은 에이전트에게 외주를 맡겨도, 이해는 절대 외주를 맡길 수 없습니다."
+          에이전트가 쏟아내는 수천 줄의 비정형 답변과 생소한 코드베이스·설계 문서·논문을 가장 빠르게 흡수하기 위해
+          <strong>① 말투 제어(ELI5 · ASD-STE100)</strong>, <strong>② 고정된 설명 뼈대(into 스킬 12개 포맷 × 3단계 깊이)</strong>,
+          <strong>③ 인터랙티브 시각화 및 퀴즈(visualize 스킬)</strong>를 결합하는 엔지니어링 학습 시스템입니다.
+        </p>
+        <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px;">
+          <span style="font-size:0.85rem; color:var(--text-secondary);">💡 상단 바에서 <strong>[🧒 ELI5]</strong> 또는 <strong>[✈️ ASD-STE100]</strong> 버튼을 눌러 위 요약문과 아래 아키텍처 설명이 실시간으로 바뀌는 것을 직접 체험해 보세요!</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="text-secondary" style="font-size:0.85rem;font-weight:700;">INTO SKILL TEMPLATES</div>
+          <div class="stat-num" style="color:var(--accent);" data-count="12" data-suffix="개 포맷">12개 포맷</div>
+          <p class="text-secondary" style="font-size:0.9rem;">PR, 저장소, 설계문서, 논문, 개념, 영상, 스킬, 커리큘럼 등 자료별 최적 이해 순서 고정</p>
+        </div>
+        <div class="card">
+          <div class="text-secondary" style="font-size:0.85rem;font-weight:700;">PROGRESSIVE DISCLOSURE</div>
+          <div class="stat-num" style="color:var(--text);" data-count="3" data-suffix="단계 깊이">3단계 깊이</div>
+          <p class="text-secondary" style="font-size:0.9rem;">간단히(기본 5칸) ➔ 자세히(코드 지도·비교표) ➔ 아주 자세히(파일:줄·재현·채점표)</p>
+        </div>
+        <div class="card">
+          <div class="text-secondary" style="font-size:0.85rem;font-weight:700;">PSTACK PLAYBOOKS DEMO</div>
+          <div class="stat-num" style="color:var(--text);" data-count="22" data-suffix="개 플레이북">22개 플레이북</div>
+          <p class="text-secondary" style="font-size:0.9rem;">Lauren Tan(poteto)의 pstack 플러그인을 ELI5 ➔ ASD-STE100 ➔ Interactive HTML로 해부</p>
+        </div>
+        <div class="card">
+          <div class="text-secondary" style="font-size:0.85rem;font-weight:700;">INSTALLED SKILLS IN VAULT</div>
+          <div class="stat-num" style="color:var(--positive);" data-count="15" data-suffix="종 스킬/기법">15종 스킬/기법</div>
+          <p class="text-secondary" style="font-size:0.9rem;">into, visualize, chief-of-staff, ai-readiness-cartography 등 로컬 .agents/skills 설치 완료</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE 5-STAGE ARCHITECTURE & AUTO-PLAY SIMULATOR -->
+    <section id="sec-architecture" class="animate delay-2">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <h2>1. 전체 구조 &amp; 요청 하나 따라가기 (Interactive Pipeline)</h2>
+          <p class="text-secondary">
+            <code>into</code>의 원칙(<strong>"그림은 하나, 상자는 다섯 개쯤, 선에는 오가는 것을 적는다"</strong>)에 따라 구성된 5단계 이해 파이프라인입니다. 각 상자를 클릭하거나 자동 재생을 눌러보세요.
+          </p>
+        </div>
+        <button class="pill-btn active" id="btnAutoPlay" onclick="playPipelineAnimation()">▶️ 요청 하나 따라가기 (5단계 자동 재생)</button>
+      </div>
+
+      <div class="pipeline-flow" id="pipelineFlow">
+        <div class="pipe-node active-node" onclick="selectPipeNode(0)" id="pipeNode0">
+          <div class="pipe-step-num">STEP 01 · INPUT</div>
+          <div class="pipe-title">1. 방대한 원본 자료</div>
+          <p class="text-secondary" style="font-size:0.88rem;">pstack 저장소, 설계 문서 5개, Attention 논문, 긴 에이전트 답변</p>
+          <span class="pipe-arrow-label">➔ 원문 텍스트 + URL 전달</span>
+        </div>
+        <div class="pipe-node" onclick="selectPipeNode(1)" id="pipeNode1">
+          <div class="pipe-step-num">STEP 02 · TONE</div>
+          <div class="pipe-title">2. 말투 &amp; 밀도 필터</div>
+          <p class="text-secondary" style="font-size:0.88rem;">ELI5(5살 비유) 또는 ASD-STE100(항공 표준 기술 언어) 선택</p>
+          <span class="pipe-arrow-label">➔ 어휘 제약 &amp; 문장 길이 고정</span>
+        </div>
+        <div class="pipe-node" onclick="selectPipeNode(2)" id="pipeNode2">
+          <div class="pipe-step-num">STEP 03 · SKELETON</div>
+          <div class="pipe-title">3. into 스킬 (뼈대)</div>
+          <p class="text-secondary" style="font-size:0.88rem;">12개 포맷 중 1개 선택 + 3단계 깊이(간단히/자세히/아주 자세히) 칸 채우기</p>
+          <span class="pipe-arrow-label">➔ 순서가 고정된 구조화 칸 전달</span>
+        </div>
+        <div class="pipe-node" onclick="selectPipeNode(3)" id="pipeNode3">
+          <div class="pipe-step-num">STEP 04 · RENDER</div>
+          <div class="pipe-title">4. visualize 스킬</div>
+          <p class="text-secondary" style="font-size:0.88rem;">skeleton.md 기반 한 장 HTML 또는 클릭형 Interactive HTML 생성</p>
+          <span class="pipe-arrow-label">➔ 단일 .html 시각화 웹앱 출력</span>
+        </div>
+        <div class="pipe-node" onclick="selectPipeNode(4)" id="pipeNode4">
+          <div class="pipe-step-num">STEP 05 · VERIFY</div>
+          <div class="pipe-title">5. 능동적 내재화</div>
+          <p class="text-secondary" style="font-size:0.88rem;">into quiz(확실/찍음 6문항), 55초 쇼츠 대본, 전문가 커리큘럼</p>
+          <span class="pipe-arrow-label">➔ 메타인지 검증 &amp; 즉각 행동(Act)</span>
+        </div>
+      </div>
+
+      <!-- Node Detail Inspector Panel -->
+      <div class="inspector-box" id="pipeInspector">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 id="inspTitle" style="color:var(--accent);">STEP 01. 방대한 원본 자료 (pstack / 설계 문서 / 논문)</h3>
+          <code id="inspSource" style="background:var(--bg); padding:4px 10px; border-radius:6px; font-size:0.82rem; color:var(--warning);">출처: clean_transcript.txt (01:23~03:45)</code>
+        </div>
+        <p id="inspDesc" style="margin-top:12px; font-size:1rem;"></p>
+        <div class="depth-2" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+          <strong style="color:var(--accent-secondary);">[자세히 · 상황별 동작 &amp; 결정 주체]</strong>
+          <p id="inspDepth2" style="margin-top:6px; font-size:0.93rem; color:var(--text-secondary);"></p>
+        </div>
+        <div class="depth-3" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+          <strong style="color:var(--positive);">[아주 자세히 · 파일:줄 근거 &amp; 위반 시 실패 방지]</strong>
+          <p id="inspDepth3" style="margin-top:6px; font-size:0.9rem; font-family:Consolas,monospace; color:var(--text-secondary);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTO 12 FORMATS × 3 DEPTHS INTERACTIVE EXPLORER -->
+    <section id="sec-into-formats" data-reveal>
+      <h2>2. into 스킬 12대 고정 포맷 × 3단계 깊이 탐색기</h2>
+      <p class="text-secondary" style="margin-bottom:18px;">
+        "설계 문서 5개를 던져주면 에이전트가 5개 다 다른 포맷으로 설명해 주는 게 불편해서 포맷을 고정했습니다." (<code>14:18</code>) — 아래 12개 자료 탭을 클릭해 각 포맷의 3단계 칸 구조와 실전 프롬프트를 확인하세요.
+      </p>
+
+      <div class="format-tabs" id="formatTabs"></div>
+
+      <div class="card" id="formatDetailCard">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="badge" id="fmtFileBadge">into/formats/codebase.md</span>
+            <h3 id="fmtTitle">저장소 (Codebase) 포맷</h3>
+            <p id="fmtQuestion" class="text-secondary" style="margin-top:4px;"></p>
+          </div>
+          <div class="cmd-box" style="margin-top:0;">
+            <code id="fmtPromptCode">/visualize Interactive HTML로, into codebase 자세히 [저장소경로]</code>
+            <button class="copy-btn" onclick="copyText('fmtPromptCode')">프롬프트 복사</button>
+          </div>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier-col">
+            <span class="tier-badge" style="background:rgba(16,185,129,0.15);color:var(--positive);">🟢 1단계: 간단히 (기본 필수 칸)</span>
+            <ul id="fmtTier1" style="padding-left:18px; line-height:1.75;"></ul>
+          </div>
+          <div class="tier-col depth-2">
+            <span class="tier-badge" style="background:rgba(56,189,248,0.15);color:var(--accent);">🔵 2단계: 자세히 (더하는 칸)</span>
+            <ul id="fmtTier2" style="padding-left:18px; line-height:1.75;"></ul>
+          </div>
+          <div class="tier-col depth-3">
+            <span class="tier-badge" style="background:rgba(139,92,246,0.15);color:var(--accent-secondary);">🟣 3단계: 아주 자세히 (심화·검증 칸)</span>
+            <ul id="fmtTier3" style="padding-left:18px; line-height:1.75;"></ul>
+          </div>
+        </div>
+
+        <div class="depth-2" style="margin-top:18px; padding:14px 16px; background:var(--bg); border-radius:8px; border-left:4px solid var(--warning);">
+          <div style="font-size:0.9rem;"><strong>🎨 시각화 규칙 &amp; 흔한 실수 방지:</strong> <span id="fmtRuleText" class="text-secondary"></span></div>
+          <div class="depth-3" style="font-size:0.85rem; margin-top:6px; color:var(--accent);"><strong>📚 참고한 학술/고전 구조:</strong> <span id="fmtRefText"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: COMPLETE 15 SKILLS & TECHNIQUES INTERACTIVE CATALOG -->
+    <section id="sec-skills-catalog" data-reveal>
+      <h2>3. 강의 &amp; 오픈소스 레포 발굴 스킬 15종 전수 카탈로그</h2>
+      <p class="text-secondary" style="margin-bottom:18px;">
+        영상에서 시연된 스킬(`into`, `visualize`, `pstack`, `chief-of-staff`, `Herdr/Mode`)과 언어/출력 기법(`ELI5`, `ASD-STE100`, `Interactive HTML`, `Quiz`, `Shorts`), 그리고 강사의 <code>jha0313/skills_repo</code>에서 함께 발굴해 로컬 <code>.agents/skills/</code>에 설치한 고급 스킬들입니다.
+      </p>
+
+      <div class="search-bar">
+        <input type="text" id="skillSearchInput" class="search-input" placeholder="🔍 스킬 이름, 기능, 트리거 키워드 검색 (예: into, 비서실장, ASD-STE100, 평가, 토큰...)" oninput="filterSkills()">
+        <button class="pill-btn active" id="catBtnAll" onclick="setSkillCat('all')">전체 (15)</button>
+        <button class="pill-btn" id="catBtnCore" onclick="setSkillCat('core')">강의 메인 스킬 (5)</button>
+        <button class="pill-btn" id="catBtnTech" onclick="setSkillCat('tech')">언어·시각화 기법 (5)</button>
+        <button class="pill-btn" id="catBtnRepo" onclick="setSkillCat('repo')">jha0313 레포 고급 스킬 (5)</button>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- SECTION 5: CHART.JS COGNITIVE LOAD & COMPREHENSION BENCHMARK -->
+    <section id="sec-chart" data-reveal>
+      <h2>4. 설명 방식별 정보 보유율 vs 독해 소요 시간 비교</h2>
+      <p class="text-secondary" style="margin-bottom:18px;">
+        단순 장황한 에이전트 기본 답변부터 <code>ELI5</code>, <code>ASD-STE100</code>, <code>visualize 한 장 HTML</code>, 그리고 <code>into 고정 포맷 + Interactive HTML + Quiz</code> 결합 시의 기술 디테일 보존율과 파악 속도 비교입니다.
+      </p>
+      <div class="card">
+        <div role="img" aria-label="설명 방식별 기술 디테일 보존율 및 이해 속도 비교 차트">
+          <div class="chart-container" style="height: 360px; padding: 20px; border-radius: 12px; background: var(--surface);">
+            <canvas id="comprehensionChart" role="img" aria-label="설명 방식별 비교 차트"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PHY SW GROUP LEADER ACTION BLUEPRINT -->
+    <section id="sec-blueprint" data-reveal>
+      <h2>5. 모바일 통신 물리계층(PHY) SW 그룹 실무 적용 청사진</h2>
+      <p class="text-secondary" style="margin-bottom:18px;">
+        우리 그룹의 <strong>1on1 조직문화 진단(173건)</strong> 핵심 블로커(신규 업무 맨땅헤딩, 대형 PR 리뷰 피로, 회의 침묵, 리더 조급함 전이)를 오늘 다운로드한 스킬 조합으로 해결하는 매핑입니다.
+      </p>
+      <div class="card" style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>PHY SW 그룹 1on1 현안 &amp; 기술 병목</th>
+              <th>적용할 다운로드 스킬 조합</th>
+              <th>구체적 실행 프로토콜 (Action Blueprint)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 신규 업무 '맨땅헤딩' &amp; 온보딩 부재</strong><br><span class="text-secondary">"유경험자에게 물어보라"는 방치형 지시</span></td>
+              <td><code>into codebase</code> + <code>into curriculum</code> + <code>visualize</code></td>
+              <td>레거시 모뎀 모듈이나 신규 툴 배정 시 <strong>클릭 가능한 코드 지도(파일:줄) + 요청 5단계 시뮬레이터 + 자가 점검 퀴즈가 담긴 1-Page Interactive HTML</strong>을 생성해 1:1 버디와 함께 제공</td>
+            </tr>
+            <tr>
+              <td><strong>2. 초대형 PR 리뷰 피로 &amp; 회의 침묵</strong><br><span class="text-secondary">CL3·CL4 전원 회의 비효율 호소</span></td>
+              <td><code>into pr</code> + <code>into design-doc</code> + <code>ASD-STE100</code></td>
+              <td>모든 PR과 설계 문서를 항공 표준 기술어(ASD-STE100)와 <code>into</code> 고정 5칸(<strong>한 줄 결론 · 전➔후 · 바뀌지 않은 것 · 고른 안과 버린 안 · 트레이드오프</strong>)으로 통일해 회의 시작 3분 내 쟁점 파악</td>
+            </tr>
+            <tr>
+              <td><strong>3. 그룹 코드베이스 AI 친화도 진단</strong><br><span class="text-secondary">선행-도메인 파트 AX 과제 연결</span></td>
+              <td><code>ai-readiness-cartography</code> + <code>skills-lint</code></td>
+              <td>우리 그룹 펌웨어/시뮬레이터 레포의 에이전트 준비도를 7개 카테고리 100점 만점으로 채점하여 한 장짜리 HTML 대시보드와 최우선 개선 백로그 도출</td>
+            </tr>
+            <tr>
+              <td><strong>4. 그룹장 다중 과제·세션 관리 부하</strong><br><span class="text-secondary">불시 자리 방문 및 조급함 전이 방지</span></td>
+              <td><code>chief-of-staff</code> + <code>workflow-orchestrator</code></td>
+              <td>비서실장(<code>chief-of-staff</code>) 세션 하나에서 <code>focus.md</code>와 <code>brief.md</code>(ship/run/scout)로 에이전트 워커들을 비동기 관리하고 검증된 근거(<code>checked</code>)만 여유 있게 승인</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: INTO QUIZ ENGINE (with Confident vs Guessed Metacognition) -->
+    <section id="sec-quiz" data-reveal>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+          <h2>6. into quiz — 메타인지 확인 퀴즈 (확실 vs 찍음 구분)</h2>
+          <p class="text-secondary">
+            다운로드한 <code>into/outputs/quiz.md</code> 규격([Rust Book Quiz 연구 arXiv:2401.01257](https://arxiv.org/abs/2401.01257) 기반)을 그대로 구현했습니다. 보기를 고른 뒤 <strong>[🎯 확실]</strong> 또는 <strong>[🎲 찍음]</strong>을 눌러 제출하면, <em>"고른 오답이 언제 참이 되는지"</em>와 <em>"1주일 뒤 다시 풀 문항"</em>을 판별해 줍니다.
+          </p>
+        </div>
+        <button class="pill-btn" onclick="toggleCoreTakeaways()">🔐 꼭 알아야 할 것 6가지 (풀기 전 숨김 / 보기 토글)</button>
+      </div>
+
+      <div class="card" id="coreTakeawaysBox" style="display:none; margin-bottom:24px; border-left:4px solid var(--warning);">
+        <h3 style="color:var(--warning); margin-bottom:10px;">📌 꼭 알아야 할 것 6가지 (into quiz 출제 원천)</h3>
+        <ol style="padding-left:20px; line-height:1.8;">
+          <li><strong>ELI5 vs ASD-STE100의 경계:</strong> ELI5는 비유로 첫 직관을 열 때만 쓰고, 실무 엔지니어링 디테일을 누락 없이 간결하게 받을 때는 항공 표준 언어인 <code>ASD-STE100</code>을 쓴다 (<code>04:39~06:18</code>).</li>
+          <li><strong>into 스킬의 역할 분리:</strong> <code>into</code>는 오직 '무엇을 어떤 순서로(칸과 순서)'만 정하고, 말투(ELI5/STE100)는 사용자 프롬프트가, 시각적 모양은 <code>visualize</code>가 담당한다 (<code>into/SKILL.md:L8-L15</code>).</li>
+          <li><strong>설계 문서(design-doc) 포맷의 핵심 칸:</strong> 좋은 점만 적지 않고 반드시 '고른 안과 버린 안(이유 한 줄)' 및 '트레이드오프(나쁜 결과까지)'를 고정 칸으로 강제한다 (<code>into/formats/design-doc.md:L10-L11</code>).</li>
+          <li><strong>PR 포맷의 사실 기준:</strong> PR 작성자의 설명 본문과 실제 바뀐 코드(diff)가 다르면 실제 바뀐 줄(diff)을 사실로 쓰고 둘이 다르다고 명시한다 (<code>into/formats/pr.md:L20</code>).</li>
+          <li><strong>도메인 전문가 커리큘럼(curriculum)의 거꾸로 설계:</strong> 자료 목록부터 모으지 않고 '끝나면 할 수 있는 관찰 가능한 행동(비전) ➔ 졸업 과제와 채점표 ➔ 첫 주 오늘 할 일' 순으로 거꾸로 짠다 (<code>into/formats/curriculum.md:L5-L13</code>).</li>
+          <li><strong>chief-of-staff(비서실장)의 작업 3분류와 원칙:</strong> 비서실장은 직접 실행하지 않고 <code>ship</code>(격리 코드 수정+PR), <code>run</code>(산출물 실행), <code>scout</code>(읽기 전용 조사) 워커에게 위임하며 머지·배포·삭제는 매번 사용자 승인을 받는다 (<code>chief-of-staff/SKILL.md:L47-L66</code>).</li>
+        </ol>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div class="card" id="quizScorecard" style="margin-top:24px; border:2px solid var(--accent);">
+        <h3>📊 나의 메타인지 성적표 &amp; 간격 반복(Spaced Repetition) 복습 스케줄</h3>
+        <p id="quizScoreText" class="text-secondary" style="margin-top:8px;">문항을 풀고 [🎯 확실] 또는 [🎲 찍음]으로 제출하면 여기에 실시간 분석과 내일/1주일 뒤 다시 풀 문항 번호가 표시됩니다.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // === Mandatory Visualize ChartManager Pattern ===
+    var ChartManager = {
+      charts: new Map(),
+      safeInit: function(canvasId, config) {
+        if (typeof Chart === 'undefined') {
+          console.error('Chart.js library not loaded');
+          return null;
+        }
+        try {
+          if (this.charts.has(canvasId)) {
+            this.charts.get(canvasId).destroy();
+            this.charts.delete(canvasId);
+          }
+          var ctx = document.getElementById(canvasId);
+          if (!ctx) return null;
+          if (ctx.chart) { ctx.chart.destroy(); delete ctx.chart; }
+          ctx.setAttribute('role', 'img');
+          if (!ctx.getAttribute('aria-label')) ctx.setAttribute('aria-label', 'Chart visualization');
+          var chart = new Chart(ctx, config);
+          this.charts.set(canvasId, chart);
+          return chart;
+        } catch (error) {
+          console.error('Chart initialization failed:', error);
+          return null;
+        }
+      },
+      destroyAll: function() {
+        this.charts.forEach(function(chart) { try { chart.destroy(); } catch (e) {} });
+        this.charts.clear();
+      }
+    };
+
+    // === Menu & Theme Functions (visualize skeleton mandatory) ===
+    function toggleMenu() {
+      var dropdown = document.getElementById('vizMenuDropdown');
+      if (dropdown) dropdown.classList.toggle('open');
+    }
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.viz-menu')) {
+        var dropdown = document.getElementById('vizMenuDropdown');
+        if (dropdown) dropdown.classList.remove('open');
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        var dropdown = document.getElementById('vizMenuDropdown');
+        if (dropdown) dropdown.classList.remove('open');
+      }
+    });
+
+    var savedTheme = localStorage.getItem('viz-theme');
+    var currentTheme = savedTheme || 'dark';
+    function applyTheme(t) {
+      document.documentElement.className = 'theme-' + t;
+      var iconEl = document.getElementById('themeIcon');
+      var labelEl = document.getElementById('themeLabel');
+      if (iconEl) iconEl.textContent = t === 'dark' ? '🌙' : '☀️';
+      if (labelEl) labelEl.textContent = t === 'dark' ? 'Dark' : 'Light';
+      localStorage.setItem('viz-theme', t);
+      currentTheme = t;
+      if (typeof onThemeChange === 'function') onThemeChange();
+    }
+    function cycleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
+
+    async function downloadImage() {
+      var menu = document.querySelector('.viz-menu');
+      if (menu) menu.style.display = 'none';
+      try {
+        var url = await htmlToImage.toPng(document.body, { quality: 1, pixelRatio: 2 });
+        var a = document.createElement('a'); a.href = url;
+        a.download = 'understanding-bottleneck-into-visualize.png'; a.click();
+      } catch (e) { console.error('Download failed:', e); }
+      if (menu) menu.style.display = '';
+    }
+
+    // === Interactive Control 1: into 3-Level Depth Switcher ===
+    var currentDepth = 2;
+    function setDepth(lvl) {
+      currentDepth = lvl;
+      document.body.classList.remove('show-depth-1', 'show-depth-2', 'show-depth-3');
+      if (lvl === 2) document.body.classList.add('show-depth-2');
+      if (lvl === 3) document.body.classList.add('show-depth-3');
+      document.getElementById('btnDepth1').classList.toggle('active', lvl === 1);
+      document.getElementById('btnDepth2').classList.toggle('active', lvl === 2);
+      document.getElementById('btnDepth3').classList.toggle('active', lvl === 3);
+    }
+
+    // === Interactive Control 2: Tone Switcher (Standard vs ELI5 vs ASD-STE100) ===
+    var currentTone = 'std';
+    var TONE_HERO_MAP = {
+      std: '<strong>[기본 말투]</strong> "생각(코드 작성)은 에이전트에게 외주를 맡겨도, 이해는 절대 외주를 맡길 수 없습니다." 에이전트가 쏟아내는 수천 줄의 비정형 답변과 생소한 코드베이스·설계 문서·논문을 가장 빠르게 흡수하기 위해 <strong>① 말투 제어(ELI5 · ASD-STE100)</strong>, <strong>② 고정된 설명 뼈대(into 스킬 12개 포맷 × 3단계 깊이)</strong>, <strong>③ 인터랙티브 시각화 및 퀴즈(visualize 스킬)</strong>를 결합하는 엔지니어링 학습 시스템입니다.',
+      eli5: '<strong>[🧒 ELI5 · 5살 눈높이 비유 말투]</strong> AI 에이전트는 손은 엄청 빠른데 말을 너무 길게 하는 요리사와 같습니다. 요리는 대신 해줄 수 있어도 그 음식을 먹고 소화시키는 건(이해) 내가 직접 해야 합니다! 그래서 <strong>① 쉬운 비유나 조종사 무전 말투(ASD-STE100)로 짧게 말하게 하고</strong>, <strong>② 항상 똑같은 도시락통 칸(into 12개 포맷)에 담게 한 뒤</strong>, <strong>③ 클릭하면 움직이는 그림책과 퀴즈(visualize)</strong>로 바꿔서 머리에 쏙 넣는 방법입니다!',
+      ste: '<strong>[✈️ ASD-STE100 · 항공우주 표준 기술 언어 말투]</strong> 에이전트는 코드를 생성한다. 사용자는 결과를 반드시 직접 이해해야 한다. 본 시스템은 3개의 구성요소를 사용한다: (1) <strong>ASD-STE100 언어 제약</strong>은 모호한 수식어를 제거하고 문장당 1개의 기술 사실을 전달한다. (2) <strong>into 스킬</strong>은 12개의 입력 유형별 고정 출력 스키마와 3단계 상세도(간단히/자세히/아주 자세히)를 강제한다. (3) <strong>visualize 스킬</strong>은 구조화된 데이터를 인터랙티브 단일 HTML과 검증 퀴즈로 렌더링한다.'
+    };
+
+    function setTone(tone) {
+      currentTone = tone;
+      document.getElementById('heroToneText').innerHTML = TONE_HERO_MAP[tone];
+      document.getElementById('btnToneStd').classList.toggle('tone-active', tone === 'std');
+      document.getElementById('btnToneEli5').classList.toggle('tone-active', tone === 'eli5');
+      document.getElementById('btnToneSte').classList.toggle('tone-active', tone === 'ste');
+      selectPipeNode(currentPipeIndex);
+    }
+
+    // === Interactive Control 3: 5-Stage Pipeline Inspector & Auto-Play ===
+    var currentPipeIndex = 0;
+    var pipeTimer = null;
+    var PIPE_DATA = [
+      {
+        title: 'STEP 01. 방대한 원본 자료 (pstack / 설계 문서 / 논문)',
+        source: '출처: clean_transcript.txt (01:23~03:45)',
+        desc: {
+          std: '우리가 공부해야 할 대상입니다. 강의에서는 메타·SpaceX 엔지니어 Lauren Tan(poteto)이 만든 pstack 플러그인(22개 플레이북, 24~34개 규칙), 사내 설계 문서(Design Doc), 그리고 Attention Is All You Need 논문을 예시로 사용합니다.',
+          eli5: '새로 사 온 두꺼운 레고 설명서 상자입니다. 그냥 처음부터 끝까지 글자로만 읽으려면 너무 길고 졸려서 포기하게 됩니다.',
+          ste: '입력 데이터는 GitHub 저장소(pstack), RFC 설계 문서, arXiv 논문, 또는 에이전트의 장문 응답이다. 비정형 원문은 높은 인지 부하를 유발한다.'
+        },
+        d2: '그냥 "설명해 줘"라고 하면 아웃풋이 지나치게 길고 비개발자나 타 도메인 엔지니어에게 진입 장벽이 높습니다. 반대로 "쉽게 설명해 줘"라고만 하면 의사결정에 필요한 아키텍처 디테일이 소실됩니다.',
+        d3: 'into/SKILL.md:L52 "2. 자료를 읽는다. 완료: 본문을 실제로 읽었다. 로그인 벽이나 자막 없음으로 못 읽으면 멈추고 본문을 달라고 한다. 제목만 보고 쓰지 않는다."'
+      },
+      {
+        title: 'STEP 02. 말투 & 정보 밀도 제어 (ELI5 ➔ ASD-STE100)',
+        source: '출처: clean_transcript.txt (03:49~06:18)',
+        desc: {
+          std: '처음 개념을 잡을 때는 ELI5(5살 눈높이 비유)로 추상적 직관을 얻고, 곧바로 안드레 카파시와 강사가 실무에 박아놓고 쓰는 항공우주 기술 언어(ASD-STE100)로 전환하여 수식어 없이 테크니컬한 디테일만 콤팩트하게 추출합니다.',
+          eli5: '처음엔 "이건 주방 규칙과 레시피 카드야!"처럼 동화책 말투(ELI5)로 듣고, 그다음엔 비행기 조종사들이 위급할 때 교신하는 짧고 정확한 무전 말투(ASD-STE100)로 바꿔서 듣는 단계입니다.',
+          ste: '사용자는 두 가지 언어 프로파일을 전환한다. ELI5는 전문 용어를 일상 비유로 치환한다. ASD-STE100은 항공 정비 표준 규칙을 적용하여 단문 능동태로 기술 사양과 인과관계를 압축한다.'
+        },
+        d2: 'ELI5만 쓰면 너무 추상화(Abstract)되어 그다음 실무 단계로 나아갈 수 없습니다. ASD-STE100을 지정하면 초기 기본 응답보다 훨씬 짧으면서도 기술적 원인과 구조는 100% 보존됩니다.',
+        d3: 'into/SKILL.md:L63 "용어는 그대로 쓰고, 낯선 것만 처음 나올 때 한 번 푼다. 쉬운 낱말로 바꾸기와 비유는 ELI5를 불렀을 때만."'
+      },
+      {
+        title: 'STEP 03. into 스킬 — 12대 자료별 고정 포맷 & 3단계 깊이',
+        source: '출처: into/SKILL.md & clean_transcript.txt (13:05~18:08)',
+        desc: {
+          std: '에이전트의 비결정론적(Non-deterministic) 출력 포맷을 통제하는 핵심 스킬입니다. 자료 종류(PR, 저장소, 설계문서, 논문 등 12종)에 따라 인간이 가장 이해하기 쉬운 "고정된 칸과 순서"를 먼저 잡고, 간단히/자세히/아주 자세히 3단계로 깊이를 조절합니다.',
+          eli5: '매번 모양이 바뀌는 배달 용기 대신, 항상 밥·국·반찬 자리가 똑같이 정해져 있는 12종류의 맞춤 식판(into 포맷)에 음식을 담는 단계입니다. 배고픈 정도에 따라 소/중/대(3단계 깊이)를 고를 수 있습니다.',
+          ste: 'into 스킬은 입력 자료 유형을 12개 포맷(formats/*.md) 중 하나로 매핑한다. 에이전트는 지정된 단계(간단히/자세히/아주 자세히)의 필수 섹션을 순서대로 채운다. 원문에 없는 칸은 생략한다.'
+        },
+        d2: '설계 문서 5개를 볼 때 매번 목차가 다르면 뇌가 피로해집니다. into로 스캐폴딩을 고정해 두면 항상 정해진 위치에 "고른 안과 버린 안", "트레이드오프"가 나와 즉시 판단(Act)할 수 있습니다.',
+        d3: 'into/SKILL.md:L53-L56 "첫 문장은 무엇인지만. 조건과 예외는 뒤 칸으로. 예 하나를 끝까지 따라간다. 자세히부터는 어디서 왔는지(파일:줄, 시각, 쪽)를 적는다."'
+      },
+      {
+        title: 'STEP 04. visualize 스킬 — 한 장 HTML & Interactive HTML 렌더링',
+        source: '출처: visualize/SKILL.md & clean_transcript.txt (06:19~11:23)',
+        desc: {
+          std: '커리어해커 알렉스님의 visualize 스킬과 결합하여 into가 채운 칸을 시각적 다이어그램이 담긴 한 장의 HTML, 나아가 상자를 클릭할 때마다 역할·출처(SKILL.md:줄번호)·22개 플레이북 흐름이 살아 움직이는 Interactive HTML로 렌더링합니다.',
+          eli5: '식판에 담긴 내용을 가만히 멈춰 있는 종이가 아니라, 손가락으로 누르면 소리가 나고 움직이는 터치스크린 장난감 지도로 바꾸는 단계입니다.',
+          ste: 'visualize 스킬은 into의 구조화된 출력을 references/skeleton.md 템플릿에 주입한다. 클래스 기반 테마(.theme-dark/.theme-light), ChartManager, 클릭 이벤트 핸들러를 포함한 단일 HTML 파일을 생성한다.'
+        },
+        d2: '정적 HTML도 좋지만 Interactive HTML로 만들면 (1) 모듈 클릭 시 5가지 역할 팝오버, (2) 요청 5단계 자동 재생 애니메이션, (3) 22개 플레이북 시나리오 전환 및 실시간 스킬 검색 필터를 통해 탐색 효율이 극대화됩니다.',
+        d3: 'visualize/SKILL.md:L36-L55 "Mandatory: CSS Custom Properties (--bg, --surface...), .viz-menu utility system, .theme-light/.theme-dark classes, Chart.defaults.animation = false, ChartManager.safeInit."'
+      },
+      {
+        title: 'STEP 05. 능동적 내재화 — into quiz · 55초 쇼츠 · 도메인 전문가 커리큘럼',
+        source: '출처: into/outputs/quiz.md & clean_transcript.txt (11:24~22:59)',
+        desc: {
+          std: '읽고 끝내는 수동적 학습을 넘어, 꼭 알아야 할 핵심을 묻는 게이미피케이션 시험(into quiz), 55초 모션 그래픽 쇼츠(into shorts), 그리고 거꾸로 설계(Understanding by Design) 기반의 도메인 전문가 커리큘럼(into curriculum)으로 지식을 완전히 내 것으로 만듭니다.',
+          eli5: '다 읽고 나서 재밌는 퀴즈 게임도 풀어보고, 1분짜리 틱톡/쇼츠 만화로도 보고, 내가 유튜브 대장이나 회사 사장님이 되려면 1주 차부터 뭘 해야 하는지 시간표까지 받는 마지막 단계입니다!',
+          ste: '출력 변환기(outputs/*.md)는 학습 내용을 검증 문항(quiz.md), 55초 세로 영상 대본 표(shorts.md), 또는 10분 가로 영상 대본 표(longform.md)로 매핑한다. 퀴즈는 확신도(확실/찍음)와 오답 참 조건 피드백을 강제한다.'
+        },
+        d2: '아무것도 모르는 도메인(예: 유튜브 크리에이터 30주 과정, YC 투자 스타트업 CEO 과정)이라도 그때그때 필요한 지식을 커리큘럼과 졸업 채점표로 만들어 빠르게 습득하는 능력이 AI 시대의 핵심 경쟁력입니다.',
+        d3: 'into/outputs/quiz.md:L7-L11 "꼭 알아야 할 것 3~7개를 문항보다 먼저 쓰고 풀 때까지 숨긴다. 되먹임: 맞음·틀림 ➔ 까닭 ➔ 고른 오답은 언제 참인가 ➔ 원문 자리."'
+      }
+    ];
+
+    function selectPipeNode(idx) {
+      currentPipeIndex = idx;
+      for (var i = 0; i < 5; i++) {
+        var el = document.getElementById('pipeNode' + i);
+        if (el) el.classList.toggle('active-node', i === idx);
+      }
+      var d = PIPE_DATA[idx];
+      document.getElementById('inspTitle').textContent = d.title;
+      document.getElementById('inspSource').textContent = d.source;
+      document.getElementById('inspDesc').textContent = d.desc[currentTone] || d.desc.std;
+      document.getElementById('inspDepth2').textContent = d.d2;
+      document.getElementById('inspDepth3').textContent = d.d3;
+    }
+
+    function playPipelineAnimation() {
+      if (pipeTimer) {
+        clearInterval(pipeTimer);
+        pipeTimer = null;
+        document.getElementById('btnAutoPlay').textContent = '▶️ 요청 하나 따라가기 (5단계 자동 재생)';
+        return;
+      }
+      var step = 0;
+      selectPipeNode(0);
+      document.getElementById('btnAutoPlay').textContent = '⏹️ 자동 재생 중... (클릭 시 정지)';
+      pipeTimer = setInterval(function() {
+        step++;
+        if (step >= 5) {
+          clearInterval(pipeTimer);
+          pipeTimer = null;
+          document.getElementById('btnAutoPlay').textContent = '▶️ 요청 하나 따라가기 (5단계 자동 재생)';
+          return;
+        }
+        selectPipeNode(step);
+      }, 1800);
+    }
+
+    // === Interactive Control 4: into 12 Formats Explorer ===
+    var FORMATS_DATA = [
+      {
+        id: 'codebase', name: '1. 저장소 (Codebase)', file: 'into/formats/codebase.md',
+        q: '읽는 사람이 궁금한 것: 이게 뭐 하는 건가 · 안에서 누가 무엇을 하나 · X를 하는 코드는 어디 있나',
+        prompt: '/visualize Interactive HTML로, ASD-STE100 말투로 into codebase 자세히 [저장소경로]',
+        t1: ['한 줄 요약: 무엇을 받아 무엇을 해 주나 (ELI5면 비유 하나)', '전체 구조 그림: 상자 3~5개 (폴더명이 아니라 하는 일로)', '요청 하나 따라가기: 요청 하나가 들어와서 나갈 때까지 5단계', '기억할 것: 3개까지 (오해하기 쉬운 것부터)'],
+        t2: ['코드 지도 표: 하는 일 · 폴더나 파일 ("X는 어디 있나"에 답함)', '상황별 동작 표: 이럴 때 · 이렇게 (기본값·실패·한도부터)', '불변 규칙: 코드가 절대 깨뜨리지 않는 약속 (예: 저장은 한 곳에서만)'],
+        t3: ['한 단계 확대: 5단계 중 하나를 실제 파일:줄로 정밀 추적', '공통 관심사: 설정, 오류 처리, 로그, 권한', '처음 고칠 때: 먼저 열 파일과 돌릴 명령 / 안 읽은 곳 명시'],
+        rule: '폴더 목록을 그대로 옮기지 않는다. 가는 길은 왼쪽에서 오른쪽, 돌아오는 길은 아래로 그리고 화살표 번호를 5단계 번호와 맞춘다.',
+        ref: 'matklad ARCHITECTURE.md — 전체 모습 ➔ 어디에 무엇이 ➔ 지키는 불변 규칙'
+      },
+      {
+        id: 'design-doc', name: '2. 설계 문서 (RFC·ADR)', file: 'into/formats/design-doc.md',
+        q: '읽는 사람이 궁금한 것: 무슨 문제인가 · 무엇으로 정했나 · 왜 다른 안은 아닌가',
+        prompt: '/visualize Interactive HTML로, into design-doc 아주 자세히 [설계문서경로]',
+        t1: ['한 줄 요약: 무엇을 + 동사로 상태 표시(제안했다 / 정했다 / 접었다)', '문제: 지금 겪는 구체적 장면 하나', '전체 구조 그림: 정한 뒤의 흐름 (달라진 선만 색 표시)', '고른 안과 버린 안: 5개까지, 안마다 이유 한 줄', '트레이드오프: 하나씩 (좋은 것만 적지 않고 나쁜 결과도 명시!)'],
+        t2: ['목표와 비목표: 목표와 할 수도 있었지만 의도적으로 뺀 것', '대안 비교 표: 위 안들을 같은 기준으로 재는 표', '상황별 동작 표: 이럴 때 · 이렇게', '열린 질문: 미결 질문과 최종 결정권자'],
+        t3: ['상세 설계: 데이터·API·순서를 실제 코드 이름으로', '공통 관심사: 보안, 개인정보, 운영, 비용', '배포와 롤백: 배포 순서와 장애 시 되돌리는 법'],
+        rule: '문서가 안 말한 칸을 추측으로 채우지 않는다(빈칸은 빈칸). 지금 흐름과 정한 흐름이 다르면 달라진 선만 색을 칠한다.',
+        ref: 'Design Docs at Google (대안 비교가 핵심) & Cognitect ADR (상태와 나쁜 결과까지 기록)'
+      },
+      {
+        id: 'pr', name: '3. PR · 커밋', file: 'into/formats/pr.md',
+        q: '읽는 사람이 궁금한 것: 전에는 어땠나 · 지금은 어떻게 되나 · 나는 무엇을 조심하나',
+        prompt: 'ASD-STE100으로 이 PR을 into pr 자세히로 정리해줘',
+        t1: ['한 줄 요약: 누가 무엇을 할 때 무엇이 달라졌나 (구현이 아니라 동작으로)', '왜 바꿨나: 그대로 두면 일어날 수 있던 일 하나', '전 → 후: 같은 상황 하나를 두 줄로 비교 (달라진 곳만 표시)', '바뀌지 않은 것: 바뀌었다고 오해하기 쉬운 것 하나', '주의할 점: 쓰는 사람이 겪을 수 있는 일 하나'],
+        t2: ['동작 순서: 바뀐 순서 3~5단계', '상황별 차이 표: 상황 · 전 · 후 (같으면 같음)', '테스트 범위: 테스트로 확인한 것 / 안 한 것'],
+        t3: ['파일별 변경: 파일마다 왜 건드렸나 한 줄', '대안과 트레이드오프: 버린 방법과 이 방법의 단점', '리뷰 포인트: 파일:줄과 리뷰어가 던질 질문'],
+        rule: 'PR 본문은 작성자의 주장일 뿐이고 실제로 바뀐 줄(diff)이 사실이다. 둘이 다르면 바뀐 줄(diff)을 쓰고 다르다고 적는다.',
+        ref: 'Google Eng-Practices CL Descriptions — 첫 줄은 무엇이 바뀌는지, 본문은 왜와 단점'
+      },
+      {
+        id: 'paper', name: '4. 논문 (arXiv·PDF)', file: 'into/formats/paper.md',
+        q: '읽는 사람이 궁금한 것: 그래서 무엇을 알아냈나 · 어떻게 알아냈나 · 어디까지 믿어도 되나',
+        prompt: '/visualize Interactive HTML로, 이 논문을 into paper 자세히로 만들어줘',
+        t1: ['한 줄 요약: 알아낸 것 하나를 말로 (숫자는 핵심 결과 칸에)', '배경: 그전에는 무엇을 몰랐나', '핵심 결과: 막대나 숫자 하나 + 누구에게 쟀고 기준이 무엇인지', '방법: 데이터/참가자 하나가 겪는 일을 순서대로', '한계: 이 결과가 말하지 않는 것 1~2개'],
+        t2: ['비교 조건 표: 바꾼 것 하나 · 조건 · 결과가 남았나', '저자의 해석: 객관적 결과와 저자의 해석을 엄격히 분리', '결과가 달라지는 조건: 결과가 작아지거나 뒤집힌 곳', '활용(재 본 것 vs 저자 제안) & 최신성(동료 심사 여부)'],
+        t3: ['다섯 가지 평가: 종류·후속 연구·가정 타당성·새 기여·명료성', '재현: 같은 결과를 내려면 필요한 조건과 숨은 가정', '약점(표본·측정·통계) & 다음 읽을 것(기댄 글과 반대되는 글)'],
+        rule: '초록(Abstract)의 자랑을 그대로 옮기지 않는다. 숫자는 본문 표에서 가져와 무엇의 숫자인지 적고 기준선을 그린다.',
+        ref: 'Keshav "How to Read a Paper" (3-Pass 읽기 = 3단계 깊이) & Cochrane Plain Language Summary'
+      },
+      {
+        id: 'skill', name: '5. 에이전트 스킬', file: 'into/formats/skill.md',
+        q: '읽는 사람이 궁금한 것: 부르면 뭘 해 주나 · 뭐라고 부르나 · 깔아도 안전한가',
+        prompt: '이 스킬 폴더를 into skill 아주 자세히로 분석해줘',
+        t1: ['한 줄 요약: 부르면 무엇을 대신 해 주나', '설치 판단: 실행하는 것과 바깥(네트워크/외부)으로 보내는 것 한 줄', '부르는 법: 사용자가 실제로 칠 말 둘', '동작 구조 그림: 나 · 에이전트 · 스크립트가 주고받는 것', '실행 하나 따라가기: 한 번 부른 것을 끝까지 추적'],
+        t2: ['안 해 주는 것: 해 줄 것 같지만 아닌 것 하나', '결정 주체: 스크립트가 정하는 것 vs 에이전트가 판단하는 것', '확인과 중단: 사용자에게 확인받는 때와 실패 시 동작', '남기는 것: 생성/수정되는 파일과 기록'],
+        t3: ['설치 전 점검: 정확한 명령, 권한, 막는 장치(샌드박스/훅)의 빈틈', '파일 지도: 스킬 내 각 파일을 언제 읽나', '규칙과 이유: 각 규칙이 막으려는 실제 실패 모드'],
+        rule: 'SKILL.md만 읽지 않는다! 반드시 scripts/ 폴더 안의 스크립트를 직접 열어 실제로 실행하거나 외부로 전송하는 일을 확인한다.',
+        ref: 'jha0313/skills_repo 스킬 보안·신뢰성 계약 구조'
+      },
+      {
+        id: 'curriculum', name: '6. 도메인 전문가 과정', file: 'into/formats/curriculum.md',
+        q: '읽는 사람이 궁금한 것: 다 하면 무엇을 할 수 있나 · 어떤 순서로 하나 · 통과했는지 어떻게 아나',
+        prompt: '/visualize Interactive HTML로, [주제] 전문가 과정을 into curriculum 자세히로 짜줘',
+        t1: ['비전: 끝나면 할 수 있는 관찰 가능한 행동 하나 ("깊이 이해한다" 금지!)', '대상: 지금 수준, 주 몇 시간, 다루지 않는 것', '졸업 과제: 비전을 증명하는 결과물 하나 + 남이 봐도 통과인지 아는 기준', '로드맵 그림: 입문 ➔ 중급 ➔ 고급 ➔ 심화 (단계마다 질문 1 + 결과물 1)', '첫 주: 오늘 당장 시작할 것 하나'],
+        t2: ['지표 2~4개: 무엇이 늘었나 · 어떻게 재나 · 시작 ➔ 목표', '섹션 표: 질문 · 배울 것 · 자료(열어본 링크) · 결과물 · 통과 기준 · 시간', '앞뒤 연결: 앞 단계 결과물을 뒤 단계 어디에 다시 쓰나'],
+        t3: ['채점표: 결과물마다 객관적 기준 ("잘 설명" 말고 "라벨 없는 화살표 0개")', '시험: 처음 점검과 졸업 문제 (같은 난도, 다른 상황)', '실패 사례(실제 틀린 일과 교훈) & 자료 장부(날짜·신뢰도·한계)'],
+        rule: '거꾸로 짠다(Backward Design): 끝에 할 수 있는 일 ➔ 그것을 보여주는 증거(졸업 과제) ➔ 배울 활동. 자료 목록부터 모으지 않는다.',
+        ref: 'Wiggins & McTighe "Understanding by Design" (바라는 결과 ➔ 증거 ➔ 학습 활동)'
+      },
+      {
+        id: 'concept', name: '7. 개념 (Concept)', file: 'into/formats/concept.md',
+        q: '읽는 사람이 궁금한 것: 그게 뭔가 · 왜 있나 · 어디까지가 그것인가',
+        prompt: '이 개념을 into concept 자세히로 설명해줘',
+        t1: ['한 줄 요약: 하는 일(또는 일어나는 일)로 설명', '왜 있나: 이것이 없거나 모르면 생기는 일 하나', '전체 구조 그림: 비유가 아니라 실제 동작에서 누가 누구에게 무엇을', '예시: 하나를 5단계 안에서 끝까지', '예가 아닌 것: 비슷하지만 아닌 것 하나와 차이점 / 쓰임'],
+        t2: ['두 번째 예: 조건이 다른 예 (무엇이 같고 무엇이 다른지)', '흔한 오해: 오해 ➔ 실제 사실', '정확한 정의: 사전/원문의 정의와 출처'],
+        t3: ['내부 동작: 실제 변수/프로토콜 이름으로', '쓰지 않을 때: 한계와 대안 기술', '더 읽을 것: 공식 문서와 창시자의 글'],
+        rule: '사전식 정의로 시작하지 않는다(정확한 정의는 자세히 단계로). 예가 아닌 것(Non-example)을 반드시 들어 경계를 명확히 한다.',
+        ref: 'Worked-Example Effect (풀이된 예 효과 — 초보자의 인지 부하 감소)'
+      },
+      {
+        id: 'video', name: '8. 영상 (YouTube)', file: 'into/formats/video.md',
+        q: '읽는 사람이 궁금한 것: 나한테 볼 만한가 · 답은 몇 분에 있나 · 무엇을 따라 하나',
+        prompt: '이 유튜브 영상을 into video 아주 자세히로 정리해줘',
+        t1: ['한 줄 요약: 누구에게 무엇을 보여 주나 + 영상 길이', '볼 사람: 다 볼 사람 vs ○분~○분만 보면 되는 사람', '타임라인 그림: 시각 · 질문 ➔ 답 (5~7줄, 막대 폭은 실제 길이에 비례)', '핵심 셋: 영상이 실제로 한 말 3가지', '따라 하기: 영상 속 절차 하나를 끝까지'],
+        t2: ['타임라인 넓히기: 줄마다 [설명 / 시연 / 의견] 구분 표시', '조건: 결과가 달라지는 때', '다시 볼 곳: 핵심 시각과 다시 봐야 하는 이유'],
+        t3: ['주장과 근거: 주장 · 시각 · 화면으로 실제 보여줬나 말만 했나 구분', '빠진 것: 영상이 답하지 않은 질문', '확인 질문: 이해 확인용 질문 셋과 답이 있는 시각'],
+        rule: '제목·썸네일만 보고 추측해서 쓰지 않는다. 자막이나 본문이 없으면 멈추고 달라고 한다.',
+        ref: '타임스탬프 기반 Question-Answer 매핑 및 시연(Demo) vs 주장(Claim) 분리 검증'
+      },
+      {
+        id: 'local-file', name: '9. 파일 하나 (Code/Config)', file: 'into/formats/local-file.md',
+        q: '읽는 사람이 궁금한 것: 무엇을 넣으면 무엇이 나오나 · 언제 쓰나 · 어디를 고치면 되나',
+        prompt: '이 파일을 into local-file 자세히로 설명해줘',
+        t1: ['한 줄 요약: 무엇을 받아 무엇을 내놓나', '쓰임: 누가 무엇을 하다가 부르나', '입력과 출력 그림: 입력 ➔ 하는 일 ➔ 결과', '입력 하나 따라가기: 구체적 입력 값 하나를 넣었을 때 끝까지', '주의할 점: 에러 메시지 없이 조용히 틀리는 함정 하나'],
+        t2: ['규칙 표: 이럴 때 · 이렇게 동작', '값과 기본값: 바꾸면 동작이 달라지는 설정값', '고칠 곳: 바라는 변경 · 고칠 줄 번호 · 함께 바뀌는 곳', '파일 지도: 줄 범위별 하는 일'],
+        t3: ['어긋나는 규칙: 코드 내 일관성이 깨진 곳(줄 번호 포함)', '의존하는 것: 밖에서 가져오는 파일·네트워크 요청'],
+        rule: '코드를 위에서 아래로 한 줄씩 번역해 주지 않는다. 반드시 구체적 입력 하나를 손으로 따라가며(Hand-tracing) 설명한다.',
+        ref: 'Hand-Tracing & Silent Failure(오류 없이 틀리는 곳) 우선 식별'
+      },
+      {
+        id: 'social-post', name: '10. X · 스레드 글', file: 'into/formats/social-post.md',
+        q: '읽는 사람이 궁금한 것: 누가 무슨 말을 했나 · 근거가 있나 · 나도 그대로 믿어도 되나',
+        prompt: '이 X 스레드를 into social-post 자세히로 요약해줘',
+        t1: ['한 줄 요약: 누가 무엇이라고 했나', '이유: 글쓴이가 든 이유', '주장과 근거 그림: 주장 3~5줄 앞에 [잰 값 / 인용 / 경험 / 말뿐] 라벨 부착', '핵심 주장 따라가기: 가장 중요한 주장 하나를 순서대로', '검증할 것: 독자가 직접 확인할 것 하나'],
+        t2: ['글 순서: 전체 스레드 중 몇 번째인지와 한 줄 요약', '조건: 글쓴이가 건 단서와 다른 조건일 때의 변화', '반대 의견: 답글이나 본문 내 반론 (없으면 없다고 명시)'],
+        t3: ['SIFT 출처 추적: 멈추기 ➔ 누구인가 ➔ 다른 믿을 만한 출처 ➔ 원래 맥락', '인용 범위: 내가 사실로 옮겨도 되는 안전 범위'],
+        rule: '좋아요(Likes)나 리트윗 수는 근거가 아니다! 각 주장 앞에 반드시 [잰 값 / 인용 / 경험 / 말뿐] 중 무엇인지 라벨을 붙인다.',
+        ref: 'Mike Caulfield "SIFT: The Four Moves" (Stop, Investigate, Find better coverage, Trace claims)'
+      },
+      {
+        id: 'community-post', name: '11. 커뮤니티 토론 (HN/Reddit)', file: 'into/formats/community-post.md',
+        q: '읽는 사람이 궁금한 것: 무엇을 물었나 · 의견이 어떻게 갈리나 · 내 경우는 어느 쪽인가',
+        prompt: '이 HackerNews 토론을 into community-post 자세히로 정리해줘',
+        t1: ['한 줄 요약: 무엇을 이야기했고 어떻게 끝났나 (결론 없으면 "의견이 갈려요")', '원글: 원글이 한 말 두 줄 요약', '입장 지도 그림: 입장 3~4개 · 비중(많음/보통/적음) · 읽은 총 댓글 수', '입장별 사례: 누가 무엇을 해 봤더니 어떻게 됐다 (두 줄씩)', '갈리는 이유(조건/목표 차이) & 적용 조건(내 경우가 이러면 이쪽)'],
+        t2: ['합의점: 진영을 넘어 동의하는 점 (있을 때만)', '입장별 근거: [잰 값 / 경험 / 말뿐] 구분 및 그 입장을 택할 때의 대가(Trade-off)', '안 맞는 예: 각 입장이 실패하는 반례 하나'],
+        t3: ['대표 댓글: 각 입장별 대표 댓글 원문 인용', '읽은 범위: 전체 댓글 몇 개 중 몇 개를 읽었나, 입장별 댓글 수, 빠진 목소리'],
+        rule: '억지로 한쪽 승자를 정하지 않는다. 추천(Upvote) 수를 사실로 읽지 않고, 각 입장이 어떤 조건에서 맞는지(적용 조건)로 정리한다.',
+        ref: 'LiteMap 토론 논증 매핑 (입장별 근거와 합의/비합의 구조화)'
+      },
+      {
+        id: 'general', name: '12. 에이전트 긴 답 · 그 밖', file: 'into/formats/general.md',
+        q: '읽는 사람이 궁금한 것: 무엇인가 · 왜 중요한가 · 어떻게 도나 ("이 답 안 읽혀, 다시 정리해줘")',
+        prompt: '방금 에이전트가 준 긴 답을 into general 자세히로 다시 정리해줘',
+        t1: ['TL;DR (한 줄 요약): 핵심 결론 한 문장', '왜 중요한가: 이것이 없으면 생기는 일 하나', 'High-level design (전체 흐름): 누가 무엇을 주고받나 그림', '예시: 구체적 사례 하나를 끝까지', 'Insight (놓치기 쉬운 점): 직관/짐작과 다른 핵심 포인트 하나'],
+        t2: ['Low-level design (한 단계 속): High-level 화살표 하나를 실제 이름과 순서로 확대', '상황에 따라 표: 이럴 때 · 이렇게', 'Insight 더: 결과가 뒤집히는 때, 오류 없이 틀리는 것 3개까지'],
+        t3: ['Low-level design 더: 남은 화살표 전체 상세화', '묻고 답하기: 앞 칸에서 다루지 않은 핵심 Q&A', '다루지 않은 것: 이름만 명시'],
+        rule: 'High-level은 하는 일(역할)로 그리고, Low-level은 실제 코드/모듈 이름으로 그린다. 앞 답의 "아마", "확인 안 됨"을 임의로 지워 확정 사실처럼 바꾸지 않는다.',
+        ref: '실밸개발자 시그니처 5칸 요약 (TL;DR · 왜 중요한가 · HLD · LLD · Insights)'
+      }
+    ];
+
+    function renderFormatTabs() {
+      var container = document.getElementById('formatTabs');
+      var html = '';
+      for (var i = 0; i < FORMATS_DATA.length; i++) {
+        var f = FORMATS_DATA[i];
+        html += '<button class="format-tab' + (i === 0 ? ' active' : '') + '" id="fmtTab' + i + '" onclick="selectFormat(' + i + ')">' + f.name + '</button>';
+      }
+      container.innerHTML = html;
+      selectFormat(0);
+    }
+
+    function selectFormat(idx) {
+      for (var i = 0; i < FORMATS_DATA.length; i++) {
+        var tab = document.getElementById('fmtTab' + i);
+        if (tab) tab.classList.toggle('active', i === idx);
+      }
+      var f = FORMATS_DATA[idx];
+      document.getElementById('fmtFileBadge').textContent = f.file;
+      document.getElementById('fmtTitle').textContent = f.name + ' — 표준 스캐폴딩';
+      document.getElementById('fmtQuestion').textContent = f.q;
+      document.getElementById('fmtPromptCode').textContent = f.prompt;
+      document.getElementById('fmtTier1').innerHTML = f.t1.map(function(x) { return '<li>' + x + '</li>'; }).join('');
+      document.getElementById('fmtTier2').innerHTML = f.t2.map(function(x) { return '<li>' + x + '</li>'; }).join('');
+      document.getElementById('fmtTier3').innerHTML = f.t3.map(function(x) { return '<li>' + x + '</li>'; }).join('');
+      document.getElementById('fmtRuleText').textContent = f.rule;
+      document.getElementById('fmtRefText').textContent = f.ref;
+    }
+
+    // === Interactive Control 5: 15 Skills & Techniques Search/Filter Catalog ===
+    var currentSkillCat = 'all';
+    var SKILLS_DATA = [
+      { cat: 'core', name: '1. into (설명의 뼈대)', tag: 'Installed · .agents/skills/into', desc: '12대 자료별(PR, 저장소, 설계문서, 논문, 스킬, 커리큘럼 등)로 인간이 가장 이해하기 쉬운 칸과 순서만 고정하는 초경량 스캐폴딩 스킬. 간단히/자세히/아주 자세히 3단계 깊이와 퀴즈/쇼츠/롱폼 출력 변형을 지원합니다.', cmd: 'npx skills add jha0313/skills_repo --skill into' },
+      { cat: 'core', name: '2. visualize (HTML 시각화)', tag: 'Installed · .agents/skills/visualize', desc: '커리어해커 알렉스님이 제작한 단일 파일 HTML 시각화 스킬. skeleton.md 기반으로 다크/라이트 테마 토글, ChartManager, PNG 다운로드, 클릭형 아키텍처 다이어그램 및 슬라이드 덱 등 20종 시각화를 생성합니다.', cmd: 'git clone https://github.com/careerhackeralex/visualize' },
+      { cat: 'core', name: '3. pstack (포테토 코딩 워크플로우)', tag: 'Cursor/Claude Plugin · poteto', desc: '메타·SpaceX 엔지니어 Lauren Tan(poteto)의 코딩 에이전트 플러그인. poteto mode를 호출하면 요청을 읽고 22개 작업별 플레이북 중 하나를 택해 24~34개 규칙으로 서브에이전트에 위임한 뒤 증거(Evidence)와 함께 돌아옵니다.', cmd: 'https://github.com/cursor/plugins/tree/main/pstack' },
+      { cat: 'core', name: '4. chief-of-staff (비서실장 세션)', tag: 'Installed · .agents/skills/chief-of-staff', desc: '하나의 마스터 세션(비서실장)에서 여러 프로젝트의 워커 세션들을 관리하는 스킬. 비서실장은 직접 코딩하지 않고 ship(코드 수정+PR), run(실행), scout(조사/리뷰)로 분류해 위임하며 디스크(focus.md, decisions.md, brief.md)에 상태를 남깁니다.', cmd: 'npx skills add jha0313/skills_repo --skill chief-of-staff' },
+      { cat: 'core', name: '5. Herdr & Claude Mode (세션 모니터)', tag: 'Terminal UI · 0 Token Overhead', desc: '여러 에이전트 세션을 돌릴 때 우측 터미널 패널에 현재 내 응답이나 승인을 기다리는 세션 상태를 토큰 소모(0 토큰) 없이 한눈에 표시해 주는 터미널 UI 환경입니다.', cmd: 'chief-of-staff/scripts/inbox.py' },
+      { cat: 'tech', name: '6. ELI5 (Explain Like I\'m Five)', tag: 'Prompt Modifier · 03:49', desc: '"내가 5살인 것처럼 설명해 줘." 어려운 기술 용어를 빼고 주방 요리사와 레시피 카드 같은 일상 비유로 치환해 생소한 도메인의 첫 진입 장벽을 30초 만에 허물어 줍니다.', cmd: 'ELI5로 into codebase 간단히 설명해줘' },
+      { cat: 'tech', name: '7. ASD-STE100 (항공우주 표준 기술어)', tag: 'Prompt Modifier · 04:39 (핵심 추천)', desc: '안드레 카파시와 강사가 시스템 프롬프트에 상시 고정해 쓰는 항공 정비/운항 표준 언어 체계. 위급 상황에서 오해 없이 소통하기 위해 수식어를 빼고 고밀도 테크니컬 팩트만 가장 콤팩트하게 전달합니다.', cmd: 'ASD-STE100 항공 언어로 into design-doc 자세히 설명해줘' },
+      { cat: 'tech', name: '8. Interactive HTML (클릭형 웹앱)', tag: 'Visualization Technique · 07:09', desc: '정적인 한 장 HTML을 넘어, 아키텍처 상자를 클릭할 때마다 역할·파일:줄번호·22개 플레이북 단계별 자동 재생 애니메이션·실시간 스킬 검색 필터가 동작하도록 만들어 이해 속도를 극대화합니다.', cmd: '/visualize Interactive HTML로 디테일하게 보여줘' },
+      { cat: 'tech', name: '9. into quiz (메타인지 게이미피케이션)', tag: 'Output Mode · into/outputs/quiz.md', desc: 'Rust Book Quiz 연구 기반으로 꼭 알아야 할 것 3~7개를 먼저 뽑아 숨기고 6문항을 출제합니다. 답변 시 [확실/찍음]을 구분하게 하고, 고른 오답이 언제 참이 되는지와 1주일 뒤 다시 풀 문제를 알려줍니다.', cmd: '이 문서를 into quiz 자세히로 문제 내줘' },
+      { cat: 'tech', name: '10. into shorts & longform (영상 대본)', tag: 'Output Mode · into/outputs/shorts.md', desc: 'PaperTok 연구 기반으로 자료에서 가장 짐작과 다른 훅(Hook) 하나와 예시 하나만 골라 55초(9:16) 모션 그래픽 쇼츠 또는 10분(16:9) 롱폼 스토리보드 표(초당 5음절 계산)로 변환합니다.', cmd: '이 논문을 into paper 쇼츠 대본으로 만들어줘' },
+      { cat: 'repo', name: '11. workflow-orchestrator (단일 작업 조율)', tag: 'Installed · .agents/skills/workflow-orchestrator', desc: 'Firstmate에서 영감을 받은 단일 작업 오케스트레이터. 조율자는 직접 파일을 수정하지 않고 Subagent들에게 조사·계획·구현·검증·리뷰를 단계별로 위임하며 Git worktree 격리와 근거만 검수합니다.', cmd: 'npx skills add jha0313/skills_repo --skill workflow-orchestrator' },
+      { cat: 'repo', name: '12. ai-readiness-cartography (AI 준비도 채점)', tag: 'Installed · .agents/skills/ai-readiness-cartography', desc: '저장소가 코딩 에이전트와 일할 준비(CLAUDE.md, AGENTS.md, 검증 하네스 등 7개 카테고리)가 되었는지 100점 만점으로 채점하고 근거 JSON과 한 장짜리 HTML 대시보드를 생성합니다.', cmd: 'npx skills add jha0313/skills_repo --skill ai-readiness-cartography' },
+      { cat: 'repo', name: '13. skill-evaluator & eval-writer (스킬 평가)', tag: 'Installed · .agents/skills/skill-evaluator', desc: '설치된 에이전트 스킬의 계약에서 테스트 케이스와 루브릭, 부정 라우팅(Negative Routing)을 생성하고 격리 샌드박스에서 실행해 줄 단위 인용 근거와 함께 PASS/FAIL을 채점합니다.', cmd: 'npx skills add jha0313/skills_repo --skill skill-evaluator' },
+      { cat: 'repo', name: '14. skills-lint & improve-token-efficiency', tag: 'Installed · .agents/skills/skills-lint', desc: 'skills-lint는 스킬 폴더의 설명 길이·중복 트리거·깨진 링크를 정적 검사하고, improve-token-efficiency는 세션 기록을 모아 토큰 비용과 캐시 적중률 HTML 보고서를 만듭니다.', cmd: 'npx skills add jha0313/skills_repo --skill improve-token-efficiency' },
+      { cat: 'repo', name: '15. codex-review & time-convert', tag: 'Installed · .agents/skills/codex-review', desc: 'codex-review는 타사 모델(OpenAI Codex CLI)에게 코드·설계 리뷰(Second Opinion)를 맡겨 교차 검증하고, time-convert는 글로벌 시간대/서머타임/남은 시간을 파이썬 스크립트(when.py)로 정확히 계산합니다.', cmd: 'npx skills add jha0313/skills_repo --skill codex-review' }
+    ];
+
+    function setSkillCat(cat) {
+      currentSkillCat = cat;
+      document.getElementById('catBtnAll').classList.toggle('active', cat === 'all');
+      document.getElementById('catBtnCore').classList.toggle('active', cat === 'core');
+      document.getElementById('catBtnTech').classList.toggle('active', cat === 'tech');
+      document.getElementById('catBtnRepo').classList.toggle('active', cat === 'repo');
+      filterSkills();
+    }
+
+    function filterSkills() {
+      var q = (document.getElementById('skillSearchInput').value || '').toLowerCase();
+      var container = document.getElementById('skillsGrid');
+      var html = '';
+      for (var i = 0; i < SKILLS_DATA.length; i++) {
+        var s = SKILLS_DATA[i];
+        if (currentSkillCat !== 'all' && s.cat !== currentSkillCat) continue;
+        if (q && s.name.toLowerCase().indexOf(q) === -1 && s.desc.toLowerCase().indexOf(q) === -1 && s.tag.toLowerCase().indexOf(q) === -1) continue;
+        var cmdId = 'skillCmd' + i;
+        html += '<div class="card skill-card">' +
+          '<div>' +
+            '<span class="badge" style="margin-bottom:8px;">' + s.tag + '</span>' +
+            '<h3 style="font-size:1.2rem; margin-bottom:8px;">' + s.name + '</h3>' +
+            '<p class="text-secondary" style="font-size:0.92rem;">' + s.desc + '</p>' +
+          '</div>' +
+          '<div class="cmd-box">' +
+            '<code id="' + cmdId + '" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + s.cmd + '</code>' +
+            '<button class="copy-btn" onclick="copyText(\'' + cmdId + '\')">복사</button>' +
+          '</div>' +
+        '</div>';
+      }
+      container.innerHTML = html || '<p class="text-secondary">조건에 맞는 스킬이 없습니다.</p>';
+    }
+
+    function copyText(elId) {
+      var el = document.getElementById(elId);
+      if (!el) return;
+      navigator.clipboard.writeText(el.textContent);
+    }
+
+    // === Interactive Control 6: into quiz Engine (6 Questions + Confident/Guessed) ===
+    var QUIZ_QUESTIONS = [
+      {
+        q: 'Q1. [가려내기 · 말투 제어] 생소한 오픈소스 코드베이스(예: pstack)의 첫 진입 장벽을 30초 만에 낮추기에는 좋지만, 너무 추상화(Abstract)되어 있어 실무 엔지니어링 디테일을 파악할 때는 ASD-STE100으로 넘어가야 하는 기법은?',
+        opts: [
+          'A. ELI5 (Explain Like I\'m Five — 5살 눈높이 비유)',
+          'B. ASD-STE100 (항공우주 표준 기술 영어)',
+          'C. into design-doc (설계 문서 대안 비교 포맷)'
+        ],
+        ans: 0,
+        why: 'ELI5는 어려운 기술 용어를 빼고 주방 요리사 비유 등으로 첫 직관을 열어주지만, 추상화로 인해 깊게 나아갈 때는 한계가 있어 항공 표준 언어인 ASD-STE100으로 넘어가야 합니다.',
+        wrongTrue: [
+          '',
+          '고른 B(ASD-STE100)는 비유로 추상화할 때가 아니라, 위급한 항공 교신처럼 수식어 없이 테크니컬한 디테일을 콤팩트하게 모두 담아 받고 싶을 때 참입니다.',
+          '고른 C(into design-doc)는 말투가 아니라 RFC/ADR 설계 문서의 고른 안·버린 안·트레이드오프를 비교할 때 참입니다.'
+        ],
+        src: '원문 근거: clean_transcript.txt (03:49~05:30)'
+      },
+      {
+        q: 'Q2. [역할 경계 · into 스킬] 다운로드한 into 스킬(into/SKILL.md)이 직접 결정하는 것과 다른 스킬에 위임하는 것의 경계로 올바른 것은?',
+        opts: [
+          'A. into는 HTML 색상 테마와 Chart.js 그래프까지 직접 렌더링한다.',
+          'B. into는 자료 종류에 따른 "무엇을 어떤 순서로(설명의 칸과 순서)"만 정하고, 말투(ELI5/STE100)는 사용자 입력이, 시각적 모양은 visualize 스킬이 담당한다.',
+          'C. into는 요청받은 코드의 버그를 직접 수정하고 git commit까지 자동으로 수행한다.'
+        ],
+        ans: 1,
+        why: 'into/SKILL.md 첫 표에 명시된 것처럼 into는 오직 "무엇을 어떤 순서로(formats/)"만 정하는 가벼운 스캐폴딩 스킬이며, 시각적 렌더링은 visualize 등에 넘깁니다.',
+        wrongTrue: [
+          '고른 A는 into가 아니라 careerhackeralex/visualize 스킬(references/skeleton.md)을 함께 호출했을 때 참입니다.',
+          '',
+          '고른 C는 into가 절대 쓰이지 않는 상황(코드를 고치는 일에는 쓰지 않는다, into/SKILL.md:L19)이며 chief-of-staff의 ship 워커가 담당할 일입니다.'
+        ],
+        src: '원문 근거: into/SKILL.md:L8-L19 ("into는 그 순서와 칸만 정한다")'
+      },
+      {
+        q: 'Q3. [까닭 · PR 포맷] into/formats/pr.md 규칙에서 PR 설명 본문(작성자의 말)과 실제로 바뀐 코드 줄(diff)이 서로 다를 때 에이전트는 어떻게 행동해야 하는가?',
+        opts: [
+          'A. 작성자의 의도를 존중하여 PR 본문 설명을 그대로 요약하고 diff의 차이는 무시한다.',
+          'B. 실제로 바뀐 줄(diff)을 사실로 채택하여 동작 변화를 쓰고, PR 본문 설명과 실제 코드가 다르다는 점을 명시한다.',
+          'C. 요약을 중단하고 PR을 자동으로 Close 처리한다.'
+        ],
+        ans: 1,
+        why: 'PR 본문은 작성자의 주장일 뿐이고 실제 런타임 동작을 결정하는 것은 diff(바뀐 줄)이므로, 바뀐 줄을 사실로 쓰고 본문과 다르다고 적어야 리뷰 사고를 막을 수 있습니다.',
+        wrongTrue: [
+          '고른 A는 코드(diff)와 본문이 100% 일치할 때만 문제가 없으며, 불일치할 때 본문만 믿으면 침묵의 버그가 프로덕션에 머지됩니다.',
+          '',
+          '고른 C는 into의 역할이 아닙니다. into는 읽기 전용 설명 스캐폴딩이며 외부 상태를 변경하지 않습니다.'
+        ],
+        src: '원문 근거: into/formats/pr.md:L20 ("본문은 작성자의 말이고 실제로 바뀐 줄(diff)이 사실이다")'
+      },
+      {
+        q: 'Q4. [흐름 · 도메인 전문가 커리큘럼] into/formats/curriculum.md가 새로운 도메인(예: 유튜브 크리에이터, YC 스타트업 CEO, PHY 모뎀 온보딩) 커리큘럼을 짤 때 강제하는 "거꾸로 설계(Understanding by Design)" 순서는?',
+        opts: [
+          'A. 유명한 책/링크 목록 20개 수집 ➔ 1주차~10주차 이론 요약 ➔ 마지막에 느낌 정리',
+          'B. 끝나면 할 수 있는 관찰 가능한 행동(비전) ➔ 그것을 증명하는 졸업 과제와 객관적 채점표 ➔ 배울 활동과 오늘 당장 시작할 첫 주 과제',
+          'C. 객관식 시험 100문제 출제 ➔ 오답 노트 작성 ➔ 용어 사전 암기'
+        ],
+        ans: 1,
+        why: 'curriculum.md는 "거꾸로 짠다: 끝에 할 수 있는 일 ➔ 그것을 보여 주는 증거(졸업 과제) ➔ 배울 것" 순서를 강제하며, 자료 목록부터 모으는 것을 대표적인 실수로 금지합니다.',
+        wrongTrue: [
+          '고른 A는 curriculum.md:L23에서 "실수: 자료 목록부터 모으지 않는다. 결과물 없는 섹션을 두지 않는다"고 명시적으로 금지한 방식입니다.',
+          '',
+          '고른 C는 커리큘럼 설계가 아니라 into/outputs/quiz.md(퀴즈 출력)에 해당합니다.'
+        ],
+        src: '원문 근거: into/formats/curriculum.md:L5-L24'
+      },
+      {
+        q: 'Q5. [상황 판단 · 에이전트 스킬 점검] 새로운 외부 에이전트 스킬 폴더를 받아 into skill 포맷으로 "깔아도 안전한지" 분석할 때 반드시 지켜야 할 규칙은?',
+        opts: [
+          'A. SKILL.md 문서의 설명만 읽고 안전 여부를 판단한다.',
+          'B. SKILL.md만 읽지 않고 반드시 scripts/ 폴더 안의 실제 스크립트 코드를 열어 무엇을 실행하고 외부 네트워크로 무엇을 보내는지 확인한다.',
+          'C. 일단 프로덕션 워크스페이스에서 실행해 본 뒤 에러가 나는지 본다.'
+        ],
+        ans: 1,
+        why: 'SKILL.md 문서에는 안전하다고 적혀 있어도 실제 스크립트가 외부 전송이나 파일 삭제를 할 수 있으므로, into/formats/skill.md:L21은 반드시 스크립트를 직접 열어보도록 강제합니다.',
+        wrongTrue: [
+          '고른 A는 skill.md:L21에서 "실수: SKILL.md만 읽지 않는다. 스크립트를 열어 실제로 하는 일을 본다"고 경고한 위험한 방식입니다.',
+          '',
+          '고른 C는 무균 샌드박스나 코드 확인 없이 본 환경을 오염시키는 행위로 절대 금지됩니다.'
+        ],
+        src: '원문 근거: into/formats/skill.md:L8, L21'
+      },
+      {
+        q: 'Q6. [오케스트레이션 · chief-of-staff] 비서실장(chief-of-staff) 스킬에서 하나의 마스터 세션이 하위 워커에게 작업을 배정할 때 쓰는 3가지 작업 분류(ship · run · scout)의 설명으로 옳은 것은?',
+        opts: [
+          'A. 비서실장 세션이 직접 코드를 고치고(ship), 테스트를 돌리고(run), PR까지 바로 머지한다.',
+          'B. ship은 격리된 작업 공간에서 코드 수정 및 PR 생성, run은 기존 명령 실행으로 산출물 생성, scout는 읽기 전용 조사·진단·리뷰이며, 비서실장은 관리와 직접 근거 확인(checked)만 수행한다.',
+          'C. scout 워커가 외부 서버 배포와 브랜치 삭제를 승인 없이 자동 수행한다.'
+        ],
+        ans: 1,
+        why: '비서실장(chief-of-staff)은 관리·지시서(brief.md)·근거 확인(checked)만 하고 실제 조사(scout), 실행(run), 코드 수정(ship)은 워커가 수행하며 머지·게시·삭제는 매번 사용자 승인을 받습니다.',
+        wrongTrue: [
+          '고른 A는 chief-of-staff/SKILL.md:L86("하지 말 것: 작업자 대신 조사하거나 고치거나 승인받은 명령을 실행하기. 한 쪽이 확인까지 하면 5단계 검증이 사라진다")에 정면 위배됩니다.',
+          '',
+          '고른 C는 scout가 읽기 전용(L49)이라는 규칙과 외부 전송/삭제는 매번 사용자 승인을 받아야 한다는 규칙(L64)에 위배됩니다.'
+        ],
+        src: '원문 근거: chief-of-staff/SKILL.md:L14, L47-L66'
+      }
+    ];
+
+    var quizState = {}; // idx -> { selectedOpt, confidence: 'sure'|'guess', correct: bool }
+
+    function toggleCoreTakeaways() {
+      var box = document.getElementById('coreTakeawaysBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      var html = '';
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var item = QUIZ_QUESTIONS[i];
+        html += '<div class="card quiz-card" id="qCard' + i + '">' +
+          '<h3 style="font-size:1.12rem; margin-bottom:12px;">' + item.q + '</h3>' +
+          '<div id="qOpts' + i + '">';
+        for (var j = 0; j < item.opts.length; j++) {
+          html += '<button class="quiz-opt" id="qOpt_' + i + '_' + j + '" onclick="chooseQuizOpt(' + i + ',' + j + ')">' + item.opts[j] + '</button>';
+        }
+        html += '</div>' +
+          '<div class="conf-group">' +
+            '<span class="text-secondary" style="font-size:0.85rem;">내 확신도 선택 후 채점:</span>' +
+            '<button class="pill-btn" onclick="submitQuizAns(' + i + ',\'sure\')">🎯 확실 (Confident)</button>' +
+            '<button class="pill-btn" onclick="submitQuizAns(' + i + ',\'guess\')">🎲 찍음 (Guessed)</button>' +
+          '</div>' +
+          '<div class="feedback-box" id="qFeed' + i + '"></div>' +
+        '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function chooseQuizOpt(qIdx, optIdx) {
+      if (!quizState[qIdx]) quizState[qIdx] = {};
+      quizState[qIdx].selectedOpt = optIdx;
+      for (var j = 0; j < 3; j++) {
+        var btn = document.getElementById('qOpt_' + qIdx + '_' + j);
+        if (btn) btn.classList.toggle('selected', j === optIdx);
+      }
+    }
+
+    function submitQuizAns(qIdx, conf) {
+      var st = quizState[qIdx];
+      if (!st || typeof st.selectedOpt === 'undefined') {
+        alert('먼저 보기(A, B, C) 중 하나를 클릭해 선택해 주세요!');
+        return;
+      }
+      var item = QUIZ_QUESTIONS[qIdx];
+      var isCorrect = (st.selectedOpt === item.ans);
+      st.confidence = conf;
+      st.correct = isCorrect;
+      st.submitted = true;
+
+      var feedEl = document.getElementById('qFeed' + qIdx);
+      feedEl.style.display = 'block';
+      feedEl.style.borderLeftColor = isCorrect ? 'var(--positive)' : 'var(--negative)';
+
+      var statusTitle = isCorrect
+        ? (conf === 'sure' ? '✅ 정답입니다! (🎯 확실하게 이해함)' : '⚠️ 찍어서 맞혔습니다! (🎲 into quiz 규칙상 1주일 뒤 재복습 대상)')
+        : '❌ 오답입니다! (내일 & 1주일 뒤 필수 복습 대상)';
+
+      var wrongExplanation = (!isCorrect && item.wrongTrue[st.selectedOpt])
+        ? '<div style="margin-top:8px; color:var(--warning);"><strong>💡 고른 오답은 언제 참인가:</strong> ' + item.wrongTrue[st.selectedOpt] + '</div>'
+        : '';
+
+      feedEl.innerHTML =
+        '<div style="font-weight:700; color:' + (isCorrect ? 'var(--positive)' : 'var(--negative)') + ';">' + statusTitle + '</div>' +
+        '<div style="margin-top:6px; font-size:0.93rem;"><strong>까닭:</strong> ' + item.why + '</div>' +
+        wrongExplanation +
+        '<div style="margin-top:8px; font-size:0.82rem; color:var(--text-secondary); font-family:Consolas,monospace;">📌 ' + item.src + '</div>';
+
+      updateQuizScorecard();
+    }
+
+    function updateQuizScorecard() {
+      var answered = 0, sureCorrect = 0, reviewList = [];
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var st = quizState[i];
+        if (st && st.submitted) {
+          answered++;
+          if (st.correct && st.confidence === 'sure') {
+            sureCorrect++;
+          } else {
+            reviewList.push('Q' + (i + 1) + (st.correct ? '(찍어서 맞힘)' : '(오답)'));
+          }
+        }
+      }
+      var textEl = document.getElementById('quizScoreText');
+      if (reviewList.length === 0) {
+        textEl.innerHTML = '현재 <strong>' + answered + ' / 6문항</strong> 풀이 완료 · 확실하게 맞힌 문항: <strong style="color:var(--positive);">' + sureCorrect + '개</strong> (복습 필요 문항 없음 🎉)';
+      } else {
+        textEl.innerHTML = '현재 <strong>' + answered + ' / 6문항</strong> 풀이 완료 · 확실하게 맞힌 문항: <strong style="color:var(--positive);">' + sureCorrect + '개</strong><br>' +
+          '🔄 <strong>into quiz 간격 반복(내일 &amp; 1주일 뒤 다시 풀 번호):</strong> <span style="color:var(--warning);font-weight:700;">' + reviewList.join(', ') + '</span>';
+      }
+    }
+
+    // === Chart.js Initialization ===
+    var chartsBuilt = false;
+    function buildCharts() {
+      if (chartsBuilt || typeof Chart === 'undefined') return;
+      var isDark = document.documentElement.classList.contains('theme-dark');
+      var textColor = isDark ? '#EDEDED' : '#0F172A';
+      var gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+
+      ChartManager.safeInit('comprehensionChart', {
+        type: 'bar',
+        data: {
+          labels: [
+            '1. 그냥 "설명해 줘" (기본 장문)',
+            '2. ELI5 (5살 비유 단독)',
+            '3. ASD-STE100 (항공 표준어)',
+            '4. visualize (한 장 정적 HTML)',
+            '5. into 12포맷 + Interactive HTML + Quiz'
+          ],
+          datasets: [
+            {
+              label: '기술 디테일 & 아키텍처 보존율 (%)',
+              data: [75, 35, 92, 88, 98],
+              backgroundColor: 'rgba(56, 189, 248, 0.8)',
+              borderRadius: 6
+            },
+            {
+              label: '직관적 이해 속도 & 행동 전환율 (%)',
+              data: [30, 82, 78, 86, 96],
+              backgroundColor: 'rgba(16, 185, 129, 0.8)',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: { enabled: true, mode: 'index', intersect: false },
+            legend: { labels: { color: textColor, font: { size: 13 } } }
+          },
+          layout: { padding: 20 },
+          scales: {
+            x: { ticks: { color: textColor, font: { size: 12 } }, grid: { color: gridColor } },
+            y: { beginAtZero: true, max: 100, ticks: { color: textColor, font: { size: 12 } }, grid: { color: gridColor } }
+          }
+        }
+      });
+      chartsBuilt = true;
+    }
+
+    function onThemeChange() {
+      chartsBuilt = false;
+      ChartManager.destroyAll();
+      setTimeout(buildCharts, 60);
+    }
+
+    // === Scroll Reveal & Counters ===
+    document.addEventListener('DOMContentLoaded', function() {
+      applyTheme(currentTheme);
+      selectPipeNode(0);
+      renderFormatTabs();
+      filterSkills();
+      renderQuiz();
+      buildCharts();
+
+      document.querySelectorAll('[data-reveal]').forEach(function(el) { el.classList.add('reveal'); });
+      var revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+    });
+  </script>
+</body>
+</html>
