@@ -4,7 +4,7 @@ title: Wiki Index
 
 # Wiki Index
 
-*This index is automatically maintained. Last updated: 2026-10-31*
+*This index is automatically maintained. Last updated: 2026-11-30*
 
 ## Concepts
 
@@ -27,10 +27,12 @@ title: Wiki Index
 - [[clang-codegraph]]
 - [[cognitive-overload]]
 - [[commit-linked-knowledge]]
+- [[comprehension-bottleneck]]
 - [[context-compression]]
 - [[e2e-agentic-engineering-workflow]]
 - [[e2e-autonomous-driving]]
 - [[embedded-software]]
+- [[eval-driven-development]]
 - [[evidence-driven-engineering]]
 - [[fact-and-feeling-technique]]
 - [[graph-rag]]
@@ -55,6 +57,7 @@ title: Wiki Index
 - [[physical-ai]]
 - [[predictive-maintenance]]
 - [[problem-definition]]
+- [[psychological-safety-leadership]]
 - [[semantic-codegraph-indexer]]
 - [[sim-to-real-transfer]]
 - [[slide-video-workflow]]
@@ -66,13 +69,12 @@ title: Wiki Index
 - [[yamani-paradox]]
 - [[yield-curve-inversion]]
 
-
-
 ## Entities
 
 - [[ai-readiness-cartography]]
 - [[boston-dynamics-atlas]]
 - [[career-hacker-alex]]
+- [[chief-of-staff-skill]]
 - [[codemate]]
 - [[ecc]]
 - [[fable-5-1]]
@@ -84,8 +86,8 @@ title: Wiki Index
 - [[hackers-chloe]]
 - [[harness-framework]]
 - [[headroom]]
-
 - [[improve-token-efficiency]]
+- [[into-skill]]
 - [[isaac-groot]]
 - [[meta-astryx]]
 - [[neo4j]]
@@ -99,14 +101,14 @@ title: Wiki Index
 - [[optimus]]
 - [[presentation-slides-generator]]
 - [[rhema]]
+- [[second-brain-eval-kit]]
 - [[slotstream]]
 - [[smolcoder]]
 - [[tokenjuice]]
 - [[unitree]]
+- [[visualize-skill]]
 - [[weknora]]
 - [[xwiki]]
-
-
 
 ## Skills
 
@@ -139,4 +141,6 @@ title: Wiki Index
 - [[2026-08-24]]
 - [[2026-09-03]]
 - [[2026-09-05]]
+- [[2026-09-13]]
+- [[2026-09-14]]
 - [[digest-2026-08-17-daily]]

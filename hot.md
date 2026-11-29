@@ -1,9 +1,21 @@
 ---
 title: Hot Cache
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 ## Recent Activity
+- **Understanding Bottleneck Lecture (`G1JkA_W-dYM`), 12 Skills Installation & Interactive HTML App (2026-11-30):**
+  - **강의 전수 분석 및 아카이빙 (`_sources/Study/AI-Lectures/실밸개발자/20261130_Understanding_Bottleneck_and_Into_Skill/`):** 실밸개발자(Meta 시니어 엔지니어 하재상)의 *"이해가 병목이다 | AI 답을 내 것으로 만드는 법"* 25분 10초 전문 자막 추출(`clean_transcript.txt`), 15대 스킬·기법 마스터 노트(`01_Understanding_Bottleneck_and_Skills_Master_Notes.md`), 그리고 `into` + `visualize` 스킬 아키텍처로 구현한 단일 인터랙티브 HTML 웹앱(`02_Interactive_Lecture_Into_Visualize.html`) 구축.
+  - **12개 에이전트 스킬 로컬 설치 완료 (`.agents/skills/`):** `jha0313/skills_repo` 및 `careerhackeralex/visualize`에서 `into`(12종 자료 포맷 × 3단계 깊이 × 3종 출력), `visualize`(다크/라이트 테마 스켈레톤 기반 인터랙티브 HTML), `chief-of-staff`, `workflow-orchestrator`, `ai-readiness-cartography`, `skill-evaluator`, `eval-writer`, `skills-lint`, `codex-review`, `improve-token-efficiency`, `time-convert`, `disk-cleanup-analyzer` 총 12개 스킬 설치.
+  - **위키 지식 그래프 증류 (`wiki-organize`):**
+    - Concepts: [[concepts/comprehension-bottleneck|이해 병목과 점진적 공개]], [[concepts/eval-driven-development|평가 주도 개발 (EDD)]], [[concepts/psychological-safety-leadership|심리적 안전감과 용기 있는 리더십]], [[concepts/issueops]], [[concepts/cognitive-overload]].
+    - Entities: [[entities/into-skill|into 스킬]], [[entities/visualize-skill|visualize 스킬]], [[entities/chief-of-staff-skill|chief-of-staff 스킬]], [[entities/second-brain-eval-kit|Second Brain Eval Kit]].
+    - Reference: [[references/AI-Tools/ai-agent-skills-catalog|AI 에이전트 스킬 & 도구 카탈로그]] 갱신 및 `_sources/_index.md`(총 98개 소스 파일: Study 52, News 27, Projects 12, Books 4, Clippings 3) 동기화.
+- **Multi-Book Mobile Photo Reading Note Automation & Dare to Lead Organization Culture Mapping (2026-11-29):**
+  - **《리더의 용기(Dare to Lead)》 조직문화 노트:** `_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md` 생성 (브레네 브라운 4대 용기 스킬셋 × PHY SW 그룹 173건 1-on-1 진단 3대 병목 및 Stop-List 1:1 매핑).
+  - **모바일 다중도서 사진 독서노트 자동화 파이프라인 구축 (IssueOps + EDD 14-TC 100/100 Rubric):**
+    - `.github/ISSUE_TEMPLATE/book_note.md`(인앱 동적 도서 카탈로그), `.github/workflows/agent_book_note.yml`, `sys_book_note_ci.yml`, `ops_update_topic.yml`, `scripts/cloud_book_agent.py`, `tests/test_book_note_edd.py` 구축.
+    - 기존 누적 독서 노트 전문 렌더링 + `✨ NEW UPDATE` 에메랄드 하이라이트 박스 + 2-Button 승인/재요약 루프 HTML 이메일 구현 및 실전 모바일 이슈(`#11`, `#12`, `#13`) E2E 검증 완료.
 - **Meta Astryx (`meta/astryx`) Agent-Native Architecture & Knowledge Contracts Study (2026-11-08):**
   - **연구 노트 및 엔티티 신설:** `_sources/Study/Agentic-Engineering/Meta-Astryx/20261108_Meta_Astryx_Architecture.md` 및 [[entities/meta-astryx|Meta Astryx (meta/astryx)]] 생성.
   - **핵심 아키텍처 해부:** (1) 파이프(`|`) 구분자 기반 초고밀도 `AGENTS.md` 및 500ms 부트스트랩 `--dense`/`--skeleton` CLI, (2) 스펙-코드 양방향 링커 `pnpm specs:for <path>` 및 `authority: draft | current | archived` 상태 머신, (3) `review-applicability:v1` 시맨틱 트리거 리뷰 라우팅, (4) `internal/vibe-tests` 5대 공정 평가 불변조건 및 `/vibe-test --degradation` 10턴 문맥 열화 곡선 측정 체계 도출 및 모바일 PHY 임베디드 SW 그룹 적용 전략 수립.

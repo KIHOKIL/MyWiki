@@ -224,3 +224,4 @@ npx skills add jha0313/skills_repo --skill ai-readiness-cartography
   2. GitHub [`jha0313/skills_repo`](https://github.com/jha0313/skills_repo) 클론 본 전체: `into/SKILL.md`, `into/formats/*.md` (12개 포맷 파일 전수), `into/outputs/*.md` (3개 출력 파일 전수), `chief-of-staff/SKILL.md`, `workflow-orchestrator/SKILL.md`, `ai-readiness-cartography/SKILL.md`, `skill-evaluator/SKILL.md`, `eval-writer/SKILL.md`, `skills-lint/SKILL.md`, `codex-review/SKILL.md`, `improve-token-efficiency/SKILL.md`, `time-convert/SKILL.md`, `disk-cleanup-analyzer/SKILL.md`.
   3. GitHub [`careerhackeralex/visualize`](https://github.com/careerhackeralex/visualize) 클론 본 전체: `skills/visualize/SKILL.md` 및 `references/skeleton.md`.
 - **못 읽은 자료:** 영상 화면에 잠깐 스쳐 지나간 `pstack` 원본 저장소(`cursor/plugins/tree/main/pstack`)의 개별 플레이북 22개 마크다운 본문은 영상 자막 내 강사의 시연 설명(`08:12 ~ 11:23`)을 근거로 기술함.
+

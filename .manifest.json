@@ -398,5 +398,58 @@
       "entities/farol.md",
       "synthesis/phy-sw-ai-code-review-strategy.md"
     ]
+  },
+  "_sources/Study/Agentic-Engineering/Meta-Astryx/20261108_Meta_Astryx_Architecture.md": {
+    "path": "_sources/Study/Agentic-Engineering/Meta-Astryx/20261108_Meta_Astryx_Architecture.md",
+    "timestamps": {
+      "ingested": "2026-11-30T00:25:00+09:00"
+    },
+    "pages_produced": [
+      "entities/meta-astryx.md",
+      "concepts/eval-driven-development.md"
+    ]
+  },
+  "_sources/Study/AI-Lectures/실밸개발자/20261108_2ndBrain_and_Eval/01_Meta_Senior_2ndBrain_and_Eval_Notes.md": {
+    "path": "_sources/Study/AI-Lectures/실밸개발자/20261108_2ndBrain_and_Eval/01_Meta_Senior_2ndBrain_and_Eval_Notes.md",
+    "timestamps": {
+      "ingested": "2026-11-30T00:25:00+09:00"
+    },
+    "pages_produced": [
+      "concepts/eval-driven-development.md",
+      "entities/second-brain-eval-kit.md"
+    ]
+  },
+  "_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md": {
+    "path": "_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md",
+    "timestamps": {
+      "ingested": "2026-11-30T00:25:00+09:00"
+    },
+    "pages_produced": [
+      "concepts/psychological-safety-leadership.md"
+    ]
+  },
+  "_sources/Books/📐_모바일_다중도서_독서노트_자동화_Design_Doc.md": {
+    "path": "_sources/Books/📐_모바일_다중도서_독서노트_자동화_Design_Doc.md",
+    "timestamps": {
+      "ingested": "2026-11-30T00:25:00+09:00"
+    },
+    "pages_produced": [
+      "concepts/issueops.md",
+      "concepts/eval-driven-development.md"
+    ]
+  },
+  "_sources/Study/AI-Lectures/실밸개발자/20261130_Understanding_Bottleneck_and_Into_Skill/01_Understanding_Bottleneck_and_Skills_Master_Notes.md": {
+    "path": "_sources/Study/AI-Lectures/실밸개발자/20261130_Understanding_Bottleneck_and_Into_Skill/01_Understanding_Bottleneck_and_Skills_Master_Notes.md",
+    "timestamps": {
+      "ingested": "2026-11-30T00:25:00+09:00"
+    },
+    "pages_produced": [
+      "concepts/comprehension-bottleneck.md",
+      "concepts/cognitive-overload.md",
+      "entities/into-skill.md",
+      "entities/visualize-skill.md",
+      "entities/chief-of-staff-skill.md",
+      "references/AI-Tools/ai-agent-skills-catalog.md"
+    ]
   }
 }

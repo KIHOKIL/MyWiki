@@ -4,6 +4,15 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-11-30 00:25] CHORE: Wiki-Organize 3-Step Pipeline Execution (Comprehension Bottleneck, Multi-Book IssueOps & Eval Suite)
+  - **Step 1 (Ingest):**
+    - Distilled `_sources/Study/AI-Lectures/실밸개발자/20261130_Understanding_Bottleneck_and_Into_Skill/01_Understanding_Bottleneck_and_Skills_Master_Notes.md` (`G1JkA_W-dYM`), `_sources/Study/AI-Lectures/실밸개발자/20261108_2ndBrain_and_Eval/01_Meta_Senior_2ndBrain_and_Eval_Notes.md`, `_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md`, and `_sources/Books/📐_모바일_다중도서_독서노트_자동화_Design_Doc.md`.
+    - **Concepts Created/Updated:** [[concepts/comprehension-bottleneck]], [[concepts/eval-driven-development]], [[concepts/psychological-safety-leadership]], [[concepts/issueops]], [[concepts/cognitive-overload]].
+    - **Entities Created:** [[entities/into-skill]], [[entities/visualize-skill]], [[entities/chief-of-staff-skill]], [[entities/second-brain-eval-kit]].
+    - **Reference Updated:** [[references/AI-Tools/ai-agent-skills-catalog|AI 에이전트 스킬 & 도구 카탈로그]] (12 installed skills in `.agents/skills/` registered).
+  - **Step 2 (Generate-Index):** Executed `scripts/generate_index.py` across all 6 `_sources/` directories (total 98 source files: Books 4, Clippings 3, News 27, Projects 12, Study 52, Work-Ideas 0).
+  - **Step 3 (Wiki-Lint & Link):** Synchronized master `index.md`, `.manifest.json`, `log.md`, and `hot.md`; verified zero broken wikilinks and full frontmatter compliance.
+
 - [2026-11-08 21:10] FEAT: Meta Astryx (`meta/astryx`) Deep Architecture Analysis & 2nd Brain / Eval Full Suite
   - **Meta Astryx Study & Entity:** Created `_sources/Study/Agentic-Engineering/Meta-Astryx/20261108_Meta_Astryx_Architecture.md` and [[entities/meta-astryx|Meta Astryx (meta/astryx)]] analyzing its 4 Agent-Native pillars: pipe-delimited ultra-dense `AGENTS.md` + `--dense` CLI, `pnpm specs:for <path>` bidirectional Knowledge Contracts (`authority: draft | current | archived`), semantic trigger review routing (`review-applicability:v1`), and `internal/vibe-tests` (5 Checker Protocol invariants + 10-turn context degradation curve `/vibe-test --degradation`).
   - **Meta Senior 2nd Brain & Eval Lecture Suite (`AyKq4zFfrlc`):** Built 8-format study suite in `_sources/Study/AI-Lectures/실밸개발자/20261108_2ndBrain_and_Eval/` including Bento Grid PPTX (`08_Bento_Grid_Presentation.pptx` with concentric rounded rectangle curved accent bars & COM visual QA) and CV-extracted Instructor Original Slidebook (`09_Instructor_Original_Slides_Book.pdf` & `10_Instructor_Original_Slides_Deck.pptx`, 68 slides).
