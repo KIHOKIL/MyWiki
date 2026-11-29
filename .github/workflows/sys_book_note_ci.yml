@@ -1,0 +1,43 @@
+name: Book Note EDD & Rubric CI Gatekeeper (L4)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/agent_book_note.yml"
+      - ".github/workflows/ops_update_topic.yml"
+      - ".github/workflows/sys_book_note_ci.yml"
+      - ".github/ISSUE_TEMPLATE/book_note.md"
+      - "scripts/cloud_book_agent.py"
+      - "scripts/book_memo_sync.py"
+      - "tests/test_book_note_edd.py"
+  pull_request:
+    paths:
+      - ".github/workflows/agent_book_note.yml"
+      - ".github/workflows/ops_update_topic.yml"
+      - ".github/workflows/sys_book_note_ci.yml"
+      - ".github/ISSUE_TEMPLATE/book_note.md"
+      - "scripts/cloud_book_agent.py"
+      - "scripts/book_memo_sync.py"
+      - "tests/test_book_note_edd.py"
+  workflow_dispatch:
+
+jobs:
+  edd-and-rubric-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install Pillow requests
+
+      - name: Execute 12 Golden Test Cases & 5-Pillar Rubric Judge in Sandbox
+        run: |
+          python tests/test_book_note_edd.py

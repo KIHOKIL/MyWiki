@@ -1,0 +1,19 @@
+{
+  "active_book_id": "dare-to-lead",
+  "google_tasklist_title": "📚 독서 메모",
+  "quick_inbox_path": "_sources/Books/📱_모바일_빠른_독서메모장.md",
+  "books": [
+    {
+      "id": "dare-to-lead",
+      "title": "리더의 용기 (Dare to Lead)",
+      "author": "브레네 브라운 (Brené Brown)",
+      "category": "Future-Insight",
+      "status": "reading",
+      "aliases": ["리더의 용기", "리더의용기", "용기", "브레네", "dare", "dare to lead"],
+      "note_path": "_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md",
+      "purpose": "PHY SW 그룹 1on1 진단 기반 조직 운영 및 심리적 안전감/리더십 인사이트 도출",
+      "started_at": "2026-11-29",
+      "quote_count": 3
+    }
+  ]
+}

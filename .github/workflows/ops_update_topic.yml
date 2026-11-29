@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   update-topic:
+    if: "!startsWith(github.event.issue.title, '[독서]') && !startsWith(github.event.issue.title, '[Book]') && !contains(github.event.issue.labels.*.name, 'book-note')"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

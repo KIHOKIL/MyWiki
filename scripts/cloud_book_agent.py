@@ -1,0 +1,941 @@
+#!/usr/bin/env python3
+"""
+Cloud & Local Multi-Book Reading Note Agent (scripts/cloud_book_agent.py)
+=========================================================================
+Handles:
+1. GitHub Mobile App IssueOps (`issues: [opened]` & `issue_comment: [created]`)
+2. Multi-Book 3-Tier Identification (Title Prefix -> Cover/Header Vision -> Active Book)
+3. 4-Genre Reflection Lens Isolation (Future-Insight, Tech, FinTech, Novels)
+4. Image Auto-Rotation (Landscape -> Upright Portrait) & Archiving (`_raw/books/processed/<book_id>/`)
+5. Block-Level Isolation (`<!-- BOOK_ENTRY_START: issue-N --> ... <!-- BOOK_ENTRY_END: issue-N -->`)
+6. Dynamic In-App Guide Synchronization (`.github/ISSUE_TEMPLATE/book_note.md`)
+7. HTML Email Report with 1-Click Comment Revision Link & Mini Cheatsheet
+"""
+
+import os
+import re
+import sys
+import json
+import smtplib
+import argparse
+import datetime
+import tempfile
+from pathlib import Path
+from typing import Optional, List, Dict, Any, Tuple
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+
+import requests
+from PIL import Image, ImageOps
+
+DEFAULT_VAULT_ROOT = Path(__file__).resolve().parent.parent
+
+# ==============================================================================
+# 4-Genre Reflection Lens Configurations (REQ-06: Genre Lens Isolation)
+# ==============================================================================
+GENRE_CONFIGS: Dict[str, Dict[str, Any]] = {
+    "Future-Insight": {
+        "folder": "Future-Insight",
+        "quote_header": "📖 **책 속 문구 (Quote):**",
+        "reflection_header": "🪞 **우리 그룹의 거울 (Reflection):**",
+        "action_header": "🎯 **그룹장 실천 한 줄 (Micro-Action):**",
+        "system_lens": (
+            "이 책은 리더십/조직문화/경영(Future-Insight) 서적입니다. "
+            "발췌된 문구를 모바일 통신 물리계층(PHY) SW 그룹의 1on1 조직문화 진단(심리적 안전감 회복, "
+            "선행-도메인 파트 R&R 정렬, 회의 3P 효율화, 1-Page 온보딩 SOP, Recognition First)과 연결하여 "
+            "그룹장 관점의 성찰(Reflection)과 내일 당장 실행할 수 있는 구체적 행동(Micro-Action)을 도출하세요."
+        ),
+    },
+    "Tech": {
+        "folder": "Tech",
+        "quote_header": "📖 **핵심 기술 개념 & 원문 (Concept):**",
+        "reflection_header": "🪞 **엔지니어링 아키텍처 연결 (Engineering Insight):**",
+        "action_header": "🎯 **실무 PoC 아이디어 (Tech Action):**",
+        "system_lens": (
+            "이 책은 SW 공학/AI/시스템 아키텍처(Tech) 서적입니다. "
+            "조직문화나 1on1 심리적 안전감 용어를 절대 섞지 마세요! "
+            "오직 모바일 통신 물리계층(PHY) 임베디드 C/C++ 펌웨어 아키텍처, Clang AST 기반 Codebase Graph(2nd Brain), "
+            "AI 코드 리뷰 및 결정론적 Eval 하네스(CI Gate) 관점에서 기술적 통찰과 실무 PoC 적용 아이디어를 도출하세요."
+        ),
+    },
+    "FinTech": {
+        "folder": "FinTech",
+        "quote_header": "📖 **책 속 문구 & 경제 원리 (Quote):**",
+        "reflection_header": "🪞 **거시경제 & 투자 인사이트 (Market Reflection):**",
+        "action_header": "🎯 **투자 원칙 한 줄 (Portfolio Action):**",
+        "system_lens": (
+            "이 책은 경제/투자/재테크(FinTech) 서적입니다. "
+            "회사 업무(1on1, PHY SW, 임베디드, 펌웨어, 모뎀팀 등) 단어를 단 1개도 절대 섞지 마세요! "
+            "오직 거시경제(금리·환율·유동성 사이클), 자산배분(Money Snowball), 안전마진, 리스크 관리 관점에서 "
+            "투자 인사이트와 포트폴리오 실천 원칙을 도출하세요."
+        ),
+    },
+    "Novels": {
+        "folder": "Novels",
+        "quote_header": "📖 **마음에 남는 문장 (Quote):**",
+        "reflection_header": "🪞 **사유와 울림 (Humanities Reflection):**",
+        "action_header": "💬 **여운 한 줄 (Closing Thought):**",
+        "system_lens": (
+            "이 책은 소설/인문/철학/에세이(Novels) 교양 서적입니다. "
+            "회사 업무, 1on1, PHY SW, 임베디드, 코딩, 마일스톤, 스크럼 같은 업무/기술 용어를 단 1개도 절대 사용하지 마세요! "
+            "오직 인간과 삶, 가족, 시간, 내면의 가치관에 대한 순수한 문학적·철학적 사유와 여운만 담백하게 기록하세요."
+        ),
+    },
+}
+
+
+# ==============================================================================
+# Guards & Helpers (TC-SAFE-01, TC-SAFE-04)
+# ==============================================================================
+def should_handle_issue(issue_title: str, labels: Optional[List[str]] = None) -> bool:
+    """Return True ONLY for book note issues ('[독서]', '[Book]', or label 'book-note')."""
+    t = (issue_title or "").strip()
+    lbls = [l.lower() for l in (labels or [])]
+    if "book-note" in lbls or "독서" in lbls:
+        return True
+    if re.match(r"^\[(독서|독서노트|책|book|reading)\]", t, flags=re.IGNORECASE):
+        return True
+    return False
+
+
+def is_bot_actor(actor: str) -> bool:
+    """Return True if the GitHub event actor is a bot to prevent infinite comment loops."""
+    a = (actor or "").strip().lower()
+    return a.endswith("[bot]") or a in ("github-actions", "github-actions[bot]")
+
+
+def slugify(text: str) -> str:
+    clean = re.sub(r"\([^)]*\)", "", text)
+    clean = re.sub(r"[^\w\s-]", "", clean).strip().lower()
+    clean = re.sub(r"[\s_-]+", "-", clean)
+    return clean or f"book-{datetime.date.today().strftime('%Y%m%d')}"
+
+
+def safe_filename(text: str) -> str:
+    clean = re.sub(r"\([^)]*\)", "", text).strip()
+    clean = re.sub(r'[\\/*?:"<>|]', "", clean).strip()
+    clean = re.sub(r"\s+", "_", clean)
+    return clean or "Book"
+
+
+# ==============================================================================
+# Registry, Index & Dynamic Issue Template Management
+# ==============================================================================
+def get_registry_path(vault_root: Path) -> Path:
+    return vault_root / "_sources" / "Books" / "books_registry.json"
+
+
+def load_registry(vault_root: Path = DEFAULT_VAULT_ROOT) -> Dict[str, Any]:
+    reg_path = get_registry_path(vault_root)
+    if not reg_path.exists():
+        default_reg = {
+            "active_book_id": None,
+            "google_tasklist_title": "📚 독서 메모",
+            "quick_inbox_path": "_sources/Books/📱_모바일_빠른_독서메모장.md",
+            "books": [],
+        }
+        reg_path.parent.mkdir(parents=True, exist_ok=True)
+        reg_path.write_text(json.dumps(default_reg, ensure_ascii=False, indent=2), encoding="utf-8")
+        return default_reg
+    return json.loads(reg_path.read_text(encoding="utf-8"))
+
+
+def save_registry(reg: Dict[str, Any], vault_root: Path = DEFAULT_VAULT_ROOT):
+    reg_path = get_registry_path(vault_root)
+    reg_path.parent.mkdir(parents=True, exist_ok=True)
+    reg_path.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def find_book(reg: Dict[str, Any], query: str) -> Optional[Dict[str, Any]]:
+    if not query:
+        return None
+    q = query.strip().lower()
+    q_base = re.sub(r"\([^)]*\)", "", q).strip()
+    for b in reg.get("books", []):
+        b_title = b["title"].lower()
+        b_base = re.sub(r"\([^)]*\)", "", b_title).strip()
+        if b["id"].lower() == q or b_title == q or (q_base and b_base == q_base):
+            return b
+        for alias in b.get("aliases", []):
+            al = alias.strip().lower()
+            if al == q or (q_base and al == q_base):
+                return b
+    for b in reg.get("books", []):
+        b_title = b["title"].lower()
+        if q in b_title or (q_base and len(q_base) >= 2 and q_base in b_title):
+            return b
+        for alias in b.get("aliases", []):
+            al = alias.strip().lower()
+            if len(al) >= 2 and (q in al or al in q):
+                return b
+    return None
+
+
+def get_active_book(reg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    active_id = reg.get("active_book_id")
+    if active_id:
+        for b in reg.get("books", []):
+            if b["id"] == active_id:
+                return b
+    for b in reg.get("books", []):
+        if b.get("status") == "reading":
+            return b
+    return reg["books"][0] if reg.get("books") else None
+
+
+def normalize_category(cat_hint: str, title: str = "", body: str = "") -> str:
+    raw = f"{cat_hint} {title} {body}".lower()
+    if any(k in raw for k in ["fintech", "finance", "경제", "투자", "재테크", "돈", "주식", "채권", "금리", "자산"]):
+        return "FinTech"
+    if any(k in raw for k in ["novel", "novels", "소설", "문학", "에세이", "시집", "인문", "스토너"]):
+        return "Novels"
+    if any(k in raw for k in ["tech", "기술", "c++", "임베디드", "아키텍처", "코딩", "소프트웨어", "ai", "엔지니어링"]):
+        return "Tech"
+    if cat_hint in GENRE_CONFIGS:
+        return cat_hint
+    return "Future-Insight"
+
+
+def ensure_book_note_exists(book: Dict[str, Any], vault_root: Path = DEFAULT_VAULT_ROOT) -> Path:
+    note_abs = vault_root / book["note_path"]
+    note_abs.parent.mkdir(parents=True, exist_ok=True)
+    if note_abs.exists():
+        return note_abs
+
+    today = datetime.date.today().strftime("%Y-%m-%d")
+    cat = book.get("category", "Future-Insight")
+    aliases_str = ", ".join(book.get("aliases", [book["title"]]))
+    purpose_str = book.get("purpose") or GENRE_CONFIGS.get(cat, GENRE_CONFIGS["Future-Insight"])["system_lens"]
+
+    content = f"""---
+title: "《{book['title']}》 독서 노트 & 인사이트"
+category: references
+tags:
+  - book-notes
+  - {cat.lower()}
+sources:
+  - "{book.get('author', '미상')}, {book['title']}"
+created: {today}
+updated: {today}
+summary: "《{book['title']}》({book.get('author', '미상')}) 핵심 문구 발췌 및 {cat} 전용 렌즈 인사이트 노트"
+---
+
+# 📘 《{book['title']}》 — 독서 노트 & 인사이트
+
+> **저자:** {book.get('author', '미상')}  
+> **카테고리(장르 렌즈):** `{cat}`  
+> **독서 목적:** {purpose_str}  
+> **모바일 입력 별칭(Aliases):** `{aliases_str}` (이슈 제목에 `[독서] {book.get('aliases', [book['title']])[0]}` 입력)
+
+---
+
+## 📚 독서 하이라이트 로그 (읽으면서 누적되는 공간)
+"""
+    note_abs.write_text(content, encoding="utf-8")
+    return note_abs
+
+
+def sync_issue_template(vault_root: Path, reg: Dict[str, Any]):
+    """
+    REQ-05-A / TC-ROUTE-04: Dynamically updates .github/ISSUE_TEMPLATE/book_note.md
+    so the mobile Issue creation screen always shows the current Active Book and all registered aliases!
+    """
+    tpl_path = vault_root / ".github" / "ISSUE_TEMPLATE" / "book_note.md"
+    tpl_path.parent.mkdir(parents=True, exist_ok=True)
+
+    active = get_active_book(reg)
+    active_display = f"《{active['title']}》 ({active.get('author', '미상')} · {active.get('category', 'Future-Insight')})" if active else "없음"
+
+    book_lines = []
+    for b in reg.get("books", []):
+        aliases = ", ".join(f"[{a.strip()}]" for a in b.get("aliases", [])[:3] if a.strip())
+        mark = "🔥(기본)" if (active and b["id"] == active["id"]) else "📖"
+        book_lines.append(f"   • {mark} {aliases} ➔ 《{b['title']}》 ({b.get('category', 'Future-Insight')})")
+
+    books_block = "\n".join(book_lines) if book_lines else "   • 등록된 도서 없음"
+
+    tpl_content = f"""---
+name: "📚 독서 노트 사진 업로드"
+about: "휴대폰으로 찍은 책 페이지/표지 사진을 올려 위키 독서 노트를 자동 정리합니다"
+title: "[독서] "
+labels: ["book-note"]
+---
+
+<!--
+====================================================================
+📚 [모바일 독서 노트 3초 작성 가이드] (이 주석은 지우지 않고 그대로 두셔도 됩니다)
+--------------------------------------------------------------------
+1️⃣ 지금 읽는 기본 책에 추가할 때:
+   👉 제목을 그냥 '[독서]'로 두고 아래에 📷 본문 사진만 첨부하세요!
+   🔥 현재 기본 책(Active Book): {active_display}
+
+2️⃣ 다른 기존 책에 추가할 때 (제목에 별칭 입력):
+   👉 제목을 '[독서] 별칭'으로 적어주세요.
+   📖 현재 등록된 책 별칭 목록:
+{books_block}
+
+3️⃣ 완전히 새로운 책을 처음 추가할 때 (둘 중 편한 방법 선택):
+   👉 방법 A: 제목을 '[독서] 새책제목'으로 입력 (예: '[독서] 돈의 심리학')
+   👉 방법 B: 제목은 그냥 '[독서]'로 두고 첫 번째 사진으로 '책 표지(Cover)' 사진을 첨부!
+   (선택: 장르를 지정하려면 본문에 '장르: Tech / FinTech / Novels / Future-Insight' 한 줄 추가)
+====================================================================
+-->
+
+📷 아래에 책 페이지 사진(또는 표지 사진)을 첨부하고, 덧붙일 생각이 있다면 자유롭게 적어주세요:
+
+"""
+    tpl_path.write_text(tpl_content, encoding="utf-8")
+
+
+def sync_books_index(vault_root: Path, reg: Dict[str, Any]):
+    index_path = vault_root / "_sources" / "Books" / "_index.md"
+    index_path.parent.mkdir(parents=True, exist_ok=True)
+    today = datetime.date.today().strftime("%Y-%m-%d")
+    active_book = get_active_book(reg)
+    active_title = f"《{active_book['title']}》 ({active_book.get('author', '')})" if active_book else "없음"
+
+    lines = [
+        "# 📚 Books 마스터 서재 & 독서 메모 인덱스",
+        "",
+        "이 폴더는 여러 권의 독서 노트와 모바일(갤럭시 GitHub Mobile App / Google 드라이브)에서 수집된 하이라이트 문구를 통합 관리하는 디렉토리입니다.",
+        "",
+        f"- **🔥 현재 기본 독서 중인 책 (Active Book):** **{active_title}**",
+        "  - 휴대폰에서 말머리 없이(`[독서]`) 사진만 올리면 자동으로 이 책에 기록됩니다.",
+        "  - 다른 책이나 새 책을 추가할 때는 `[독서] 책제목`으로 올리거나 표지 사진을 함께 첨부하세요.",
+        "- **📱 모바일 통합 입력 인박스:** [📱_모바일_빠른_독서메모장.md](file:///c:/Users/kihok/내 드라이브/MyWiki/_sources/Books/📱_모바일_빠른_독서메모장.md)",
+        "- **📸 모바일 책 사진 자동화 1-Page SOP:** [📸_모바일_책사진_독서노트_자동화_SOP.md](file:///c:/Users/kihok/내 드라이브/MyWiki/_sources/Books/📸_모바일_책사진_독서노트_자동화_SOP.md)",
+        "- **📐 시스템 아키텍처 & EDD 설계서:** [📐_모바일_다중도서_독서노트_자동화_Design_Doc.md](file:///c:/Users/kihok/내 드라이브/MyWiki/_sources/Books/📐_모바일_다중도서_독서노트_자동화_Design_Doc.md)",
+        "",
+        "## 📖 등록된 도서 목록 (Bookshelf)",
+        "",
+        "| 상태 | 책 제목 | 저자 | 카테고리 | 모바일 별칭 | 누적 메모 | 독서 노트 링크 |",
+        "| :---: | :--- | :--- | :---: | :--- | :---: | :--- |",
+    ]
+
+    for b in reg.get("books", []):
+        st = "🔥 **읽는 중(기본)**" if (active_book and b["id"] == active_book["id"]) else "📖 읽는 중"
+        if b.get("status") == "completed":
+            st = "✅ 완독"
+        aliases = ", ".join(f"`{a.strip()}`" for a in b.get("aliases", [])[:3] if a.strip())
+        note_rel = b["note_path"].replace("\\", "/")
+        abs_url = f"file:///{(vault_root / note_rel).as_posix()}"
+        lines.append(
+            f"| {st} | **{b['title']}** | {b.get('author', '미상')} | `{b.get('category', 'Future-Insight')}` | {aliases} | {b.get('quote_count', 0)}건 | [노트 열기]({abs_url}) |"
+        )
+
+    lines.extend([
+        "",
+        "## 📂 기타 보관 자료",
+        "- [Future-Insight/팀장에게_주어진_10번의_기회_v2.pptx](file:///c:/Users/kihok/내 드라이브/MyWiki/_sources/Books/Future-Insight/팀장에게_주어진_10번의_기회_v2.pptx) — 리더십 발표 자료",
+        "",
+        "---",
+        f"*마지막 갱신: {today}*",
+    ])
+    index_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+# ==============================================================================
+# Image Processing & Archiving (TC-VISION-01)
+# ==============================================================================
+def process_and_archive_image(
+    image_path: Path,
+    book_id: str,
+    issue_number: int,
+    page_hint: str = "",
+    vault_root: Path = DEFAULT_VAULT_ROOT,
+) -> Path:
+    """
+    Auto-rotates landscape photos (width > height) upright (-90 deg) and archives to
+    `_raw/books/processed/<book_id>/<YYYYMMDD>_issue<N>_<page>.jpg`.
+    """
+    dst_dir = vault_root / "_raw" / "books" / "processed" / book_id
+    dst_dir.mkdir(parents=True, exist_ok=True)
+
+    today_str = datetime.date.today().strftime("%Y%m%d")
+    page_clean = re.sub(r"[^a-zA-Z0-9_-]", "", page_hint.replace(".", "")) if page_hint else "page"
+    dst_path = dst_dir / f"{today_str}_issue{issue_number}_{page_clean}.jpg"
+
+    img = Image.open(image_path)
+    img = ImageOps.exif_transpose(img)
+    if img.width > img.height:
+        img = img.rotate(-90, expand=True)
+    if img.mode != "RGB":
+        img = img.convert("RGB")
+    img.save(dst_path, "JPEG", quality=92)
+    return dst_path
+
+
+def extract_image_urls_from_markdown(body: str) -> List[str]:
+    if not body:
+        return []
+    urls = []
+    # Markdown ![alt](url)
+    for m in re.finditer(r"!\[[^\]]*\]\((https?://[^)\s]+)\)", body):
+        urls.append(m.group(1))
+    # HTML <img src="url">
+    for m in re.finditer(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', body, flags=re.IGNORECASE):
+        urls.append(m.group(1))
+    # Bare github user-attachments URLs
+    for m in re.finditer(r"(https://github\.com/user-attachments/assets/[a-zA-Z0-9-]+)", body):
+        urls.append(m.group(1))
+    return list(dict.fromkeys(urls))
+
+
+def download_issue_images(urls: List[str]) -> List[Path]:
+    downloaded = []
+    token = os.environ.get("GITHUB_TOKEN", "")
+    headers = {"Authorization": f"token {token}"} if token else {}
+    for idx, url in enumerate(urls):
+        try:
+            resp = requests.get(url, headers=headers, timeout=30)
+            if resp.status_code == 200:
+                tmp_f = Path(tempfile.mktemp(suffix=f"_img{idx}.jpg"))
+                tmp_f.write_bytes(resp.content)
+                downloaded.append(tmp_f)
+        except Exception as e:
+            print(f"[WARN] Failed to download image {url}: {e}")
+    return downloaded
+
+
+# ==============================================================================
+# Gemini Vision Analysis & Entry Formatting
+# ==============================================================================
+def analyze_image_with_gemini(
+    image_paths: List[Path],
+    issue_title: str,
+    issue_body: str,
+    active_book: Optional[Dict[str, Any]],
+    category_hint: str = "",
+) -> Dict[str, Any]:
+    """Calls Gemini 2.5 Flash Vision to extract page, quote, book cover info, and 3-tier reflection."""
+    api_key = os.environ.get("GEMINI_API_KEY", "")
+    active_title = active_book["title"] if active_book else "리더의 용기"
+    active_cat = category_hint or (active_book.get("category", "Future-Insight") if active_book else "Future-Insight")
+    genre_cfg = GENRE_CONFIGS.get(active_cat, GENRE_CONFIGS["Future-Insight"])
+
+    if not api_key:
+        # Fallback if no API key in local dry test
+        return {
+            "is_cover": False,
+            "detected_book_title": "",
+            "detected_author": "",
+            "detected_category": active_cat,
+            "page": "p.-",
+            "quote": issue_body.strip() or "촬영된 페이지 문구",
+            "reflection": f"{active_cat} 관점의 인사이트 정리",
+            "action": "실무 적용 액션 아이템",
+        }
+
+    from google import genai
+    client = genai.Client(api_key=api_key)
+
+    prompt = f"""당신은 사용자의 다중 도서 독서 노트를 정밀하게 정리하는 Vision 큐레이터입니다.
+현재 기본 독서 중인 책(Active Book): 《{active_title}》 (기본 카테고리: {active_cat})
+이슈 제목: {issue_title}
+사용자 추가 메모: {issue_body}
+
+[작업 지침]
+1. 첨부된 사진 중 '책 표지(Book Cover)'가 있거나 페이지 상·하단 헤더에 《{active_title}》가 아닌 다른 책 제목이 명확히 보이면 `is_cover: true`로 표시하고 `detected_book_title`, `detected_author`, `detected_category`(`Future-Insight`, `Tech`, `FinTech`, `Novels` 중 택1)를 추출하세요.
+2. 본문 페이지 사진에서 페이지 번호(`page`, 예: 'p.153')와 핵심 문구(`quote` - 특히 밑줄, 형광펜, 박스 표, 또는 손가락이 가리키는 문단 원문 그대로)를 빠짐없이 발췌하세요.
+3. 해당 책의 장르 렌즈 지침을 엄격히 준수하여 `reflection`과 `action`을 작성하세요:
+   - 장르 지침: {genre_cfg['system_lens']}
+
+반드시 아래 JSON 스키마로만 응답하세요:
+{{
+  "is_cover": false,
+  "detected_book_title": "",
+  "detected_author": "",
+  "detected_category": "{active_cat}",
+  "page": "p.153",
+  "quote": "원문 그대로 발췌한 문장 및 표",
+  "reflection": "장르 렌즈에 맞춘 심층 성찰 (2~3문장)",
+  "action": "구체적인 실천 한 줄 (1~2문장)"
+}}"""
+
+    contents: List[Any] = [prompt]
+    for p in image_paths:
+        if p.exists():
+            contents.append(Image.open(p))
+
+    resp = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=contents,
+        config={"response_mime_type": "application/json"},
+    )
+    return json.loads(resp.text)
+
+
+def format_entry_block(
+    issue_number: int,
+    book: Dict[str, Any],
+    page: str,
+    quote: str,
+    reflection: str,
+    action: str,
+    archived_image_rel: str = "",
+    vault_root: Path = DEFAULT_VAULT_ROOT,
+) -> str:
+    cat = book.get("category", "Future-Insight")
+    g_cfg = GENRE_CONFIGS.get(cat, GENRE_CONFIGS["Future-Insight"])
+    today_str = datetime.date.today().strftime("%Y-%m-%d")
+    page_str = f" ({page})" if page else ""
+    first_line = quote.splitlines()[0] if quote else "독서 하이라이트"
+    short_title = first_line[:32].strip() + ("..." if len(first_line) > 32 else "")
+
+    lines = [
+        f"<!-- BOOK_ENTRY_START: issue-{issue_number} | book: {book['id']} -->",
+        f"### 📌 [{today_str}{page_str} · Issue #{issue_number}] \"{short_title}\"",
+    ]
+    if archived_image_rel:
+        img_url = f"file:///{(vault_root / archived_image_rel).as_posix()}"
+        lines.append(f"- 🖼️ **원본 페이지 사진:** [📸 {Path(archived_image_rel).name} ({page or '원본'} 보기)]({img_url})")
+
+    lines.extend([
+        f"- {g_cfg['quote_header']} \"{quote}\"",
+        f"- {g_cfg['reflection_header']} {reflection}",
+        f"- {g_cfg['action_header']} {action}",
+        f"<!-- BOOK_ENTRY_END: issue-{issue_number} -->",
+    ])
+    return "\n".join(lines)
+
+
+# ==============================================================================
+# Core Event Handlers (Issue Opened & Comment Created)
+# ==============================================================================
+def resolve_or_create_book(
+    reg: Dict[str, Any],
+    issue_title: str,
+    issue_body: str,
+    vision_data: Dict[str, Any],
+    vault_root: Path,
+) -> Dict[str, Any]:
+    """3-Tier Multi-Book Identification & Auto-Creation (REQ-05)."""
+    # Extract explicit book hint from issue title: "[독서] 책이름"
+    title_hint = re.sub(r"^\[(독서|독서노트|책|book|reading)\]\s*", "", (issue_title or "").strip(), flags=re.IGNORECASE).strip()
+
+    # Check explicit category hint in issue body ("장르: Tech" or "카테고리: FinTech")
+    cat_m = re.search(r"(?:장르|카테고리|category)\s*[:：]\s*([A-Za-z-]+)", issue_body or "", flags=re.IGNORECASE)
+    body_cat_hint = cat_m.group(1).strip() if cat_m else ""
+
+    # Tier 1: Title Hint
+    if title_hint:
+        matched = find_book(reg, title_hint)
+        if matched:
+            reg["active_book_id"] = matched["id"]
+            return matched
+
+    # Tier 2: Vision Cover / Running Header Detection
+    v_title = (vision_data.get("detected_book_title") or "").strip()
+    is_cover = bool(vision_data.get("is_cover"))
+    candidate_new_title = title_hint or (v_title if is_cover else "")
+
+    if candidate_new_title:
+        matched = find_book(reg, candidate_new_title)
+        if matched:
+            reg["active_book_id"] = matched["id"]
+            return matched
+
+        # Create brand-new book without touching any existing book files!
+        final_title = v_title if (v_title and title_hint in v_title) else candidate_new_title
+        author = (vision_data.get("detected_author") or "미상").strip() or "미상"
+        cat = normalize_category(
+            body_cat_hint or vision_data.get("detected_category", ""),
+            final_title,
+            issue_body,
+        )
+        book_id = slugify(final_title)
+        short_alias = re.sub(r"\([^)]*\)", "", final_title).strip()
+        aliases = list(dict.fromkeys([short_alias, short_alias.replace(" ", "")]))
+        today_compact = datetime.date.today().strftime("%Y%m%d")
+        note_rel = f"_sources/Books/{cat}/{today_compact}_{safe_filename(short_alias)}_독서노트.md"
+
+        new_book = {
+            "id": book_id,
+            "title": final_title,
+            "author": author,
+            "category": cat,
+            "status": "reading",
+            "aliases": aliases,
+            "note_path": note_rel,
+            "purpose": GENRE_CONFIGS[cat]["system_lens"],
+            "started_at": datetime.date.today().strftime("%Y-%m-%d"),
+            "quote_count": 0,
+        }
+        reg.setdefault("books", []).append(new_book)
+        reg["active_book_id"] = book_id
+        ensure_book_note_exists(new_book, vault_root)
+        return new_book
+
+    # Tier 3: Fallback to Active Book
+    active = get_active_book(reg)
+    if active:
+        return active
+
+    # Ultimate fallback if registry was empty
+    return resolve_or_create_book(reg, "[독서] 리더의 용기", issue_body, vision_data, vault_root)
+
+
+def upsert_entry_in_note(note_path: Path, issue_number: int, entry_block: str) -> Tuple[str, bool]:
+    """Inserts or replaces the `<!-- BOOK_ENTRY_START: issue-N ... -->` block without touching any other blocks."""
+    content = note_path.read_text(encoding="utf-8")
+    pattern = rf"<!-- BOOK_ENTRY_START: issue-{issue_number}\b.*?<!-- BOOK_ENTRY_END: issue-{issue_number} -->"
+    if re.search(pattern, content, flags=re.DOTALL):
+        new_content = re.sub(pattern, lambda _: entry_block, content, count=1, flags=re.DOTALL)
+        is_new = False
+    else:
+        new_content = content.rstrip() + "\n\n" + entry_block + "\n"
+        is_new = True
+    note_path.write_text(new_content, encoding="utf-8")
+    return new_content, is_new
+
+
+def handle_issue_event(
+    vault_root: Path,
+    issue_number: int,
+    issue_title: str,
+    issue_body: str,
+    image_paths: Optional[List[Path]] = None,
+    mock_vision_payload: Optional[Dict[str, Any]] = None,
+    send_email: bool = True,
+) -> Dict[str, Any]:
+    reg = load_registry(vault_root)
+    active = get_active_book(reg)
+
+    if image_paths is None:
+        urls = extract_image_urls_from_markdown(issue_body or "")
+        image_paths = download_issue_images(urls)
+
+    vision_data = mock_vision_payload or analyze_image_with_gemini(
+        image_paths=image_paths,
+        issue_title=issue_title,
+        issue_body=issue_body,
+        active_book=active,
+    )
+
+    target_book = resolve_or_create_book(reg, issue_title, issue_body, vision_data, vault_root)
+    note_abs = ensure_book_note_exists(target_book, vault_root)
+
+    archived_rel = ""
+    if image_paths:
+        for img_p in image_paths:
+            if img_p.exists():
+                arch_p = process_and_archive_image(
+                    image_path=img_p,
+                    book_id=target_book["id"],
+                    issue_number=issue_number,
+                    page_hint=vision_data.get("page", ""),
+                    vault_root=vault_root,
+                )
+                archived_rel = arch_p.relative_to(vault_root).as_posix()
+
+    entry_md = format_entry_block(
+        issue_number=issue_number,
+        book=target_book,
+        page=vision_data.get("page", ""),
+        quote=vision_data.get("quote", ""),
+        reflection=vision_data.get("reflection", ""),
+        action=vision_data.get("action", ""),
+        archived_image_rel=archived_rel,
+        vault_root=vault_root,
+    )
+
+    updated_note_text, is_new_entry = upsert_entry_in_note(note_abs, issue_number, entry_md)
+    if is_new_entry:
+        target_book["quote_count"] = target_book.get("quote_count", 0) + 1
+
+    save_registry(reg, vault_root)
+    sync_books_index(vault_root, reg)
+    sync_issue_template(vault_root, reg)
+
+    if send_email:
+        send_html_email_report(
+            book=target_book,
+            issue_number=issue_number,
+            entry_markdown=entry_md,
+            reg=reg,
+            is_revision=False,
+        )
+
+    return {
+        "book_id": target_book["id"],
+        "book_title": target_book["title"],
+        "category": target_book.get("category", "Future-Insight"),
+        "note_path": target_book["note_path"],
+        "entry_markdown": entry_md,
+        "note_content": updated_note_text,
+    }
+
+
+def find_existing_entry_across_books(
+    vault_root: Path, reg: Dict[str, Any], issue_number: int
+) -> Tuple[Optional[Dict[str, Any]], Optional[Path], Optional[str]]:
+    pattern = rf"<!-- BOOK_ENTRY_START: issue-{issue_number}\b.*?<!-- BOOK_ENTRY_END: issue-{issue_number} -->"
+    for b in reg.get("books", []):
+        p = vault_root / b["note_path"]
+        if p.exists():
+            txt = p.read_text(encoding="utf-8")
+            m = re.search(pattern, txt, flags=re.DOTALL)
+            if m:
+                return b, p, m.group(0)
+    return None, None, None
+
+
+def handle_comment_event(
+    vault_root: Path,
+    issue_number: int,
+    issue_title: str,
+    comment_body: str,
+    mock_revision_payload: Optional[Dict[str, Any]] = None,
+    send_email: bool = True,
+) -> Dict[str, Any]:
+    """
+    Handles user feedback comments on Issue #N:
+    1. Book Migration command: "책 변경: [새책제목]" -> moves block from old book to target book (TC-LOOP-02).
+    2. Content Revision command: updates ONLY `issue-N` block in-place while preserving all other blocks 100% byte-identical (TC-SAFE-03, TC-LOOP-01).
+    """
+    reg = load_registry(vault_root)
+    cur_book, cur_note_path, cur_block = find_existing_entry_across_books(vault_root, reg, issue_number)
+
+    if not cur_book or not cur_note_path or not cur_block:
+        # If no existing entry yet, treat comment as initial issue event
+        return handle_issue_event(
+            vault_root=vault_root,
+            issue_number=issue_number,
+            issue_title=issue_title,
+            issue_body=comment_body,
+            mock_vision_payload=mock_revision_payload,
+            send_email=send_email,
+        )
+
+    # Case 1: Check for Book Migration command ("책 변경: [책제목]" or "도서 변경: 책제목")
+    move_m = re.search(r"(?:책\s*변경|도서\s*변경|move\s*to)\s*[:：]\s*\[?([^\]\n]+)\]?", comment_body.strip(), flags=re.IGNORECASE)
+    if move_m:
+        target_name = move_m.group(1).strip()
+        target_book = find_book(reg, target_name)
+        if not target_book:
+            target_book = resolve_or_create_book(reg, f"[독서] {target_name}", "", {}, vault_root)
+
+        # Remove block from current book note
+        old_txt = cur_note_path.read_text(encoding="utf-8")
+        pattern = rf"\n*<!-- BOOK_ENTRY_START: issue-{issue_number}\b.*?<!-- BOOK_ENTRY_END: issue-{issue_number} -->"
+        cleaned_old = re.sub(pattern, "", old_txt, count=1, flags=re.DOTALL).rstrip() + "\n"
+        cur_note_path.write_text(cleaned_old, encoding="utf-8")
+        cur_book["quote_count"] = max(0, cur_book.get("quote_count", 1) - 1)
+
+        # Update book id inside marker and append to target book
+        migrated_block = re.sub(
+            r"(<!-- BOOK_ENTRY_START: issue-\d+ \| book: )[^\s]+( -->)",
+            rf"\g<1>{target_book['id']}\2",
+            cur_block,
+        )
+        target_note_path = ensure_book_note_exists(target_book, vault_root)
+        new_txt, is_new = upsert_entry_in_note(target_note_path, issue_number, migrated_block)
+        if is_new:
+            target_book["quote_count"] = target_book.get("quote_count", 0) + 1
+
+        save_registry(reg, vault_root)
+        sync_books_index(vault_root, reg)
+        sync_issue_template(vault_root, reg)
+        return {
+            "book_id": target_book["id"],
+            "book_title": target_book["title"],
+            "note_path": target_book["note_path"],
+            "entry_markdown": migrated_block,
+            "note_content": new_txt,
+        }
+
+    # Case 2: In-place Content Revision of `issue-N` block
+    if mock_revision_payload:
+        rev_data = mock_revision_payload
+    else:
+        api_key = os.environ.get("GEMINI_API_KEY", "")
+        cat = cur_book.get("category", "Future-Insight")
+        g_cfg = GENRE_CONFIGS.get(cat, GENRE_CONFIGS["Future-Insight"])
+        if api_key:
+            from google import genai
+            client = genai.Client(api_key=api_key)
+            prompt = f"""기존에 작성된 독서 노트 엔트리 블록과 사용자의 수정 지시 댓글입니다.
+사용자의 댓글 지시사항을 100% 반영하여 수정된 JSON(`page`, `quote`, `reflection`, `action`)을 반환하세요.
+장르 지침: {g_cfg['system_lens']}
+
+[기존 블록]
+{cur_block}
+
+[사용자 수정 지시 댓글]
+{comment_body}"""
+            resp = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=[prompt],
+                config={"response_mime_type": "application/json"},
+            )
+            rev_data = json.loads(resp.text)
+        else:
+            rev_data = {
+                "page": "p.-",
+                "quote": "수정된 문구",
+                "reflection": f"피드백 반영: {comment_body}",
+                "action": f"실천 항목 업데이트: {comment_body}",
+            }
+
+    # Preserve existing archived image link if present in cur_block
+    img_m = re.search(r"_raw/books/processed/[^)\s]+", cur_block)
+    archived_rel = img_m.group(0) if img_m else ""
+
+    new_entry_md = format_entry_block(
+        issue_number=issue_number,
+        book=cur_book,
+        page=rev_data.get("page", ""),
+        quote=rev_data.get("quote", ""),
+        reflection=rev_data.get("reflection", ""),
+        action=rev_data.get("action", ""),
+        archived_image_rel=archived_rel,
+        vault_root=vault_root,
+    )
+
+    updated_txt, _ = upsert_entry_in_note(cur_note_path, issue_number, new_entry_md)
+    save_registry(reg, vault_root)
+
+    if send_email:
+        send_html_email_report(
+            book=cur_book,
+            issue_number=issue_number,
+            entry_markdown=new_entry_md,
+            reg=reg,
+            is_revision=True,
+        )
+
+    return {
+        "book_id": cur_book["id"],
+        "book_title": cur_book["title"],
+        "note_path": cur_book["note_path"],
+        "entry_markdown": new_entry_md,
+        "note_content": updated_txt,
+    }
+
+
+# ==============================================================================
+# HTML Email Report Sender (REQ-03 & REQ-05-A Footer Cheatsheet)
+# ==============================================================================
+def send_html_email_report(
+    book: Dict[str, Any],
+    issue_number: int,
+    entry_markdown: str,
+    reg: Dict[str, Any],
+    is_revision: bool = False,
+):
+    sender = os.environ.get("EMAIL_SENDER")
+    password = os.environ.get("EMAIL_PASSWORD")
+    receiver = os.environ.get("EMAIL_RECEIVER")
+    repo_slug = os.environ.get("GITHUB_REPOSITORY", "KIHOKIL/MyWiki")
+
+    if not (sender and password and receiver):
+        print("[INFO] Email credentials not set in environment; skipping email send.")
+        return
+
+    issue_url = f"https://github.com/{repo_slug}/issues/{issue_number}"
+    prefix = "♻️ [독서노트 댓글 수정 완료]" if is_revision else "📚 [독서노트 자동 정리 완료]"
+    subject = f"{prefix} 《{book['title']}》 (Issue #{issue_number})"
+
+    active = get_active_book(reg)
+    active_name = active["title"] if active else book["title"]
+    aliases_summary = ", ".join(
+        f"[{b.get('aliases', [b['title']])[0]}]➔{b['title']}" for b in reg.get("books", [])
+    )
+
+    escaped_md = (
+        entry_markdown.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace("\n", "<br>")
+    )
+
+    html_body = f"""
+    <div style="font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;max-width:680px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:28px;border-radius:16px;">
+      <div style="font-size:12px;color:#38bdf8;font-weight:bold;letter-spacing:1px;">MYWIKI MULTI-BOOK AUTOMATION · {book.get('category', 'Future-Insight').upper()}</div>
+      <h2 style="margin:8px 0 16px;color:#ffffff;">{prefix} 《{book['title']}》</h2>
+      <p style="color:#94a3b8;font-size:13.5px;margin-bottom:20px;">
+        위키 독서 노트(<code>{book['note_path']}</code>)에 아래 내용이 <b>100% 자동 반영</b>되었습니다.<br>
+        내용이 마음에 드시면 별도 승인 없이 바로 닫으셔도 되며, 수정/추가하고 싶은 내용이 있을 때만 아래 버튼을 눌러 댓글을 남겨주세요.
+      </p>
+      <div style="background:#1e293b;border-left:4px solid #38bdf8;padding:18px;border-radius:10px;font-size:14px;line-height:1.7;color:#e2e8f0;">
+        {escaped_md}
+      </div>
+      <div style="margin-top:24px;text-align:center;">
+        <a href="{issue_url}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold;font-size:14px;">
+          ✏️ 댓글로 수정/보완 지시하기 (GitHub Issue #{issue_number} 열기)
+        </a>
+      </div>
+      <hr style="border:none;border-top:1px solid #334155;margin:26px 0 16px;">
+      <div style="font-size:12px;color:#94a3b8;line-height:1.6;background:#090d16;padding:14px;border-radius:8px;">
+        <b>📌 [모바일 다중 도서 미니 치트시트]</b><br>
+        • <b>현재 기본 책(Active Book):</b> 《{active_name}》 (이슈 제목 <code>[독서]</code>만 적으면 이 책에 기록)<br>
+        • <b>등록된 책 별칭:</b> {aliases_summary}<br>
+        • <b>다른 책으로 이 기록 옮기기:</b> 위 버튼 클릭 후 댓글에 <code>책 변경: [새책제목]</code> 입력
+      </div>
+    </div>
+    """
+
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = subject
+    msg["From"] = sender
+    msg["To"] = receiver
+    msg.attach(MIMEText(entry_markdown, "plain", "utf-8"))
+    msg.attach(MIMEText(html_body, "html", "utf-8"))
+
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+            server.login(sender, password)
+            server.sendmail(sender, [receiver], msg.as_string())
+        print(f"📧 HTML 이메일 리포트 발송 성공: {receiver}")
+    except Exception as e:
+        print(f"[WARN] 이메일 발송 실패: {e}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Cloud Multi-Book Reading Note Agent")
+    parser.add_argument("--event", choices=["issue", "comment", "sync-template"], default="issue")
+    parser.add_argument("--issue-number", type=int, default=1)
+    parser.add_argument("--title", type=str, default="[독서]")
+    parser.add_argument("--body", type=str, default="")
+    parser.add_argument("--comment", type=str, default="")
+    parser.add_argument("--actor", type=str, default="")
+    parser.add_argument("--no-email", action="store_true")
+    args = parser.parse_args()
+
+    if args.event == "sync-template":
+        reg = load_registry(DEFAULT_VAULT_ROOT)
+        sync_issue_template(DEFAULT_VAULT_ROOT, reg)
+        sync_books_index(DEFAULT_VAULT_ROOT, reg)
+        print("✅ 동적 이슈 템플릿(.github/ISSUE_TEMPLATE/book_note.md) 및 서재 인덱스 동기화 완료!")
+        return
+
+    if is_bot_actor(args.actor):
+        print(f"[SKIP] Bot actor '{args.actor}' detected; ignoring to prevent infinite loop.")
+        return
+
+    if not should_handle_issue(args.title):
+        print(f"[SKIP] Issue title '{args.title}' is not a '[독서]' issue.")
+        return
+
+    if args.event == "issue":
+        res = handle_issue_event(
+            vault_root=DEFAULT_VAULT_ROOT,
+            issue_number=args.issue_number,
+            issue_title=args.title,
+            issue_body=args.body,
+            send_email=not args.no_email,
+        )
+        print(f"✅ [Issue #{args.issue_number}] 《{res['book_title']}》 노트 반영 완료: {res['note_path']}")
+    elif args.event == "comment":
+        res = handle_comment_event(
+            vault_root=DEFAULT_VAULT_ROOT,
+            issue_number=args.issue_number,
+            issue_title=args.title,
+            comment_body=args.comment,
+            send_email=not args.no_email,
+        )
+        print(f"♻️ [Issue #{args.issue_number} Comment] 《{res['book_title']}》 노트 수정 완료: {res['note_path']}")
+
+
+if __name__ == "__main__":
+    main()
