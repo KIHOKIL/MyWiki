@@ -757,6 +757,7 @@ def handle_comment_event(
     issue_number: int,
     issue_title: str,
     comment_body: str,
+    issue_body: str = "",
     mock_revision_payload: Optional[Dict[str, Any]] = None,
     send_email: bool = True,
 ) -> Dict[str, Any]:
@@ -769,12 +770,13 @@ def handle_comment_event(
     cur_book, cur_note_path, cur_block = find_existing_entry_across_books(vault_root, reg, issue_number)
 
     if not cur_book or not cur_note_path or not cur_block:
-        # If no existing entry yet, treat comment as initial issue event
+        # If no existing entry yet, treat comment as initial issue event using original issue_body + comment_body
+        combined_body = f"{issue_body}\n{comment_body}".strip() if issue_body else comment_body
         return handle_issue_event(
             vault_root=vault_root,
             issue_number=issue_number,
             issue_title=issue_title,
-            issue_body=comment_body,
+            issue_body=combined_body,
             mock_vision_payload=mock_revision_payload,
             send_email=send_email,
         )
@@ -999,6 +1001,7 @@ def main():
             issue_number=args.issue_number,
             issue_title=args.title,
             comment_body=args.comment,
+            issue_body=args.body,
             send_email=not args.no_email,
         )
         print(f"♻️ [Issue #{args.issue_number} Comment] 《{res['book_title']}》 노트 수정 완료: {res['note_path']}")

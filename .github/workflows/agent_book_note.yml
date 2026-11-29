@@ -56,6 +56,7 @@ jobs:
               --event comment \
               --issue-number "$ISSUE_NUMBER" \
               --title "$ISSUE_TITLE" \
+              --body "$ISSUE_BODY" \
               --comment "$COMMENT_BODY" \
               --actor "$EVENT_ACTOR"
           else
@@ -85,3 +86,4 @@ jobs:
             📚 **독서 노트 자동 반영 및 이메일 리포트 발송이 완료되었습니다!**
             - 수정이나 내 생각 추가가 필요하시면 이 이슈에 **댓글**로 편하게 적어주세요 (예: `"실천 한 줄에 ...를 추가해줘"` 또는 `"책 변경: [새책제목]"`).
             - 댓글을 작성하시면 해당 블록(`issue-${{ github.event.issue.number }}`)만 즉시 재작성되어 노트에 업데이트됩니다.
+
