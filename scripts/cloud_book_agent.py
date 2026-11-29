@@ -14,8 +14,10 @@ Handles:
 
 import os
 import re
+import io
 import sys
 import json
+import base64
 import smtplib
 import argparse
 import datetime
@@ -33,9 +35,8 @@ DEFAULT_VAULT_ROOT = Path(__file__).resolve().parent.parent
 GEMINI_MODEL_CANDIDATES = [
     "gemini-3.8-flash",
     "gemini-3.5-flash",
-    "gemini-3.8-pro",
-    "gemini-3.5-pro",
     "gemini-2.5-flash",
+    "gemini-2.0-flash",
 ]
 
 
@@ -48,53 +49,88 @@ def strip_template_comments(text: str) -> str:
     return cleaned.strip()
 
 
-def call_gemini_json(client: Any, contents: List[Any]) -> Dict[str, Any]:
-    """Calls Gemini with automatic model version fallback (3.8-flash -> 3.5-flash -> dynamic list)."""
+def encode_image_for_gemini(img_path: Path, max_dim: int = 1400) -> Dict[str, Any]:
+    """Orients and resizes an image to max_dim (reducing 2MB to ~180KB) and returns inline_data dict."""
+    img = Image.open(img_path)
+    img = ImageOps.exif_transpose(img)
+    if img.width > img.height:
+        img = img.rotate(-90, expand=True)
+    if img.mode != "RGB":
+        img = img.convert("RGB")
+    if max(img.width, img.height) > max_dim:
+        img.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=85)
+    b64_str = base64.b64encode(buf.getvalue()).decode("ascii")
+    return {
+        "inline_data": {
+            "mime_type": "image/jpeg",
+            "data": b64_str,
+        }
+    }
+
+
+def call_gemini_rest_json(api_key: str, prompt_text: str, image_paths: Optional[List[Path]] = None) -> Dict[str, Any]:
+    """
+    Calls Gemini REST API directly with a strict 25-second socket timeout per model.
+    Prevents google-genai SDK internal tenacity infinite retry hangs on GitHub Actions!
+    """
+    parts: List[Dict[str, Any]] = [{"text": prompt_text}]
+    for p in (image_paths or []):
+        if p.exists():
+            parts.append(encode_image_for_gemini(p))
+
+    payload = {
+        "contents": [{"parts": parts}],
+        "generationConfig": {
+            "temperature": 0.2,
+            "responseMimeType": "application/json",
+        },
+    }
+
     last_err = None
-    for model_name in GEMINI_MODEL_CANDIDATES:
+    # Also dynamically discover available flash models with a 10s timeout
+    candidates = list(GEMINI_MODEL_CANDIDATES)
+    try:
+        list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+        r_list = requests.get(list_url, timeout=10)
+        if r_list.status_code == 200:
+            for m in r_list.json().get("models", []):
+                m_name = m.get("name", "").replace("models/", "")
+                if "gemini" in m_name and "flash" in m_name and m_name not in candidates:
+                    candidates.append(m_name)
+    except Exception as e:
+        print(f"[WARN] Model list check skipped: {e}", flush=True)
+
+    for model_name in candidates:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
         try:
-            print(f"[Gemini] Trying model: {model_name} ...")
-            resp = client.models.generate_content(
-                model=model_name,
-                contents=contents,
-                config={"response_mime_type": "application/json"},
+            print(f"[Gemini REST] Calling {model_name} (timeout=25s) ...", flush=True)
+            resp = requests.post(url, json=payload, timeout=25)
+            if resp.status_code != 200:
+                print(f"[WARN] {model_name} HTTP {resp.status_code}: {resp.text[:250]}", flush=True)
+                last_err = f"HTTP {resp.status_code}: {resp.text[:200]}"
+                continue
+            resp_json = resp.json()
+            raw_text = (
+                resp_json.get("candidates", [{}])[0]
+                .get("content", {})
+                .get("parts", [{}])[0]
+                .get("text", "")
+                .strip()
             )
-            raw_text = (resp.text or "").strip()
-            if raw_text.startswith("```json"):
-                raw_text = raw_text[7:]
-            if raw_text.startswith("```"):
-                raw_text = raw_text[3:]
-            if raw_text.endswith("```"):
-                raw_text = raw_text[:-3]
             start_i = raw_text.find("{")
             end_i = raw_text.rfind("}")
             if start_i != -1 and end_i != -1:
                 raw_text = raw_text[start_i : end_i + 1]
             data = json.loads(raw_text)
-            print(f"[Gemini] Success with model: {model_name}")
+            print(f"[Gemini REST] Success with {model_name}!", flush=True)
             return data
         except Exception as e:
-            print(f"[WARN] Model {model_name} failed: {e}")
-            last_err = e
+            print(f"[WARN] {model_name} exception: {e}", flush=True)
+            last_err = str(e)
 
-    # Dynamic model fallback if all candidate names change in future
-    try:
-        for m in client.models.list():
-            m_name = getattr(m, "name", "")
-            if "gemini" in m_name and "flash" in m_name:
-                try:
-                    print(f"[Gemini] Trying dynamically discovered model: {m_name}")
-                    resp = client.models.generate_content(
-                        model=m_name,
-                        contents=contents,
-                        config={"response_mime_type": "application/json"},
-                    )
-                    return json.loads(resp.text.strip())
-                except Exception:
-                    continue
-    except Exception:
-        pass
-    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
+    raise RuntimeError(f"All Gemini REST models failed. Last error: {last_err}")
 
 # ==============================================================================
 # 4-Genre Reflection Lens Configurations (REQ-06: Genre Lens Isolation)
@@ -452,16 +488,19 @@ def extract_image_urls_from_markdown(body: str) -> List[str]:
 def download_issue_images(urls: List[str]) -> List[Path]:
     downloaded = []
     token = os.environ.get("GITHUB_TOKEN", "")
-    headers = {"Authorization": f"token {token}"} if token else {}
     for idx, url in enumerate(urls):
         try:
-            resp = requests.get(url, headers=headers, timeout=30)
-            if resp.status_code == 200:
+            print(f"[Download] Fetching image #{idx+1}: {url} ...", flush=True)
+            resp = requests.get(url, timeout=20)
+            if (resp.status_code != 200 or "image" not in resp.headers.get("Content-Type", "")) and token:
+                resp = requests.get(url, headers={"Authorization": f"token {token}"}, timeout=20)
+            print(f"[Download] Image #{idx+1} status={resp.status_code}, size={len(resp.content)} bytes", flush=True)
+            if resp.status_code == 200 and len(resp.content) > 1000:
                 tmp_f = Path(tempfile.mktemp(suffix=f"_img{idx}.jpg"))
                 tmp_f.write_bytes(resp.content)
                 downloaded.append(tmp_f)
         except Exception as e:
-            print(f"[WARN] Failed to download image {url}: {e}")
+            print(f"[WARN] Failed to download image {url}: {e}", flush=True)
     return downloaded
 
 
@@ -475,7 +514,7 @@ def analyze_image_with_gemini(
     active_book: Optional[Dict[str, Any]],
     category_hint: str = "",
 ) -> Dict[str, Any]:
-    """Calls Gemini Vision (3.8-flash / 3.5-flash) to extract page, quote, book cover info, and 3-tier reflection."""
+    """Calls Gemini Vision REST API (with strict 25s timeout per model) to extract page, quote, and 3-tier reflection."""
     api_key = os.environ.get("GEMINI_API_KEY", "")
     clean_body = strip_template_comments(issue_body)
     active_title = active_book["title"] if active_book else "리더의 용기"
@@ -495,9 +534,6 @@ def analyze_image_with_gemini(
             "action": "실무 적용 액션 아이템",
         }
 
-    from google import genai
-    client = genai.Client(api_key=api_key)
-
     prompt = f"""당신은 사용자의 다중 도서 독서 노트를 정밀하게 정리하는 Vision 큐레이터입니다.
 현재 기본 독서 중인 책(Active Book): 《{active_title}》 (기본 카테고리: {active_cat})
 이슈 제목: {issue_title}
@@ -515,18 +551,13 @@ def analyze_image_with_gemini(
   "detected_book_title": "",
   "detected_author": "",
   "detected_category": "{active_cat}",
-  "page": "p.153",
+  "page": "p.154~155",
   "quote": "원문 그대로 발췌한 문장 및 표",
   "reflection": "장르 렌즈에 맞춘 심층 성찰 (2~3문장)",
   "action": "구체적인 실천 한 줄 (1~2문장)"
 }}"""
 
-    contents: List[Any] = [prompt]
-    for p in image_paths:
-        if p.exists():
-            contents.append(Image.open(p))
-
-    return call_gemini_json(client, contents)
+    return call_gemini_rest_json(api_key, prompt, image_paths)
 
 
 def format_entry_block(
@@ -826,8 +857,6 @@ def handle_comment_event(
         cat = cur_book.get("category", "Future-Insight")
         g_cfg = GENRE_CONFIGS.get(cat, GENRE_CONFIGS["Future-Insight"])
         if api_key:
-            from google import genai
-            client = genai.Client(api_key=api_key)
             prompt = f"""기존에 작성된 독서 노트 엔트리 블록과 사용자의 수정 지시 댓글입니다.
 사용자의 댓글 지시사항을 100% 반영하여 수정된 JSON(`page`, `quote`, `reflection`, `action`)을 반환하세요.
 장르 지침: {g_cfg['system_lens']}
@@ -837,7 +866,7 @@ def handle_comment_event(
 
 [사용자 수정 지시 댓글]
 {comment_body}"""
-            rev_data = call_gemini_json(client, [prompt])
+            rev_data = call_gemini_rest_json(api_key, prompt)
         else:
             rev_data = {
                 "page": "p.-",
@@ -952,12 +981,12 @@ def send_html_email_report(
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-            server.login(sender, password)
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:
+            server.login(sender, password.replace("\xa0", "").replace(" ", ""))
             server.sendmail(sender, [receiver], msg.as_string())
-        print(f"📧 HTML 이메일 리포트 발송 성공: {receiver}")
+        print(f"📧 HTML 이메일 리포트 발송 성공: {receiver}", flush=True)
     except Exception as e:
-        print(f"[WARN] 이메일 발송 실패: {e}")
+        print(f"[WARN] 이메일 발송 실패: {e}", flush=True)
 
 
 def main():
