@@ -4,7 +4,7 @@ title: Wiki Index
 
 # Wiki Index
 
-*This index is automatically maintained. Last updated: 2026-11-30*
+*This index is automatically maintained. Last updated: 2026-12-06*
 
 ## Concepts
 
@@ -52,6 +52,7 @@ title: Wiki Index
 - [[multi-agent-code-review]]
 - [[multi-tier-knowledge-architecture]]
 - [[non-terrestrial-network]]
+- [[opic-al-shadowing-strategy]]
 - [[opic-mbc-framework]]
 - [[phy-embedded-code-review]]
 - [[physical-ai]]
@@ -84,6 +85,7 @@ title: Wiki Index
 - [[google-vids]]
 - [[gpt-6-astra]]
 - [[hackers-chloe]]
+- [[hackers-jihye]]
 - [[harness-framework]]
 - [[headroom]]
 - [[improve-token-efficiency]]
@@ -113,6 +115,7 @@ title: Wiki Index
 ## Skills
 
 - [[generate-index]]
+- [[html-style-picker]]
 - [[prompt-creator]]
 - [[slide-video-pipeline]]
 - [[wiki-organize]]
@@ -133,6 +136,7 @@ title: Wiki Index
 
 - [[HW Change List E2E]]
 - [[NewsSummarizer]]
+- [[Report-Hub]]
 
 ## Journal
 

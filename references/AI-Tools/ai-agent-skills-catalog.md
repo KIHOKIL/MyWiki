@@ -7,7 +7,7 @@ sources:
   - https://github.com/careerhackeralex/visualize
   - _sources/Study/AI-Lectures/실밸개발자/20261130_Understanding_Bottleneck_and_Into_Skill/01_Understanding_Bottleneck_and_Skills_Master_Notes.md
 created: "2026-08-09"
-updated: "2026-11-30"
+updated: "2026-12-06"
 summary: "코딩 에이전트(Claude Code, Codex, Antigravity)의 이해 가속(into, visualize), 멀티 에이전트 오케스트레이션(chief-of-staff, workflow-orchestrator), 코드베이스 2nd Brain 및 무균 Eval 검증(second-brain-eval-kit, skill-evaluator)을 위한 마스터 스킬 카탈로그."
 ---
 
@@ -23,6 +23,7 @@ summary: "코딩 에이전트(Claude Code, Codex, Antigravity)의 이해 가속(
 |---|---|---|
 | **[[into-skill]]** | 12종 기술 자료(PR, 코드베이스, 설계문서, 논문, 영상 등)를 3단계 깊이(`간단히`/`자세히`/`아주 자세히`)와 3종 인출 출력(`quiz`/`shorts`/`longform`)으로 해부하는 이해 가속 스킬 | `.agents/skills/into/` / [GitHub](https://github.com/jha0313/skills_repo/tree/main/into) |
 | **[[visualize-skill]]** | 복잡한 줄글이나 `into` 출력물을 다크/라이트 테마, Chart.js, 단계별 상태 시뮬레이터가 탑재된 단일 인터랙티브 HTML 웹앱으로 변환하는 시각화 스킬 | `.agents/skills/visualize/` / [GitHub](https://github.com/careerhackeralex/visualize) |
+| **[[html-style-picker]]** | 모든 HTML 산출물 제작·리디자인 시 3종 스타일 추천, 실제 데이터 기반 3종 Sample HTML + 데스크톱/모바일 비교 뷰어 자동 오픈, 3대 외부 디자인 레퍼런스 제시를 강제하는 필수 프로토콜 스킬 | `.agents/skills/html-style-picker/` |
 | **[[presentation-slides-generator]]** | 마크다운 대본을 바탕으로 브라우저에서 열리는 인터랙티브 HTML 슬라이드를 생성해 주는 스킬 | [GitHub](https://github.com/jha0313/skills_repo/tree/main/presentation_slides) |
 | **pstack** | 하나의 거대한 PR을 의존성 있는 작은 PR 스택(Stacked Diffs)으로 자동 분해하여 코드 리뷰어의 이해 병목을 제거하는 도구 | [GitHub](https://github.com/jha0313/pstack) |
 

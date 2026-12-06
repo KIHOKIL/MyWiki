@@ -422,10 +422,12 @@
   "_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md": {
     "path": "_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md",
     "timestamps": {
-      "ingested": "2026-11-30T00:25:00+09:00"
+      "ingested": "2026-11-30T00:25:00+09:00",
+      "updated": "2026-12-06T13:30:00+09:00"
     },
     "pages_produced": [
-      "concepts/psychological-safety-leadership.md"
+      "concepts/psychological-safety-leadership.md",
+      "projects/Report-Hub.md"
     ]
   },
   "_sources/Books/📐_모바일_다중도서_독서노트_자동화_Design_Doc.md": {
@@ -450,6 +452,51 @@
       "entities/visualize-skill.md",
       "entities/chief-of-staff-skill.md",
       "references/AI-Tools/ai-agent-skills-catalog.md"
+    ]
+  },
+  "_sources/Study/Opic/임지혜/20261206/오픽_자유시간_돌발주제_AL공략_임지혜.md": {
+    "path": "_sources/Study/Opic/임지혜/20261206/오픽_자유시간_돌발주제_AL공략_임지혜.md",
+    "timestamps": {
+      "ingested": "2026-12-06T13:30:00+09:00"
+    },
+    "pages_produced": [
+      "entities/hackers-jihye.md",
+      "concepts/opic-al-shadowing-strategy.md",
+      "projects/Report-Hub.md"
+    ]
+  },
+  "_sources/Study/Opic/임지혜/20261206/오픽_fashion-al-jihye.md": {
+    "path": "_sources/Study/Opic/임지혜/20261206/오픽_fashion-al-jihye.md",
+    "timestamps": {
+      "ingested": "2026-12-06T13:30:00+09:00"
+    },
+    "pages_produced": [
+      "entities/hackers-jihye.md",
+      "concepts/opic-al-shadowing-strategy.md",
+      "projects/Report-Hub.md"
+    ]
+  },
+  ".agents/skills/html-style-picker/SKILL.md": {
+    "path": ".agents/skills/html-style-picker/SKILL.md",
+    "timestamps": {
+      "ingested": "2026-12-06T13:30:00+09:00"
+    },
+    "pages_produced": [
+      "skills/html-style-picker.md",
+      "references/AI-Tools/ai-agent-skills-catalog.md",
+      "concepts/issueops.md"
+    ]
+  },
+  "scripts/run_maintenance_loop.py": {
+    "path": "scripts/run_maintenance_loop.py",
+    "timestamps": {
+      "ingested": "2026-12-06T13:30:00+09:00"
+    },
+    "pages_produced": [
+      "concepts/eval-driven-development.md",
+      "concepts/issueops.md",
+      "projects/Report-Hub.md",
+      "skills/wiki-organize.md"
     ]
   }
 }

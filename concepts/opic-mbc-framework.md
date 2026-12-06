@@ -58,6 +58,9 @@ summary: "OPIc 스피킹 시험에서 두괄식 주제(M), 3단 세부 덩어리
 
 ## 연관 개념 및 링크
 - [[concepts/fact-and-feeling-technique|Fact + Feeling 기법]]
+- [[concepts/opic-al-shadowing-strategy|OPIc AL 감점 회피 및 6대 강화 쉐도잉 전략]]
 - [[entities/hackers-chloe|해커스 클로이]]
+- [[entities/hackers-jihye|해커스 임지혜]]
+- [[projects/Report-Hub|KIHOKIL/Report 포털 & OPIc Study Hub]]
 - [[_sources/Study/Opic/클로이/20260920/오픽_건강_돌발주제_클로이|오픽 건강 돌발 주제 특강 노트]]
 - [[_sources/Study/Opic/README|OPIc 스터디 메인 인덱스]]

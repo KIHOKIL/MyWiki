@@ -44,5 +44,7 @@ summary: "해커스어학원 종로캠퍼스 OPIc 대표강사. MBC 답변 구�
 ## 3. 연관 지식 및 내부 링크
 - [[concepts/opic-mbc-framework|MBC 프레임워크]]
 - [[concepts/fact-and-feeling-technique|Fact + Feeling 기법]]
+- [[concepts/opic-al-shadowing-strategy|OPIc AL 감점 회피 및 6대 강화 쉐도잉 전략]]
+- [[entities/hackers-jihye|해커스 임지혜 (Jihye)]]
 - [[_sources/Study/Opic/클로이/20260920/오픽_건강_돌발주제_클로이|오픽 건강 돌발 주제 특강 노트]]
 - [[_sources/Study/Opic/클로이/README|해커스 클로이 강의 아카이브]]

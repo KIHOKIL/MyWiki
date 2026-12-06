@@ -12,9 +12,10 @@ sources:
   - _sources/Study/Agentic-Engineering/Meta-Astryx/20261108_Meta_Astryx_Architecture.md
   - _sources/Books/📐_모바일_다중도서_독서노트_자동화_Design_Doc.md
   - tests/test_book_note_edd.py
+  - scripts/run_maintenance_loop.py
 created: 2026-11-30
-updated: 2026-11-30
-summary: "비결정적(Non-deterministic) AI 에이전트와 스킬·워크플로우의 품질을 보장하기 위해 결정론적 하드 체크, 다수결 LLM 심사관(K=3), 4단계 무균 샌드박스 격리, CI 게이트키퍼 루브릭을 선행 구축하는 엔지니어링 패러다임."
+updated: 2026-12-06
+summary: "비결정적(Non-deterministic) AI 에이전트와 스킬·워크플로우의 품질을 보장하기 위해 결정론적 하드 체크, 다수결 LLM 심사관(K=3), 4단계 무균 샌드박스 격리, 크로스-레포 통합 유지보수 루프(Maintenance Loop) 및 CI 게이트키퍼 루브릭을 선행 구축하는 엔지니어링 패러다임."
 ---
 
 # 평가 주도 개발 (Eval-Driven Development, EDD)
@@ -47,15 +48,26 @@ summary: "비결정적(Non-deterministic) AI 에이전트와 스킬·워크플�
 
 ---
 
-## 2. MyWiki 실전 구현 사례: 모바일 다중도서 독서노트 EDD (`tests/test_book_note_edd.py`)
+## 2. 실전 구현 사례 & 통합 유지보수 루프 (Unified Maintenance Loop)
 
-모바일 책 촬영 IssueOps 독서노트 파이프라인(`agent_book_note.yml`, `cloud_book_agent.py`) 개발에 EDD를 전면 도입하여 **14개 테스트 케이스(TC)와 100점 만점 5대 루브릭**을 CI 게이트키퍼로 운영 중이다.
-
-- **Rubric 1 (25점):** 워크플로우 & 이슈 격리 무결성 (`tech`/`finance` 뉴스 파이프라인 비간섭 검증)
+### ① MyWiki 모바일 다중도서 독서노트 EDD (`tests/test_book_note_edd.py` — 15-TC, 100/100)
+모바일 책 촬영 IssueOps 독서노트 파이프라인(`agent_book_note.yml`, `cloud_book_agent.py`)에 **15개 테스트 케이스(TC)와 100점 만점 5대 루브릭**을 CI 게이트키퍼(`sys_book_note_ci.yml`, push/PR + 매주 일요일 09:00 KST 크론)로 운영 중이다.
+- **Rubric 1 (25점):** 워크플로우 & 이슈 격리 무결성 (`tech`/`finance`/`[OPIc]`/`ci-failure` 비간섭 검증)
 - **Rubric 2 (25점):** 다중 도서 라우팅 & `books_registry.json` 영속성 (HTML 주석 오염 방어 `TC-ROUTE-05` 포함)
 - **Rubric 3 (20점):** 4대 장르 맞춤형 렌즈(`Future-Insight`, `Leadership-Novel`, `Self-Development`, `Essay`) 프롬프트 격리
-- **Rubric 4 (15점):** 기존 독서 노트 전문 렌더링 + `NEW UPDATE` 네온 하이라이트 HTML 이메일 + 승인/반려 2-Button 루프
-- **Rubric 5 (15점):** 반려 시 원본 파일 무변조 보장 및 인앱 동적 템플릿(`ops_update_topic.yml`) 자동 갱신
+- **Rubric 4 (15점):** DesignPrompts Cobalt Editorial HTML 이메일 전문 렌더링 + 승인/반려 2-Button 루프
+- **Rubric 5 (15점):** 반려 시 원본 파일 무변조, 다중 페이지 이미지 아카이브 전수 보존(`TC-LOOP-03`) 및 인앱 동적 템플릿 갱신
+
+### ② KIHOKIL/Report OPIc Study & 6대 쉐도잉 EDD (`tests/test_opic_study_edd.py` — 15-TC, 100/100)
+[[projects/Report-Hub|KIHOKIL/Report]]의 OPIc Study Hub 및 YouTube 멀티모달 IssueOps(`agent_opic_study.yml`, `opic_youtube_agent.py`)에 **15-TC / 100점 루브릭** CI 게이트키퍼(`sys_opic_study_ci.yml`)를 적용하여 보안(Owner-Only), YAML 문법(`if: secrets.*` 금지), 다중 표현 개별/연속 TTS(`splitExpressions`, `speakSequence`), 6대 쉐도잉 엔진(Echo/Rec/STT/Blur/Reps), 환각 차단 가드, 타 이슈 무간섭을 상시 검증한다.
+
+### ③ 크로스-레포 통합 유지보수 루프 (`scripts/run_maintenance_loop.py`)
+`wiki-organize` 파이프라인 최종 단계에 편입된 단일 오케스트레이터로, GitHub 이슈를 생성하지 않는 무간섭 방식으로 두 레포지토리의 **5대 검증 스위트**를 일괄 검증한다:
+1. MyWiki Book Note EDD (`15/15 PASS`, `100/100`)
+2. NewsSummarizer Pytest Suite (`28/28 PASS`)
+3. Cross-Repo GitHub Actions YAML & Issue Non-Interference Static Audit (전 워크플로우 `if: secrets.*` 및 상호 배제 조건 감사)
+4. MyWiki Knowledge Graph Wikilink Integrity Audit (0 Broken Links)
+5. Report OPIc Study EDD (`15/15 PASS`, `100/100`)
 
 ## 연관 개념 및 엔티티
 - [[spec-driven-development]]
@@ -65,4 +77,6 @@ summary: "비결정적(Non-deterministic) AI 에이전트와 스킬·워크플�
 - [[meta-astryx]]
 - [[comprehension-bottleneck]]
 - [[issueops]]
+- [[projects/Report-Hub|KIHOKIL/Report 포털 & OPIc Study Hub]]
+- [[skills/wiki-organize|Wiki Organize Skill]]
 
