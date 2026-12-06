@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Strictly Local-Only / Company Internal Data (NEVER upload to GitHub)
+_local_only/
+**/internal_only/
+*_internal.*
+*.internal.*
+
