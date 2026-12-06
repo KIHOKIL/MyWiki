@@ -560,6 +560,61 @@ def analyze_image_with_gemini(
     return call_gemini_rest_json(api_key, prompt, image_paths)
 
 
+def collect_archived_images_for_issue(
+    vault_root: Path,
+    book_id: str,
+    issue_number: int,
+    cur_block: str = "",
+) -> List[str]:
+    """
+    Collects ALL archived image relative paths for `issue_number` by combining:
+    1. Every `_raw/books/processed/...` link found in `cur_block` (via re.findall, NOT re.search!)
+    2. Every matching file on disk under `_raw/books/processed/<book_id>/*_issue<N>[_.]*`
+    Returns a deduplicated, naturally ordered list of POSIX relative paths.
+    """
+    found: List[str] = []
+
+    # 1. Extract all existing links from cur_block
+    if cur_block:
+        for rel in re.findall(r"_raw/books/processed/[^)\s]+", cur_block):
+            clean_rel = rel.rstrip(".,;:")
+            if clean_rel not in found:
+                found.append(clean_rel)
+
+    # 2. Scan disk for any archived files belonging to this issue (recovers previously dropped links too)
+    img_dir = vault_root / "_raw" / "books" / "processed" / book_id
+    if img_dir.exists():
+        issue_re = re.compile(rf"_issue{issue_number}(?:_|\.)")
+        disk_matches = sorted(
+            [p for p in img_dir.iterdir() if p.is_file() and issue_re.search(p.name)],
+            key=lambda p: [
+                int(tok) if tok.isdigit() else tok.lower()
+                for tok in re.split(r"(\d+)", p.name)
+            ],
+        )
+        for p in disk_matches:
+            rel = p.relative_to(vault_root).as_posix()
+            if rel not in found:
+                found.append(rel)
+
+    return found
+
+
+def sanitize_page_label(page_val: str, cur_block: str = "") -> str:
+    """Prevents file paths (e.g. `../../../_raw/...jpg`) from polluting the `page` metadata field."""
+    p = (page_val or "").strip()
+    if p and ("_raw/" in p or ".jpg" in p.lower() or ".png" in p.lower() or "/" in p):
+        p = ""
+    if not p and cur_block:
+        # Try to recover previous valid page label from heading: `### 📌 [YYYY-MM-DD (p.252~258) · Issue #N]`
+        hm = re.search(r"###\s*📌\s*\[\d{4}-\d{2}-\d{2}\s*\(([^)]+)\)\s*·\s*Issue", cur_block)
+        if hm:
+            cand = hm.group(1).strip()
+            if "_raw/" not in cand and ".jpg" not in cand.lower() and "/" not in cand:
+                p = cand
+    return p
+
+
 def format_entry_block(
     issue_number: int,
     book: Dict[str, Any],
@@ -574,7 +629,8 @@ def format_entry_block(
     cat = book.get("category", "Future-Insight")
     g_cfg = GENRE_CONFIGS.get(cat, GENRE_CONFIGS["Future-Insight"])
     today_str = datetime.date.today().strftime("%Y-%m-%d")
-    page_str = f" ({page})" if page else ""
+    clean_page = sanitize_page_label(page)
+    page_str = f" ({clean_page})" if clean_page else ""
     first_line = quote.splitlines()[0] if quote else "독서 하이라이트"
     short_title = first_line[:32].strip() + ("..." if len(first_line) > 32 else "")
 
@@ -582,10 +638,10 @@ def format_entry_block(
         f"<!-- BOOK_ENTRY_START: issue-{issue_number} | book: {book['id']} -->",
         f"### 📌 [{today_str}{page_str} · Issue #{issue_number}] \"{short_title}\"",
     ]
-    all_imgs = archived_image_rels or ([archived_image_rel] if archived_image_rel else [])
+    all_imgs = list(dict.fromkeys(archived_image_rels or ([archived_image_rel] if archived_image_rel else [])))
     if all_imgs:
         links = [
-            f"[📸 {Path(rel).name} ({page or '원본'} 보기)](../../../{rel})"
+            f"[📸 {Path(rel).name} ({clean_page or '원본'} 보기)](../../../{rel})"
             for rel in all_imgs
         ]
         lines.append(f"- 🖼️ **원본 페이지 사진:** {' · '.join(links)}")
@@ -850,6 +906,15 @@ def handle_comment_event(
             "note_content": new_txt,
         }
 
+    # Collect ALL archived images for this issue (both from cur_block and disk) so multi-image links are NEVER dropped!
+    archived_rels = collect_archived_images_for_issue(
+        vault_root=vault_root,
+        book_id=cur_book["id"],
+        issue_number=issue_number,
+        cur_block=cur_block,
+    )
+    archived_img_paths = [vault_root / rel for rel in archived_rels if (vault_root / rel).exists()]
+
     # Case 2: In-place Content Revision of `issue-N` block
     if mock_revision_payload:
         rev_data = mock_revision_payload
@@ -858,8 +923,10 @@ def handle_comment_event(
         cat = cur_book.get("category", "Future-Insight")
         g_cfg = GENRE_CONFIGS.get(cat, GENRE_CONFIGS["Future-Insight"])
         if api_key:
-            prompt = f"""기존에 작성된 독서 노트 엔트리 블록과 사용자의 수정 지시 댓글입니다.
+            prompt = f"""기존에 작성된 독서 노트 엔트리 블록, 첨부된 책 원본 페이지 사진들(있는 경우), 그리고 사용자의 수정 지시 댓글입니다.
 사용자의 댓글 지시사항을 100% 반영하여 수정된 JSON(`page`, `quote`, `reflection`, `action`)을 반환하세요.
+- 첨부된 원본 페이지 사진이 여러 장이면(역순으로 찍혔더라도 페이지 번호 순서대로) 모든 페이지의 핵심 원문과 요소를 빠짐없이 반영하세요.
+- `page` 필드에는 순수 페이지 번호나 섹션명만 적으세요 (파일 경로나 `.jpg`를 절대 넣지 마세요).
 장르 지침: {g_cfg['system_lens']}
 
 [기존 블록]
@@ -867,27 +934,24 @@ def handle_comment_event(
 
 [사용자 수정 지시 댓글]
 {comment_body}"""
-            rev_data = call_gemini_rest_json(api_key, prompt)
+            rev_data = call_gemini_rest_json(api_key, prompt, image_paths=archived_img_paths)
         else:
             rev_data = {
-                "page": "p.-",
+                "page": sanitize_page_label("", cur_block) or "p.-",
                 "quote": "수정된 문구",
                 "reflection": f"피드백 반영: {comment_body}",
                 "action": f"실천 항목 업데이트: {comment_body}",
             }
 
-    # Preserve existing archived image link if present in cur_block
-    img_m = re.search(r"_raw/books/processed/[^)\s]+", cur_block)
-    archived_rel = img_m.group(0) if img_m else ""
-
+    clean_page = sanitize_page_label(rev_data.get("page", ""), cur_block)
     new_entry_md = format_entry_block(
         issue_number=issue_number,
         book=cur_book,
-        page=rev_data.get("page", ""),
+        page=clean_page,
         quote=rev_data.get("quote", ""),
         reflection=rev_data.get("reflection", ""),
         action=rev_data.get("action", ""),
-        archived_image_rel=archived_rel,
+        archived_image_rels=archived_rels,
         vault_root=vault_root,
     )
 

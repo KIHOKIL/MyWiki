@@ -549,6 +549,63 @@ class BookNoteEDDSuite:
                 "Removed issue-102 from '리더의 용기' and migrated cleanly to '돈의 심리학'.",
             )
 
+            # TC-LOOP-03: Multi-Image Preservation & Disk Recovery on Comment Revision + Page Sanitization
+            multi_imgs = []
+            for m_idx in range(1, 5):
+                p_img = sandbox / f"multi_page_{m_idx}.jpg"
+                Image.new("RGB", (400, 600), color=(30 * m_idx, 60, 120)).save(p_img, "JPEG")
+                multi_imgs.append(p_img)
+
+            res_m_init = agent.handle_issue_event(
+                vault_root=sandbox,
+                issue_number=106,
+                issue_title="[독서] 리더의 용기",
+                issue_body="p.252~255 사진 4장 첨부",
+                image_paths=multi_imgs,
+                mock_vision_payload={
+                    "is_cover": False,
+                    "detected_book_title": "",
+                    "detected_author": "",
+                    "detected_category": "Future-Insight",
+                    "page": "p.252~255",
+                    "quote": "신뢰 문화를 구축하는 3가지 목표: 주 1회 무평가 학습 시간",
+                    "reflection": "PHY SW 그룹 심리적 안전감과 1on1 회고에 적용할 핵심 도구",
+                    "action": "다음 주 이슈 리뷰에 4대 학습 질문 도입",
+                },
+                send_email=False,
+            )
+            # Revise issue-106 via comment AND attempt to pollute page with a raw path
+            res_m_rev = agent.handle_comment_event(
+                vault_root=sandbox,
+                issue_number=106,
+                issue_title="[독서] 리더의 용기",
+                comment_body="내용 정리가 좀 더 상세히 되었으면 좋겠다. 핵심 요소도 정리하고",
+                mock_revision_payload={
+                    "page": "../../../_raw/books/processed/dare-to-lead/20261206_issue106_img1_p252255.jpg",
+                    "quote": "신뢰 문화 3대 실행: 무평가 학습, 분기별 오픈 회의, 유리벽 개방 공간",
+                    "reflection": "PHY SW 그룹 1on1 심리적 안전감과 선행-도메인 R&R 정렬에 직결된다.",
+                    "action": "무평가 학습 회고 4대 질문을 슬라이드 첫 장에 도입한다.",
+                },
+                send_email=False,
+            )
+            rev_block_106 = res_m_rev["entry_markdown"]
+            heading_line_106 = rev_block_106.splitlines()[1] if len(rev_block_106.splitlines()) > 1 else ""
+            preserved_img_links = re.findall(r"_raw/books/processed/dare-to-lead/[^)\s]+_issue106_img\d+_[^)\s]+\.jpg", rev_block_106)
+            loop03_ok = (
+                len(set(preserved_img_links)) == 4
+                and "(p.252~255)" in heading_line_106
+                and "_raw/" not in heading_line_106
+                and "(../../../_raw/" not in rev_block_106.replace("](../../../_raw/", "](")
+            )
+            self._record(
+                "TC-LOOP-03",
+                "Genre Lens & Loop",
+                "다중 이미지(4장) 이슈 댓글 재작성 시 전 이미지 링크 100% 보존 및 page 경로 오염 차단",
+                "pass" if loop03_ok else "fail",
+                1.0 if loop03_ok else 0.0,
+                f"Preserved {len(set(preserved_img_links))}/4 image links after comment revision; page label sanitized cleanly.",
+            )
+
             # TC-EMAIL-01: Full Reading Note Visually Appealing HTML & New Entry In-Context Highlight
             reg_final = agent.load_registry(sandbox)
             dare_book_obj = agent.find_book(reg_final, "리더의 용기")
