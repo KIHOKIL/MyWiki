@@ -6,9 +6,13 @@
 - [[00_PHY_SW_Code_Review_Master_Blueprint.md]] — PHY 임베디드 SW 그룹 차세대 AI 코드 리뷰 마스터 블루프린트 (GitHub × OpenCode × DeepSeek/GLM/Qwen × ARM Clang × CMake)
 - [[01_Meta_Senior_2ndBrain_and_Eval_Notes.md]] — 🧠 메타 시니어 엔지니어 세미나: AI 에이전트를 위한 2nd Brain과 Eval
 - [[01_OpenSource_Code_Review_Benchmark.md]] — 25대 오픈소스 코드 리뷰 & 정적/그래프 분석 리포지토리 전수 벤치마크
+- [[01_Step1_Step2_FR1_FR3_and_3GPP_Release_Features.md]] — 📡 Step 1 & 2 — FR1 vs FR3 대역 특성, 3GPP Release별 차이 및 8Rx/4Tx Feature List
+- [[01_Step3_DL_8Rx_Rank8_Pipeline_and_Considerations.md]] — 📥 Step 3 — 8Rx Downlink Rank 8 핵심 수신 파이프라인 및 병목 해부
+- [[01_Step4_UL_4Tx_Rank4_Pipeline_and_Considerations.md]] — 📤 Step 4 — 4Tx Uplink Rank 4 핵심 송신 파이프라인, SRS `t4r8` 및 Full-Power UL 해부
 - [[01_Understanding_Bottleneck_and_Skills_Master_Notes.md]] — 🧠 이해가 병목이다 — 메타 시니어 엔지니어가 AI 답을 내 것으로 만드는 법 (스킬 15종 전수 해부)
 - [[01_ipc_interface_rules.md]] — Rulebook 01: Upper-Layer IPC Interface Rules (L2/MAC ↔ L1/PHY)
 - [[02_3gpp_procedure_rules.md]] — Rulebook 02: 3GPP Standard Procedure Layer Rules
+- [[02_Cross_Layer_Considerations_RnR_and_Methodology.md]] — 🏗️ Cross-Layer 고려사항, 참여 Layer별 R&R 및 실행 방법론 제안
 - [[02_PHY_5Layer_Review_Invariants_Catalog.md]] — PHY 임베디드 SW 5-Layer 코드 리뷰 불변조건(Invariants) 카탈로그
 - [[03_device_hal_register_rules.md]] — Rulebook 03: Device & HAL Register Control Rules
 - [[04_Deep_Dive_CodeGraph_and_Context_Engineering.md]] — PHY 임베디드 SW를 위한 Code Graph 구축 및 AI Context Engineering 심층 가이드 (개발 레벨)
@@ -20,6 +24,7 @@
 - [[20260903_학습노트.md]] — 🚀 [2026-09-03] GitHub 추천 리포 심층 스터디 (Headroom, Slotstream, Smolcoder, Rhema)
 - [[20261108_Meta_Astryx_Architecture.md]] — Meta Astryx (`meta/astryx`) 심층 해부 — Agent-Ready 아키텍처와 Knowledge Contracts
 - [[20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md]] — 🖥️ 글로벌 모바일 모뎀 CPU & Full-Stack(L1·L2·L3) 아키텍처 Deep Research 벤치마킹
+- [[20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md]] — 📡 Report #A1 — Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 (FR1+FR3) 최종 통합 리포트
 - [[20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research.md]] — ⚡ 차세대 모뎀용 RISC-V 스칼라·벡터 서브시스템 Deep Research (`Report #B2`)
 - [[20261206_RISCV_Scalar_Vector_Modem_Subsystem_Deep_Research.md]] — ⚡ 차세대 RISC-V 모뎀 스칼라 · 벡터 서브시스템 아키텍처 Deep Research
 - [[AGENTS.md]] — AGENTS.md — PHY Embedded SW Group Code Review Harness Rules
@@ -69,4 +74,4 @@
 *아직 인제스트되지 않았습니다. wiki-ingest를 실행하여 지식을 wiki로 변환하세요.*
 
 ---
-*마지막 갱신: 2026-12-06*
+*마지막 갱신: 2026-12-07*

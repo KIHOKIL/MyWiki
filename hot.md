@@ -4,6 +4,17 @@ updated: 2026-12-06
 ---
 
 ## Recent Activity
+- **최종 통합 리포트 2건 완성 — Report #B1 (ARM Cortex-A55 · Pre-6G 3대 챌린지 통합) & Report #A1 (Pre-6G 8Rx/4Tx 마스터 리포트) + Light Editorial 웹 발행 (2026-12-07):**
+  - **Report #B1 확장 (99/100 Verified, 0% 유출):** `_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md` 및 `KIHOKIL/Report/tech-research/modem-cpu-opt/index.html`에 **ARM Cortex-A55(8-stage 인오더·TCM 부재·DSU L3 파티셔닝 양면성 & `cpuidle` 함정)** 및 **Pre-6G(DL 400MHz 8Rx Rank 8 / UL 4Tx Rank 4) 3대 치명적 챌린지**(DSU 캐시 일관성 붕괴, L1 제어 폭주 & TCM 부재 ➔ TTI 데드라인 위반, UL 4Tx `t4r8`·빔포밍 RTOS 100% 포화) 통합 완료. 사내 전용 비교(`8×A55: PHY 5 + 기타 3`, `MSP/MVP`)는 `.gitignore` 차단 `_local_only/`에 단독 업데이트.
+  - **Report #A1 최종 통합 (100/100 Verified, 0% 유출):** Pre-6G 4개 스터디 문서를 단일 마스터 리포트(`_sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md`)로 통합하고 **Light Editorial** 인터랙티브 웹 리포트(`KIHOKIL/Report/tech-research/pre6g-mimo/index.html`) 발행 + `tech-research/index.html` & `Report/index.html`(`3 Reports`) 연동 완료 (`3GPP Rel-19 TR 38.901 RP-234018` · `Rel-20 TR 38.914 / RP-251881` 2026-12 최신성 검증 반영).
+  - **용어 사전 중복 정리 및 동기화:** [[references/modem-phy-glossary]] 중복 RISC-V 행 제거 + `DSU / MPAM` 추가 후 `sync_glossary_to_report.py` 동기화 완료.
+- **Pre-6G MIMO (`8Rx DL Rank 8` & `4Tx UL Rank 4`, FR1+FR3) Step 1~4 스터디 및 Cross-Layer R&R/방법론 완성 (2026-12-06):**
+  - **4대 심층 문서 작성 (`_sources/Study/Pre-6G-MIMO/`, 100/100 Verified, `visibility/public`):**
+    1. `01_Standards-and-Spectrum/01_Step1_Step2_FR1_FR3_and_3GPP_Release_Features.md`: FR1 vs FR3(Rel-19 TR 38.901 Near-Field/SNS) 비교, 3GPP Rel-15~20 MIMO 진화 매트릭스, DL 8Rx/UL 4Tx Feature Checklist 15종, 1-CW ➔ 2-CW 전환 프로토콜.
+    2. `02_DL-8Rx-Rank8/01_Step3_DL_8Rx_Rank8_Pipeline_and_Considerations.md`: 8Rx IQ/AGC, `maxLength=2` DMRS & PTRS, $8\times8$ MMSE-IRC/K-Best SD($\sim8\times$ 연산), Dual-CW LDPC/HARQ Soft Buffer(2x), `N1` 슬롯 타임라인.
+    3. `03_UL-4Tx-Rank4/01_Step4_UL_4Tx_Rank4_Pipeline_and_Considerations.md`: 4-Port SRS `t4r8` TDD 가역성, Codebook(TPMI) vs Non-Codebook(SRI), Rel-16 UL Full-Power Mode 1/2, 4Tx 위상 보정, `N2` 타임라인.
+    4. `01_Standards-and-Spectrum/02_Cross_Layer_Considerations_RnR_and_Methodology.md`: 7개 Layer별 고려사항 및 참여 조직 R&R 매트릭스, 5대 실행 방법론(Vertical Slice 5단계, Contract-First + Clang CodeGraph, Slot-Timeline Co-Profiling, Golden Vector Digital Twin, TASC×Failure-Proof), Pre-Kickoff Discovery 8대 항목.
+  - **용어 사전 동기화:** [[references/modem-phy-glossary]]에 Pre-6G MIMO 용어 11종(`ELAA`, `STxMP`, `eDMRS`, `MMSE-IRC`, `K-Best SD`, `LBRM`, `SRI`, `Full-Power UL Mode 1/2`, `N1/N2`, `PHR`, `DPD/CFR`) 추가 및 `sync_glossary_to_report.py` 동기화 완료.
 - **RISC-V Modem Scalar/Vector Subsystem Deep Research (`Report #B2`, 98/100 Verified) & Glossary Expansion (2026-12-06):**
   - **공개 리포트 #B2 발행:** `_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research.md` 및 `KIHOKIL/Report/tech-research/modem-cpu-opt/riscv-modem-subsystem.html` 발행 (`RVV 1.0/VLEN`, `VCIX/ACE`, `CLIC vs PLIC`, `Zcb/Zcmp/Zcmt`, `N-Trace/E-Trace`, `Embedded Rust RTIC/Embassy`, **98/100 PASS**, 0% 유출).
   - **용어 사전 자동 확장:** [[references/modem-phy-glossary]]에 신규 RISC-V/Rust 용어 누적 후 `sync_glossary_to_report.py`로 웹 인라인 툴팁·서랍 전수 동기화.

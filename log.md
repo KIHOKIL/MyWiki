@@ -4,6 +4,16 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-07 06:07] FEAT: Consolidate Final Report #B1 (ARM Cortex-A55 & Pre-6G 3 Challenges) & Final Report #A1 (Pre-6G 8Rx/4Tx Master Report — Wiki + Light Editorial Web)
+  - **Report #B1 Enhanced (`99/100 PASS`, 0% Leak):** Integrated ARM `Cortex-A55` microarchitectural constraints (8-stage in-order, no native TCM, DSU L3 way-partitioning & `cpuidle` trade-offs) and 3 Pre-6G (`DL 400MHz 8Rx Rank 8` / `UL 4Tx Rank 4`) Code-Red CPU challenges into `_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md` and `KIHOKIL/Report/tech-research/modem-cpu-opt/index.html`; updated internal-only analysis strictly in `.gitignore`-blocked `_local_only/`.
+  - **Report #A1 Master Consolidated (`100/100 PASS`, 0% Leak):** Synthesized all 4 Pre-6G MIMO study notes + 2026-12 `3GPP Rel-19 (TR 38.901 RP-234018)` / `Rel-20 (TR 38.914, RP-251881)` freshness check into `_sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md` and published Light Editorial interactive web report at `KIHOKIL/Report/tech-research/pre6g-mimo/index.html` (linked live on `tech-research/index.html` & `Report/index.html` `3 Reports`).
+  - **Glossary Deduplication & Sync:** Removed duplicate RISC-V entries in `references/modem-phy-glossary.md`, added `DSU / MPAM`, and synced `glossary.json` & `glossary_data.js`.
+
+- [2026-12-06 20:14] FEAT: RISC-V Modem Scalar/Vector Subsystem Deep Research (`Report #B2`, 98/100 Verified) & Glossary Expansion (69+ terms)
+  - **Public Deep Research Report (`Report #B2`):** Created `_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Scalar_Vector_Modem_Subsystem_Deep_Research.md` covering `RVV 1.0`/`VLEN`, SiFive `VCIX`/Andes `ACE`, `CLIC`(`Smclic`/`mnxti`) vs `PLIC`, `Zcb/Zcmp/Zcmt` vs ARM Thumb-2, `N-Trace`/`E-Trace`, and `Embedded Rust (no_std: RTIC/Embassy)` (**98/100 PASS**, 0% internal leak).
+  - **Dark Silicon Web Report (`KIHOKIL/Report`):** Published `tech-research/modem-cpu-opt/riscv-modem-subsystem.html` with inline glossary tooltips & drawer, linked live on `tech-research/index.html`.
+  - **Glossary Sync:** Upserted 12 new RISC-V/Rust acronyms into `references/modem-phy-glossary.md` and synced to `Report/tech-research/assets/glossary.json` & `glossary_data.js`.
+
 - [2026-12-06 20:00] FEAT: Single-Source-of-Truth Modem/PHY Glossary (`references/modem-phy-glossary.md`, 48 terms) & Interactive Web Tooltip/Drawer Engine
   - **Central Glossary:** Created [[references/modem-phy-glossary]] (4 categories: CPU/DSP, Memory/TCM, RTOS/IPC, 3GPP MIMO/Security) and registered in `index.md` + collapsible mini-glossary in Report #B1 Markdown.
   - **Web Automation & UX (`KIHOKIL/Report`):** Created `scripts/sync_glossary_to_report.py` generating `tech-research/assets/glossary.json` & `glossary_data.js` (HTTPS + `file:///` compatible) and built Dark Silicon `glossary_widget.js`/`css` (inline hover/tap tooltips + searchable slide-over drawer) mounted on `tech-research/index.html` and `tech-research/modem-cpu-opt/index.html`.

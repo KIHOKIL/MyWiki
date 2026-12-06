@@ -99,30 +99,18 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC 및 3GPP 5G-Ad
 | **MHCCIF** | Modem Host Cross-Core Interface | PCIe 기반 AP-모뎀 간 도어벨(Doorbell) 인터럽트와 예외 핸드셰이크를 담당하는 하드웨어 전송 계층 | MediaTek |
 | **CLDMA** | Cross Layer DMA | 미디어텍 모뎀에서 AT 명령·MBIM·RRC/NAS 등 제어 플레인 메시지를 전송하는 전용 DMA 엔진 | MediaTek |
 | **PLIC** | Platform-Level Interrupt Controller | RISC-V 시스템 버스에 부착되는 외부 인터럽트 컨트롤러. MMIO claim/complete 지연과 Tail-Chaining 부재로 Hard-RT PHY에는 부적합 | RISC-V |
-| **CLIC** | Core-Local Interrupt Controller (`Smclic`) | RISC-V 코어 내부에 직결되어 하드웨어 벡터링(`SHV`)·다단계 선점·`mnxti` Tail-Chaining을 제공하는 ARM NVIC급 실시간 컨트롤러 | RISC-V |
+| **CLIC** | Core-Local Interrupt Controller (`Smclic`) | RISC-V 코어 파이프라인 내부에 직결되어 하드웨어 벡터링(`SHV`)·다단계 선점·`mnxti` Tail-Chaining을 제공하는 ARM NVIC급 실시간 컨트롤러 | RISC-V |
 | **SHV / mnxti** | Selective Hardware Vectoring / Machine Next Interrupt | `CLIC`에서 ISR 분기를 하드웨어가 직접 점프(`SHV`)하고, 종료 시 스택 복원 없이 다음 대기 ISR로 즉시 연결(`mnxti`)하는 기능 | RISC-V CLIC |
-| **AIA** | Advanced Interrupt Architecture | 멀티코어·가상화 환경을 위한 RISC-V 고급 인터럽트 규격 (실시간 확장 RTIA 등과 병행 발전) | RISC-V |
-| **N-Trace / E-Trace** | Nexus Trace (IEEE-5001) / Efficient Trace | 실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행 흐름·WCET를 추적하는 RISC-V 비준 하드웨어 트레이스 양대 표준 | RISC-V 프로파일링 |
+| **AIA** | Advanced Interrupt Architecture | MSI(메시지 기반 인터럽트)와 가상화를 지원하는 차세대 RISC-V 인터럽트 아키텍처 (실시간 확장 `RTIA` 논의 병행) | RISC-V |
+| **N-Trace / E-Trace** | Nexus Trace (IEEE-5001) / Efficient Trace | 실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행 흐름·`WCET`를 추적하는 RISC-V 공식 비침습 하드웨어 트레이스 양대 표준 | RISC-V 프로파일링 |
+| **no_std** | Rust Core-Only Bare-Metal Mode | OS 표준 라이브러리와 힙 할당 없이도 임베디드 펌웨어·모뎀 코어에서 안전하게 실행되는 Embedded Rust 모드 | Embedded Rust |
 | **Embassy / RTIC** | Embedded Rust Async / Real-Time Interrupt-driven Concurrency | `no_std` 환경에서 메모리 안전성을 보장하며 비동기(`Embassy`) 또는 컴파일 타임 정적 우선순위 실시간 제어(`RTIC`)를 구현하는 Rust 프레임워크 | Embedded Rust |
 | **DPMAIF** | Data Plane Modern AP Interface | 멀티 기가비트 5G IP 패킷을 CPU 복사 없이 호스트 메모리로 직송하는 미디어텍 L2 데이터 플레인 하드웨어 DMA 엔진 | MediaTek |
 | **DRB** | Data Radio Bearer | 5G/LTE에서 사용자 데이터(IP 패킷)가 기지국과 단말 사이를 오가는 논리적 무선 전송 통로 | 3GPP L2 |
 | **RX PIT** | Receive Packet Information Table | `DPMAIF` 수신 경로에서 도착한 패킷의 메타데이터(길이·주소·오류 여부)를 기록하는 하드웨어 디스크립터 테이블 | MediaTek |
 | **FastRPC** | Fast Remote Procedure Call | 호스트 ARM CPU가 퀄컴 Hexagon DSP의 함수를 저지연으로 원격 호출하기 위한 RPC 프레임워크 | Qualcomm |
 | **SMMU** | System Memory Management Unit | CPU 외에 모뎀·DMA·가속기가 시스템 메모리에 접근할 때 가상 주소를 물리 주소로 변환·격리하는 IOMMU | ARM / Qualcomm |
-| **PLIC** | Platform-Level Interrupt Controller | 코어 외부 버스에 부착되는 기본 RISC-V 인터럽트 컨트롤러. MMIO claim 지연·Tail-Chaining 부재로 Hard-RT에 불리 | RISC-V |
-| **CLIC** | Core-Local Interrupt Controller | 코어 파이프라인에 직결되어 다단계 선점·하드웨어 벡터링(SHV)·Tail-Chaining(`mnxti`)을 지원하는 실시간 RISC-V 인터럽트 컨트롤러(`Smclic`) | RISC-V Real-Time |
-| **SHV** | Selective Hardware Vectoring | CLIC에서 소프트웨어 분기 없이 하드웨어가 곧장 해당 ISR 벡터 주소로 점프하게 하는 초저지연 기능 | RISC-V CLIC |
-| **mnxti** | Machine Next Interrupt | ISR 종료 시 스택 복원 없이 대기 중인 다음 인터럽트로 즉각 연결(Tail-Chaining)하는 CLIC 전용 CSR/메커니즘 | RISC-V CLIC |
-| **AIA** | Advanced Interrupt Architecture | MSI(메시지 기반 인터럽트)와 가상화를 지원하는 RISC-V 차세대 인터럽트 아키텍처 표준 | RISC-V |
-| **N-Trace / E-Trace** | Nexus Trace / Efficient Trace | 실시간 실행을 멈추지 않고 풀스피드로 명령어 흐름을 기록하는 RISC-V 양대 비준 하드웨어 트레이스 표준 | RISC-V 디버깅 |
-| **Embassy / RTIC** | Embedded Async / Real-Time Interrupt-driven Concurrency | `no_std` Embedded Rust의 양대 실시간 프레임워크 (`Embassy`: async/await, `RTIC`: 컴파일 타임 정적 우선순위·제로 오버헤드) | Embedded Rust |
-| **CLIC** | Core-Local Interrupt Controller | RISC-V 코어 파이프라인 내부에 직결되어 하드웨어 벡터링(`SHV`)과 초저지연 선점을 제공하는 실시간 인터럽트 컨트롤러(`Smclic`) | RISC-V |
-| **PLIC** | Platform-Level Interrupt Controller | RISC-V 코어 외부 시스템 버스에 위치해 MMIO Claim/Complete가 필요한 레거시 플랫폼 인터럽트 컨트롤러 (Tail-Chaining 미지원) | RISC-V |
-| **AIA** | Advanced Interrupt Architecture | 메시지 신호 인터럽트(MSI)와 가상화를 지원하는 차세대 RISC-V 인터럽트 아키텍처 (실시간 확장 `RTIA` 논의 병행) | RISC-V |
-| **mnxti** | Machine Next Interrupt | RISC-V `CLIC`에서 ISR 종료 시 스택 복원 없이 다음 대기 인터럽트로 즉시 연쇄 점프(Tail-Chaining)하는 특수 CSR/메커니즘 | RISC-V CLIC |
-| **N-Trace / E-Trace** | Nexus Trace / Efficient Trace | 실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행·`WCET`를 추적하는 RISC-V 공식 비침습 하드웨어 트레이스 표준 | RISC-V 디버깅 |
-| **no_std** | Rust Core-Only Bare-Metal Mode | OS 표준 라이브러리 없이 힙 할당 없이도 임베디드 펌웨어·모뎀 코어에서 안전하게 실행되는 Embedded Rust 모드 | Embedded Rust |
-| **RTIC / Embassy** | Real-Time Interrupt-driven Concurrency / Embassy | `RTIC`은 컴파일 타임 정적 우선순위 Hard-RT 프레임워크, `Embassy`는 `async/await` 기반 경량 비동기 Embedded Rust 프레임워크 | Embedded Rust |
+| **DSU / MPAM** | DynamIQ Shared Unit / Memory System Resource Partitioning & Monitoring | ARM Cortex-A 클러스터의 공용 L3 캐시·스누프 제어 유닛(`DSU`)과 코어/태스크별 L3 캐시 Way 및 메모리 대역폭을 하드웨어로 격리하는 확장 규격(`MPAM`) | ARM Cortex-A |
 
 ---
 
@@ -138,6 +126,17 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC 및 3GPP 5G-Ad
 | **PTRS** | Phase Tracking Reference Signal | FR2/FR3 고주파 대역에서 발진기 위상 잡음(Phase Noise)을 추적·보상하기 위해 삽입하는 기준 신호 | 3GPP / FR3 |
 | **NB-NTN / NR-NTN** | Narrowband / New Radio Non-Terrestrial Network | 저궤도(LEO)·정지궤도(GEO) 위성을 통한 3GPP 표준 비지상 통신 (`NB-NTN`: 저속 메시지, `NR-NTN`: 광대역 데이터) | 3GPP Rel-17/18 |
 | **RoT / PQC** | Root of Trust / Post-Quantum Cryptography | 하드웨어 신뢰 기반(RoT) 위에서 양자컴퓨터 공격에도 안전한 양자내성암호(PQC)로 IMEI·통신 키를 보호하는 보안 기술 | Exynos 5410 / 보안 |
+| **ELAA** | Extremely Large Aperture Array | FR3(7~24GHz) 및 6G 기지국에서 고이득 빔포밍과 근거리(Near-Field) 구면파 공간 다중화를 구현하는 초대형 안테나 배열 | 3GPP Rel-19/20 FR3 |
+| **STxMP** | Simultaneous Transmission across Multi-Panel | 단말의 다중 안테나 패널(예: 2개 패널 × 2Tx)에서 동시에 상향링크를 송신해 UL 처리량과 커버리지를 높이는 기법 | 3GPP Rel-18/19 UL |
+| **eDMRS** | Enhanced Demodulation Reference Signal | Rel-18에서 FD-OCC 길이 4 확장을 통해 최대 24개 직교 DMRS 포트를 지원하는 고밀도 MU-MIMO/8-Layer 기준 신호 | 3GPP Rel-18 MIMO |
+| **MMSE-IRC** | Minimum Mean Square Error - Interference Rejection Combining | 간섭 공분산 행렬 역연산($O(N^3)$)으로 인접 셀·레이어 간섭을 억제하는 선형 MIMO 검출기 | 8Rx DL PHY |
+| **K-Best SD** | K-Best Sphere Decoding | QR 분해 후 트리 탐색으로 상위 $K$개 후보만 유지해 고상관 채널에서 선형 MMSE 대비 Rank 8 성능을 높이는 비선형 검출기 | 8Rx DL PHY |
+| **LBRM** | Limited Buffer Rate Matching | 단말의 HARQ Soft Buffer 크기 한계에 맞춰 코드블록당 저장 비트 수를 제한하는 3GPP 레이트 매칭 규격 | 3GPP TS 38.212 |
+| **SRI** | SRS Resource Indicator | Non-Codebook 기반 UL MIMO에서 기지국이 단말의 프리코딩된 SRS 리소스 조합을 지시하는 DCI 필드 | 3GPP UL MIMO |
+| **Full-Power UL Mode 1/2** | Uplink Full Power Transmission Mode 1 / Mode 2 | Rel-16에 도입된 4Tx UL 최대 출력 보장 규격. 비대칭 PA·비코히런트 단말의 3~6 dB 출력 손실을 방지(`s=1`) | 3GPP Rel-16 4Tx UL |
+| **N1 / N2** | PDSCH Decoding Time (`N1`) / PUSCH Prep Time (`N2`) | `N1`: PDSCH 수신 후 HARQ-ACK 송신까지 최소 처리 시간, `N2`: UL Grant 수신 후 PUSCH 송신까지 최소 준비 시간(심볼 단위) | 3GPP TS 38.214 |
+| **PHR** | Power Headroom Report | 단말의 4PA 동시 송신 시 잔여 전력 여유($P_{\text{CMAX}}$ 대비)를 기지국 MAC 스케줄러에 보고하는 제어 요소(MAC CE) | 3GPP L2 MAC |
+| **DPD / CFR** | Digital Pre-Distortion / Crest Factor Reduction | 4PA 동시 고출력 송신 시 PA 비선형성(ACLR/EVM)을 디지털 역보상(`DPD`)하고 PAPR을 억제(`CFR`)하는 송신 신호처리 블록 | RF / Baseband |
 
 ---
 

@@ -102,14 +102,22 @@ summary: "글로벌 4대 모바일 모뎀 아키텍처(Qualcomm Hexagon 통합 m
 
 ---
 
-## 5. ARM 멀티코어 진영 (`Cortex-R8 / R52 / R82` & Exynos 5300/5400)과 차세대 트렌드
+## 5. ARM 멀티코어 진영 (`Cortex-A55 · Cortex-R82` & Exynos 5400/5410)과 당면 챌린지
 
 - **Exynos Modem 5300 ➔ 5400 ➔ 5410 (2026) 진화:** 삼성 4nm EUV 기반. 5400(Pixel 9)에서 5300의 약전계 발열·대기전력 이슈를 개선하며 **14.79 Gbps DL**(Sub-6 11.2 Gbps), Rel-17, 양방향 위성(NB-IoT/NR-NTN)을 달성했고, 2026년 후속작 **`Exynos Modem 5410`**(Galaxy S26 일부 지역 / **Exynos 2600 2nm GAA와 외장 Discrete 조합**)에서는 대기전력 추가 절감과 **Root of Trust(RoT) 기반 Hybrid PQC(양자내성암호)** 보안 기능을 탑재했다.
-- **ARM 실시간 코어의 64-bit 진화 (`Cortex-R82`):**
-  - 기존 32-bit `Cortex-R8`/`R52`에서 64-bit `Armv8-R AArch64`로 도약하여 **~6.28 CoreMark/MHz**, 코어당 **최대 1MB ITCM/DTCM + LLRAM 포트**, 최대 **4MB 공용 L2 캐시(ECC)**를 지원한다.
-  - **중요한 아키텍처 교훈:** 범용 애플리케이션 코어(`Cortex-A55` 등)만으로 모뎀 L1/L2/L3를 다수 코어(예: 8코어)로 병렬 구성할 경우 **① 네이티브 TCM 부재로 인한 HARQ 캐시 미스 지터, ② 코어 간 DSU/SCU 캐시 스누핑·IPI 폭증, ③ 8개 코어 캐시 복제에 따른 면적·누설 전력 증가**가 구조적 병목이 된다.
-- **차세대 임베디드 트렌드 (RISC-V & Embedded Rust RTOS):**
-  - MediaTek이 보조 제어기(`MDSP RV33`, 커넥티비티/센서 허브)에 **RISC-V**를 적극 도입 중이며, 메모리 안전성이 필수인 L2/L3 파서(ASN.1/NAS/RRC — *BaseSAFE*/*5Ghoul* 취약점 다발 영역)에 **Embedded Rust (`no_std`, Zero-cost abstraction)** 및 마이크로커널 격리(`cL4`/하이퍼바이저)를 결합하는 흐름이 가속화되고 있다.
+- **ARM 실시간 코어의 64-bit 진화 (`Cortex-R82`) vs 범용 효율 코어 (`Cortex-A55`) 구조 대조:**
+  - **`Cortex-R82` (`Armv8-R AArch64`):** **~6.28 CoreMark/MHz**, 코어당 **최대 1MB 0-wait ITCM/DTCM + LLRAM 포트**, 최대 **4MB 공용 L2 캐시(ECC)**를 제공하여 Hard-RT L1/L2 제어에 최적화.
+  - **`Cortex-A55` (`Armv8.2-A`):** **8-stage 인오더(In-Order) 듀얼-이슈 파이프라인**, 코어당 **단일 하드웨어 스레드(1 HW Thread/Core, IMT/DMT/SMT 미지원)**, **네이티브 코어 TCM 부재**(L1 32KB + 소형 Private L2 + 공용 **DSU L3 캐시** 의존).
+  - **DSU L3 Cache Partitioning의 양면성:** A-프로파일 코어에서 TCM 부재를 보완하기 위해 **DSU Per-Way L3 파티셔닝(또는 MPAM)**으로 L1/PHY 코어 영역을 격리할 수 있으나, ① L3 접근 지연(15~25+ 사이클)은 0-wait TCM(1~2사이클)과 본질적으로 다르고, ② 나머지 L2/L3 코어의 가용 L3 용량을 축소시키며, ③ 저전력 진입 시 DSU 파워게이팅(`cpuidle`)이 파티션 레지스터를 초기화하거나 웨이크업 지연 스파이크를 유발하는 함정이 존재한다.
+
+### 5.1 Pre-6G (`DL 400MHz 8Rx Rank 8` · `UL 4Tx Rank 4`) 도입 시 범용 ARM 멀티코어(`Cortex-A55`)의 3대 치명적 챌린지
+3GPP Rel-18/19 및 Pre-6G 플래그십 스펙(**DL 400MHz BW + 8Rx Rank 8(2-CW, 10~15+ Gbps)**, **UL 4Tx Rank 4 + `t4r8` 스위칭**)은 PHY 가속기뿐 아니라 **범용 멀티코어 제어 CPU & DSU 메모리 서브시스템**에 3가지 구조적 병목(Code Red)을 유발한다([[_sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report|Report #A1 상세 연동]]):
+1. **DSU 캐시 일관성 붕괴 (L2 패킷 디스크립터 포화):** 10~15+ Gbps(1024-QAM 포함 시 20 Gbps 근접) 환경에서 초당 수백만 건의 MAC/RLC/PDCP 패킷 디스크립터·헤더 파싱·암호화 제어가 멀티코어 간 이동하면서 **ARM DSU 스누핑 대역폭과 메모리 버스 한계를 포화**시킨다.
+2. **L1 제어 스케줄링 폭주 & TCM 부재 ➔ TTI 데드라인 위반:** 8Rx 안테나 포트·멀티-CC 환경에서 HARQ·CSI 피드백·빔 관리 인터럽트가 폭증하며, **줄어들지 않는 5G L1 RTOS 제어 부하** 속에서 TCM이 없는 인오더 코어의 L1/L2/DSU 캐시 미스 지터가 곧장 **TTI/`N1` 하드 데드라인 위반**으로 직결된다.
+3. **UL 4Tx `t4r8` 스위칭 & 빔포밍 제어 부하 ➔ RTOS 100% 포화:** UL 4-Layer(Rank 4) 프리코딩(TPMI)·`t4r8` 안테나 스위칭·전력 제어 연산이 단일 스레드 인오더 코어의 RTOS 스케줄링 용량을 100% 초과해 포화시킨다.
+
+- **차세대 아키텍처 전환 트렌드 (`RISC-V` 서브시스템 & `Embedded Rust` RTOS):**
+  - 이 같은 범용 A-프로파일 멀티코어의 한계를 돌파하기 위해 업계는 ① **Cortex-R82 + 자율형 HW Sequencer + L2 패킷 오프로드 엔진** 조합, 또는 ② **RISC-V 스칼라(`CLIC`/`Zcb`/`Zcmp`) + 벡터(`RVV 1.0` + 듀얼 핑퐁 `VTCM`) 서브시스템**([[_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research|Report #B2 상세]]) 및 메모리 안전 L2/L3 파서용 **Embedded Rust (`no_std`, `RTIC`/`Embassy`)** 도입으로 빠르게 이동하고 있다.
 
 ---
 
