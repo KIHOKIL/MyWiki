@@ -625,14 +625,18 @@ class BookNoteEDDSuite:
                 and "BRAVING" in email_html
                 and "파트장 주간 회의에서 Paint Done 체크리스트 배포" in email_html
                 and "<!-- BOOK_ENTRY_START" not in email_html
+                and "#2e5bff" in email_html
+                and "Host Grotesk" in email_html
+                and "border-radius:9999px" in email_html
+                and "#141314" in email_html
             )
             self._record(
                 "TC-EMAIL-01",
                 "Email UX & Highlight",
-                "전체 독서 노트(표/인용구/기존 기록) HTML 렌더링 및 신규 추가 항목(issue-101) 인컨텍스트 하이라이트 검증",
+                "DesignPrompts Cobalt 전체 독서 노트 HTML 렌더링 및 신규 추가 항목(issue-101) 코발트 하이라이트 검증",
                 "pass" if email01_ok else "fail",
                 1.0 if email01_ok else 0.0,
-                "Full note rendered with styled tables/blockquotes and glowing new-entry highlight box.",
+                "Full note rendered with DesignPrompts Cobalt (#2e5bff, Host Grotesk, Pill CTA) & in-context highlight box.",
             )
 
             # Stage 2 Overall Rubric Summary

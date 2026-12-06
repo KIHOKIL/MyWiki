@@ -161,6 +161,11 @@ See `wiki-query` and `wiki-export` skills for how the filter is applied.
 
 ## Core Principles
 
+- **Mandatory HTML Design Selection Protocol (`html-style-picker`):** Whenever creating or redesigning ANY HTML output (email HTML, reading note reports, briefings, dashboards, interactive lecture pages), **ALWAYS** follow `.agents/skills/html-style-picker/SKILL.md` automatically before finalizing:
+  1. Recommend **3 distinct, domain-appropriate styles**.
+  2. Generate **3 live Sample HTML files** using actual user content + a **desktop/mobile comparison viewer HTML**.
+  3. **Automatically open the comparison preview window** in the user's browser so they can inspect visually.
+  4. Present the 3 sample choices alongside **3 famous external style/prompt reference links** (`designprompts.dev`, `getdesign.md`, `reallygoodemails.com` / `react.email/examples`) and wait for the user's selection or custom prompt before applying to production code.
 - **Compile, don't retrieve.** The wiki is pre-compiled knowledge. Update existing pages — don't append or duplicate.
 - **Track everything.** Update `.manifest.json` after ingesting, `index.md`, `log.md`, and `hot.md` after any write operation.
 - **Connect with `[[wikilinks]]`.** Every page should link to related pages. This is what makes it a knowledge graph, not a folder of files.

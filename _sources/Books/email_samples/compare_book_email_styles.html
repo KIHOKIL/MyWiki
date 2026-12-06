@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>독서록 이메일 HTML 서식 3종 비교 뷰어 — MyWiki HTML Style Picker</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh;
+  }
+  .topbar {
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .brand span { background: #0284c7; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn {
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .btn.vp.active { background: var(--amber); color: #0f172a; border-color: var(--amber); }
+  .desc-bar {
+    background: #131c2e; border-bottom: 1px solid var(--border);
+    padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 13px; color: var(--muted);
+  }
+  .desc-bar strong { color: #fff; }
+  .ext-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ext-links a {
+    color: var(--accent); text-decoration: none; background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.3); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+  }
+  .ext-links a:hover { background: rgba(56,189,248,0.22); }
+  .stage {
+    flex: 1; overflow: auto; padding: 20px; display: flex; justify-content: center; gap: 18px;
+    background: radial-gradient(circle at top, #1e293b 0%, #0b1120 100%);
+  }
+  .frame-wrap {
+    display: flex; flex-direction: column; height: 100%; min-height: 760px;
+    border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45); background: #fff; transition: width 0.2s;
+  }
+  .frame-header {
+    background: #1e293b; color: #e2e8f0; padding: 8px 14px; font-size: 12px; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);
+  }
+  .frame-header a { color: #38bdf8; text-decoration: none; font-size: 11.5px; }
+  iframe { width: 100%; flex: 1; border: none; background: #fff; }
+  .desktop-w { width: 820px; max-width: 100%; }
+  .mobile-w { width: 410px; max-width: 100%; }
+  .grid-w { width: 32.5%; min-width: 360px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      📚 MyWiki 독서록 이메일 서식 비교 뷰어 <span>《리더의 용기》 실제 데이터</span>
+    </div>
+    <div class="controls">
+      <button class="btn active" id="tab-4" onclick="selectMode('4')">4️⃣ DesignPrompts Cobalt (선택 프롬프트)</button>
+      <button class="btn" id="tab-1" onclick="selectMode('1')">1️⃣ Warm Paper (Readwise)</button>
+      <button class="btn" id="tab-2" onclick="selectMode('2')">2️⃣ Clean Minimal (Notion)</button>
+      <button class="btn" id="tab-3" onclick="selectMode('3')">3️⃣ Magazine Digest (Morning Brew)</button>
+      <button class="btn" id="tab-all" onclick="selectMode('all')">⚡ 4종 나란히 비교</button>
+      <span style="color:#475569;">|</span>
+      <button class="btn vp active" id="vp-desktop" onclick="setViewport('desktop')">🖥️ 데스크톱</button>
+      <button class="btn vp" id="vp-mobile" onclick="setViewport('mobile')">📱 모바일</button>
+    </div>
+  </div>
+
+  <div class="desc-bar">
+    <div id="style-desc">
+      <strong>시안 1 · Warm Paper Editorial (추천):</strong> 따뜻한 종이색 배경 + 명조 인용구 + 노란 형광펜 신규 하이라이트 — 종이책 독서 감성에 최적화
+    </div>
+    <div class="ext-links">
+      <span style="color:#cbd5e1;font-weight:700;font-size:12px;">🌐 직접 골라 프롬프트 복사하기:</span>
+      <a href="https://www.designprompts.dev/" target="_blank">DesignPrompts.dev ↗</a>
+      <a href="https://getdesign.md/" target="_blank">GetDesign.md ↗</a>
+      <a href="https://reallygoodemails.com/" target="_blank">Really Good Emails ↗</a>
+    </div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+<script>
+const SAMPLES = {
+  '4': {
+    file: 'sample_4_designprompts_cobalt.html',
+    title: '시안 4 · DesignPrompts Cobalt Editorial (#2e5bff · Host Grotesk · Pill)',
+    desc: '<strong>시안 4 · DesignPrompts Cobalt (방금 입력하신 프롬프트 반영):</strong> 순백(#ffffff) + 플랫 소프트 카드(#f7f6f6, 8px) + 코발트 블루(#2e5bff) Pill 액션 & 우측 대형 Key Numbers + 인버스 다크 클로징 패널(#141314).'
+  },
+  '1': {
+    file: 'sample_1_warm_paper_editorial.html',
+    title: '시안 1 · Warm Paper Editorial (Readwise / Substack 스타일)',
+    desc: '<strong>시안 1 · Warm Paper Editorial:</strong> 따뜻한 미색 종이 배경(#F6F3EC) + 명조체 인용구 + 형광펜 톤 신규 하이라이트 — 책 독서록과 가장 자연스럽게 어울리며 눈이 편안합니다.'
+  },
+  '2': {
+    file: 'sample_2_clean_minimal_notion.html',
+    title: '시안 2 · Clean Minimal (Notion / Linear 스타일)',
+    desc: '<strong>시안 2 · Clean Minimal (Notion / Linear):</strong> 순백 배경(#FFFFFF) + 1px 정갈한 선 + 인디고 단색 포인트 — 업무 보고서나 노션 위키처럼 군더더기 없이 깔끔한 가독성을 제공합니다.'
+  },
+  '3': {
+    file: 'sample_3_magazine_digest.html',
+    title: '시안 3 · Editorial Magazine Digest (Morning Brew / Economist 스타일)',
+    desc: '<strong>시안 3 · Editorial Magazine Digest:</strong> 상단 딥 포레스트 매스트헤드 + 3단 메타 바 + 산뜻한 에메랄드 피처 카드 — 프리미엄 유료 뉴스레터를 받아보는 듯한 구조감과 임팩트를 줍니다.'
+  }
+};
+
+let currentMode = '4';
+let currentVp = 'desktop';
+
+function render() {
+  const stage = document.getElementById('stage');
+  const descEl = document.getElementById('style-desc');
+  ['4','1','2','3','all'].forEach(k => document.getElementById('tab-' + k).classList.toggle('active', k === currentMode));
+  document.getElementById('vp-desktop').classList.toggle('active', currentVp === 'desktop');
+  document.getElementById('vp-mobile').classList.toggle('active', currentVp === 'mobile');
+
+  if (currentMode === 'all') {
+    descEl.innerHTML = '<strong>⚡ 4종 나란히 비교 모드:</strong> 좌측부터 4️⃣ DesignPrompts Cobalt · 1️⃣ Warm Paper · 2️⃣ Clean Minimal · 3️⃣ Magazine Digest를 동시에 비교하세요.';
+    stage.innerHTML = ['4','1','2','3'].map(k => `
+      <div class="frame-wrap grid-w">
+        <div class="frame-header">
+          <span>${SAMPLES[k].title}</span>
+          <a href="${SAMPLES[k].file}" target="_blank">새 탭 열기 ↗</a>
+        </div>
+        <iframe src="${SAMPLES[k].file}"></iframe>
+      </div>
+    `).join('');
+  } else {
+    const s = SAMPLES[currentMode];
+    descEl.innerHTML = s.desc;
+    const cls = currentVp === 'mobile' ? 'mobile-w' : 'desktop-w';
+    stage.innerHTML = `
+      <div class="frame-wrap ${cls}">
+        <div class="frame-header">
+          <span>${s.title} (${currentVp === 'mobile' ? '모바일 410px' : '데스크톱 820px'})</span>
+          <a href="${s.file}" target="_blank">원본 HTML 새 탭 열기 ↗</a>
+        </div>
+        <iframe src="${s.file}"></iframe>
+      </div>
+    `;
+  }
+}
+
+function selectMode(m) { currentMode = m; render(); }
+function setViewport(v) { currentVp = v; if (currentMode === 'all') currentMode = '1'; render(); }
+render();
+</script>
+</body>
+</html>

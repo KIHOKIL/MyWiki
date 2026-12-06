@@ -978,10 +978,14 @@ def handle_comment_event(
 
 
 # ==============================================================================
-# Rich Full-Note Markdown -> Visually Appealing HTML Email Renderer
+# Rich Full-Note Markdown -> DesignPrompts Cobalt Editorial HTML Email Renderer
+# (#ffffff ground | #f7f6f6 flat 8px cards | #2e5bff Cobalt Pill CTA | Host Grotesk)
 # ==============================================================================
+EMAIL_FONT_STACK = "'Host Grotesk', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif"
+
+
 def _format_inline_md(text: str, repo_slug: str = "KIHOKIL/MyWiki") -> str:
-    """Converts inline Markdown (bold, italic, code, links) to email-safe styled HTML."""
+    """Converts inline Markdown (bold, italic, code, links) to DesignPrompts Cobalt email-safe HTML."""
     s = (
         text.replace("&", "&amp;")
         .replace("<", "&lt;")
@@ -993,13 +997,13 @@ def _format_inline_md(text: str, repo_slug: str = "KIHOKIL/MyWiki") -> str:
     # Inline code `...`
     s = re.sub(
         r"`([^`]+)`",
-        r'<code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:12.5px;">\1</code>',
+        r'<code style="background:#f7f6f6;border:1px solid #e0e0df;color:#201f20;padding:1px 6px;border-radius:6px;font-family:Consolas,monospace;font-size:12.5px;">\1</code>',
         s,
     )
     # Bold **...**
-    s = re.sub(r"\*\*([^*]+)\*\*", r'<strong style="color:#ffffff;">\1</strong>', s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r'<strong style="color:#201f20;font-weight:600;">\1</strong>', s)
     # Italic *...*
-    s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r'<em style="color:#cbd5e1;">\1</em>', s)
+    s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r'<em style="color:#494949;">\1</em>', s)
 
     # Markdown links [label](url) -> convert relative _raw/books/processed links to GitHub web URLs
     def _link_repl(m: re.Match) -> str:
@@ -1011,14 +1015,14 @@ def _format_inline_md(text: str, repo_slug: str = "KIHOKIL/MyWiki") -> str:
             url = f"https://github.com/{repo_slug}/blob/main/{rel_path}"
         elif url.startswith("file:///"):
             url = f"https://github.com/{repo_slug}/blob/main/_sources/Books"
-        return f'<a href="{url}" style="color:#38bdf8;text-decoration:underline;font-weight:600;">{label}</a>'
+        return f'<a href="{url}" target="_blank" style="color:#2e5bff;text-decoration:none;border-bottom:1px solid #2e5bff;font-weight:500;">{label}</a>'
 
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link_repl, s)
     return s
 
 
 def render_markdown_segment_to_html(md_text: str, repo_slug: str = "KIHOKIL/MyWiki") -> str:
-    """Converts a Markdown segment (headings, tables, blockquotes, lists, 3-tier bullets) into rich inline-CSS HTML."""
+    """Converts Markdown (headings, tables, blockquotes, lists, 3-tier bullets) into DesignPrompts Cobalt inline-CSS HTML."""
     # Strip YAML frontmatter if present at start
     md_text = re.sub(r"\A---\s*\n.*?\n---\s*\n", "", md_text, flags=re.DOTALL)
     # Strip any remaining raw HTML comments
@@ -1039,7 +1043,6 @@ def render_markdown_segment_to_html(md_text: str, repo_slug: str = "KIHOKIL/MyWi
 
         # Fenced code block ```...```
         if stripped.startswith("```"):
-            lang = stripped[3:].strip()
             code_lines = []
             i += 1
             while i < n and not lines[i].strip().startswith("```"):
@@ -1053,13 +1056,13 @@ def render_markdown_segment_to_html(md_text: str, repo_slug: str = "KIHOKIL/MyWi
                 .replace(">", "&gt;")
             )
             html_out.append(
-                f'<pre style="background:#090d16;border:1px solid #334155;color:#cbd5e1;padding:12px 14px;border-radius:8px;font-size:12px;overflow-x:auto;font-family:Consolas,monospace;margin:10px 0;">{code_escaped}</pre>'
+                f'<pre style="background:#f7f6f6;border:1px solid #e0e0df;color:#201f20;padding:14px 16px;border-radius:8px;font-size:12.5px;overflow-x:auto;font-family:Consolas,monospace;margin:14px 0;">{code_escaped}</pre>'
             )
             continue
 
         # Horizontal Rule ---
         if re.match(r"^-{3,}$", stripped):
-            html_out.append('<hr style="border:none;border-top:1px solid #334155;margin:22px 0;">')
+            html_out.append('<div style="height:1px;background:#e0e0df;margin:28px 0;"></div>')
             i += 1
             continue
 
@@ -1077,21 +1080,20 @@ def render_markdown_segment_to_html(md_text: str, repo_slug: str = "KIHOKIL/MyWi
                         continue
                     rows.append([c.strip() for c in tl.strip("|").split("|")])
                 tbl_html = [
-                    '<div style="overflow-x:auto;margin:14px 0;">',
-                    '<table style="width:100%;border-collapse:collapse;font-size:12.5px;background:#111827;border:1px solid #334155;border-radius:8px;">',
-                    '<thead><tr style="background:#1e293b;color:#38bdf8;text-align:left;">',
+                    '<div style="overflow-x:auto;margin:18px 0;border:1px solid #e0e0df;border-radius:8px;">',
+                    '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:13px;background:#ffffff;">',
+                    '<thead><tr style="background:#f7f6f6;color:#201f20;text-align:left;">',
                 ]
                 for h_cell in headers:
                     tbl_html.append(
-                        f'<th style="padding:10px 12px;border-bottom:2px solid #334155;font-weight:bold;">{_format_inline_md(h_cell, repo_slug)}</th>'
+                        f'<th style="padding:12px 14px;border-bottom:1px solid #e0e0df;font-weight:600;color:#201f20;">{_format_inline_md(h_cell, repo_slug)}</th>'
                     )
                 tbl_html.append("</tr></thead><tbody>")
-                for r_idx, r_cells in enumerate(rows):
-                    bg_row = "#111827" if r_idx % 2 == 0 else "#172033"
-                    tbl_html.append(f'<tr style="background:{bg_row};">')
+                for r_cells in rows:
+                    tbl_html.append('<tr style="background:#ffffff;">')
                     for c_val in r_cells:
                         tbl_html.append(
-                            f'<td style="padding:9px 12px;border-bottom:1px solid #1e293b;color:#e2e8f0;vertical-align:top;line-height:1.5;">{_format_inline_md(c_val, repo_slug)}</td>'
+                            f'<td style="padding:11px 14px;border-bottom:1px solid #e0e0df;color:#494949;vertical-align:top;line-height:1.6;">{_format_inline_md(c_val, repo_slug)}</td>'
                         )
                     tbl_html.append("</tr>")
                 tbl_html.append("</tbody></table></div>")
@@ -1106,32 +1108,32 @@ def render_markdown_segment_to_html(md_text: str, repo_slug: str = "KIHOKIL/MyWi
                 bq_lines.append(_format_inline_md(clean_bq, repo_slug))
                 i += 1
             html_out.append(
-                f'<blockquote style="margin:10px 0;background:rgba(56,189,248,0.08);border-left:4px solid #38bdf8;padding:12px 16px;border-radius:6px;color:#e2e8f0;font-size:13.5px;line-height:1.65;">{"<br>".join(bq_lines)}</blockquote>'
+                f'<blockquote style="margin:14px 0;background:#f7f6f6;border-left:3px solid #2e5bff;padding:14px 18px;border-radius:0 8px 8px 0;color:#201f20;font-size:14.5px;line-height:1.75;">{"<br>".join(bq_lines)}</blockquote>'
             )
             continue
 
         # Headings #, ##, ###, ####
         if stripped.startswith("# "):
             html_out.append(
-                f'<h1 style="font-size:20px;color:#ffffff;margin:18px 0 10px;padding-bottom:8px;border-bottom:2px solid #38bdf8;">{_format_inline_md(stripped[2:], repo_slug)}</h1>'
+                f'<h1 style="font-size:24px;font-weight:500;letter-spacing:-0.02em;color:#201f20;margin:20px 0 12px;line-height:1.3;">{_format_inline_md(stripped[2:], repo_slug)}</h1>'
             )
             i += 1
             continue
         if stripped.startswith("## "):
             html_out.append(
-                f'<h2 style="font-size:17px;color:#38bdf8;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid #334155;">{_format_inline_md(stripped[3:], repo_slug)}</h2>'
+                f'<h2 style="font-size:19px;font-weight:500;letter-spacing:-0.015em;color:#201f20;margin:32px 0 14px;line-height:1.35;">{_format_inline_md(stripped[3:], repo_slug)}</h2>'
             )
             i += 1
             continue
         if stripped.startswith("### "):
             html_out.append(
-                f'<h3 style="font-size:15px;color:#fbbf24;margin:14px 0 8px;">{_format_inline_md(stripped[4:], repo_slug)}</h3>'
+                f'<h3 style="font-size:16px;font-weight:600;color:#201f20;margin:16px 0 10px;line-height:1.45;">{_format_inline_md(stripped[4:], repo_slug)}</h3>'
             )
             i += 1
             continue
         if stripped.startswith("#### "):
             html_out.append(
-                f'<h4 style="font-size:14px;color:#a855f7;margin:12px 0 6px;">{_format_inline_md(stripped[5:], repo_slug)}</h4>'
+                f'<h4 style="font-size:14px;font-weight:600;color:#2e5bff;margin:14px 0 6px;">{_format_inline_md(stripped[5:], repo_slug)}</h4>'
             )
             i += 1
             continue
@@ -1139,7 +1141,6 @@ def render_markdown_segment_to_html(md_text: str, repo_slug: str = "KIHOKIL/MyWi
         # Special 3-Tier Reading Note Bullets (- 📖, - 🪞, - 🎯, - 💬, - 🖼️)
         if stripped.startswith("- 📖") or stripped.startswith("- 🪞") or stripped.startswith("- 🎯") or stripped.startswith("- 💬") or stripped.startswith("- 🖼️"):
             bullet_body = stripped[2:].strip()
-            # Collect any indented continuation lines (e.g. nested blockquotes or sub-bullets)
             sub_lines = []
             i += 1
             while i < n and (lines[i].startswith("  ") or lines[i].startswith("\t")):
@@ -1150,17 +1151,17 @@ def render_markdown_segment_to_html(md_text: str, repo_slug: str = "KIHOKIL/MyWi
                 i += 1
 
             if bullet_body.startswith("📖"):
-                b_border, b_bg = "#38bdf8", "rgba(56,189,248,0.09)"
+                b_border, b_bg, b_label_c = "#2e5bff", "#ffffff", "#2e5bff"
             elif bullet_body.startswith("🪞"):
-                b_border, b_bg = "#a855f7", "rgba(168,85,247,0.09)"
+                b_border, b_bg, b_label_c = "#201f20", "#ffffff", "#201f20"
             elif bullet_body.startswith("🎯") or bullet_body.startswith("💬"):
-                b_border, b_bg = "#34d399", "rgba(52,211,153,0.09)"
+                b_border, b_bg, b_label_c = "#2e5bff", "#eef2ff", "#2e5bff"
             else:
-                b_border, b_bg = "#94a3b8", "rgba(148,163,184,0.08)"
+                b_border, b_bg, b_label_c = "#e0e0df", "#ffffff", "#606060"
 
-            sub_html = f'<div style="margin-top:6px;padding-left:8px;color:#cbd5e1;font-size:13px;">{"<br>".join(sub_lines)}</div>' if sub_lines else ""
+            sub_html = f'<div style="margin-top:8px;color:#494949;font-size:14px;line-height:1.72;">{"<br>".join(sub_lines)}</div>' if sub_lines else ""
             html_out.append(
-                f'<div style="background:{b_bg};border-left:3.5px solid {b_border};padding:10px 14px;border-radius:6px;margin:7px 0;font-size:13.5px;line-height:1.65;color:#f1f5f9;">{_format_inline_md(bullet_body, repo_slug)}{sub_html}</div>'
+                f'<div style="background:{b_bg};border:1px solid #e0e0df;border-left:3.5px solid {b_border};padding:13px 16px;border-radius:8px;margin:10px 0;font-size:14px;line-height:1.68;color:#201f20;"><span style="color:{b_label_c};">{_format_inline_md(bullet_body, repo_slug)}</span>{sub_html}</div>'
             )
             continue
 
@@ -1182,13 +1183,13 @@ def render_markdown_segment_to_html(md_text: str, repo_slug: str = "KIHOKIL/MyWi
                     i += 1
                 else:
                     break
-            li_html = "".join(f'<li style="margin:5px 0;line-height:1.6;color:#e2e8f0;">{it}</li>' for it in list_items)
-            html_out.append(f'<ul style="margin:8px 0 12px 18px;padding:0;font-size:13.5px;">{li_html}</ul>')
+            li_html = "".join(f'<li style="margin:6px 0;line-height:1.65;color:#494949;">{it}</li>' for it in list_items)
+            html_out.append(f'<ul style="margin:10px 0 16px 20px;padding:0;font-size:14.5px;">{li_html}</ul>')
             continue
 
         # Regular Paragraph
         html_out.append(
-            f'<p style="margin:8px 0;font-size:13.5px;line-height:1.65;color:#cbd5e1;">{_format_inline_md(stripped, repo_slug)}</p>'
+            f'<p style="margin:10px 0;font-size:15px;line-height:1.72;color:#494949;">{_format_inline_md(stripped, repo_slug)}</p>'
         )
         i += 1
 
@@ -1205,13 +1206,15 @@ def build_full_note_email_html(
     repo_slug: str = "KIHOKIL/MyWiki",
 ) -> str:
     """
-    Builds a visually appealing full-note HTML email where:
-    1. Top Hero Spotlight card highlights the newly added/updated entry with a 1-click Comment Revision button.
-    2. Full Reading Note section renders the entire existing book note in rich HTML, AND visually highlights
-       the newly added/updated `issue-N` block in-context with a glowing gold/cyan border & NEW badge!
+    Builds the approved DesignPrompts Cobalt Editorial full-note HTML email:
+    - Single crisp #ffffff ground, flat #f7f6f6 8px surfaces, #2e5bff Cobalt Pill controls, Host Grotesk display.
+    - Hero: Compact book heading + 2 Pill actions beside Large Key Numbers (Highlights / Photos / Issue #).
+    - Top Cobalt Spotlight card + Full Reading Note Timeline with in-context Cobalt Highlight Box (`data-highlight="new-entry"`).
+    - Inverse #141314 Closing Panel with 1-click Comment Revision & Multi-Book Cheatsheet.
     """
     issue_url = f"https://github.com/{repo_slug}/issues/{issue_number}"
-    prefix = "♻️ [독서노트 댓글 수정 완료]" if is_revision else "📚 [독서노트 자동 정리 완료]"
+    note_url = f"https://github.com/{repo_slug}/blob/main/{book['note_path']}"
+    prefix = "♻️ 댓글 수정 완료" if is_revision else "✨ 자동 정리 완료"
     badge_label = f"♻️ UPDATED · ISSUE #{issue_number}" if is_revision else f"✨ NEW ADDED · ISSUE #{issue_number}"
 
     active = get_active_book(reg)
@@ -1219,6 +1222,15 @@ def build_full_note_email_html(
     aliases_summary = ", ".join(
         f"[{b.get('aliases', [b['title']])[0]}]➔{b['title']}" for b in reg.get("books", [])
     )
+
+    # Count archived photos linked in the full note (fallback to disk scan)
+    note_text_src = full_note_markdown or entry_markdown
+    linked_photos = set(re.findall(r"_raw/books/processed/[^)\s]+\.(?:jpg|jpeg|png)", note_text_src, flags=re.IGNORECASE))
+    total_photos = len(linked_photos)
+    if total_photos == 0:
+        img_dir = DEFAULT_VAULT_ROOT / "_raw" / "books" / "processed" / book.get("id", "")
+        if img_dir.exists():
+            total_photos = len([p for p in img_dir.iterdir() if p.is_file()])
 
     # Render the Top Spotlight Card for the new entry
     spotlight_inner_html = render_markdown_segment_to_html(entry_markdown, repo_slug)
@@ -1231,8 +1243,8 @@ def build_full_note_email_html(
 
     full_note_parts: List[str] = []
     last_idx = 0
-    for m in block_pattern.finditer(full_note_markdown or entry_markdown):
-        before_text = (full_note_markdown or entry_markdown)[last_idx : m.start()]
+    for m in block_pattern.finditer(note_text_src):
+        before_text = note_text_src[last_idx : m.start()]
         if before_text.strip():
             full_note_parts.append(render_markdown_segment_to_html(before_text, repo_slug))
 
@@ -1241,12 +1253,16 @@ def build_full_note_email_html(
         rendered_block = render_markdown_segment_to_html(block_md, repo_slug)
 
         if block_issue_num == issue_number:
-            # Highlight the newly added/updated block inside the full reading note timeline!
             full_note_parts.append(
                 f"""
-                <div data-highlight="new-entry" data-issue="{block_issue_num}" style="background:linear-gradient(135deg,#1e293b 0%,#172554 100%);border:2px solid #f59e0b;border-left:6px solid #f59e0b;border-radius:12px;padding:18px;margin:20px 0;box-shadow:0 4px 18px rgba(245,158,11,0.22);">
-                  <div style="display:inline-block;background:#f59e0b;color:#0f172a;font-weight:800;font-size:11px;padding:3px 10px;border-radius:999px;letter-spacing:0.5px;margin-bottom:8px;">
-                    🌟 {badge_label} (전체 독서 노트에 새로 반영된 하이라이트)
+                <div data-highlight="new-entry" data-issue="{block_issue_num}" style="background:#f4f6ff;border:2px solid #2e5bff;border-radius:8px;padding:22px 24px;margin:24px 0;">
+                  <div style="margin-bottom:12px;">
+                    <span style="display:inline-block;background:#2e5bff;color:#fcfcfd;font-size:11.5px;font-weight:600;padding:5px 14px;border-radius:9999px;letter-spacing:0.4px;">
+                      {badge_label}
+                    </span>
+                    <span style="margin-left:8px;font-size:12.5px;color:#2e5bff;font-weight:500;">
+                      전체 독서 노트에 방금 반영된 하이라이트
+                    </span>
                   </div>
                   {rendered_block}
                 </div>
@@ -1255,70 +1271,200 @@ def build_full_note_email_html(
         else:
             full_note_parts.append(
                 f"""
-                <div data-highlight="existing-entry" data-issue="{block_issue_num}" style="background:#131c2e;border:1px solid #334155;border-left:4px solid #38bdf8;border-radius:10px;padding:16px;margin:14px 0;">
+                <div data-highlight="existing-entry" data-issue="{block_issue_num}" style="background:#f7f6f6;border-radius:8px;padding:20px 22px;margin:16px 0;">
                   {rendered_block}
                 </div>
                 """
             )
         last_idx = m.end()
 
-    tail_text = (full_note_markdown or entry_markdown)[last_idx:]
+    tail_text = note_text_src[last_idx:]
     if tail_text.strip():
         full_note_parts.append(render_markdown_segment_to_html(tail_text, repo_slug))
 
     full_note_rendered_html = "\n".join(full_note_parts)
 
-    html_body = f"""
-    <div style="font-family:'Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;max-width:760px;margin:0 auto;background:#090d16;color:#f8fafc;padding:24px;border-radius:16px;border:1px solid #1e293b;">
-      <!-- Top Header Banner -->
-      <div style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);padding:22px 24px;border-radius:14px;border:1px solid #334155;margin-bottom:22px;">
-        <div style="font-size:11.5px;color:#38bdf8;font-weight:bold;letter-spacing:1.2px;">
-          MYWIKI 2ND BRAIN · {book.get('category', 'Future-Insight').upper()} READING NOTE
-        </div>
-        <h1 style="margin:8px 0 6px;color:#ffffff;font-size:22px;line-height:1.35;">{prefix} 《{book['title']}》</h1>
-        <div style="color:#94a3b8;font-size:13px;">
-          저자: <b style="color:#e2e8f0;">{book.get('author', '미상')}</b> &nbsp;|&nbsp;
-          누적 하이라이트: <b style="color:#38bdf8;">{book.get('quote_count', 1)}건</b> &nbsp;|&nbsp;
-          파일: <code style="color:#cbd5e1;">{book['note_path']}</code>
-        </div>
-      </div>
+    html_body = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#ffffff;font-family:{EMAIL_FONT_STACK};color:#201f20;-webkit-font-smoothing:antialiased;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;background:#ffffff;border-collapse:collapse;">
+    <tr>
+      <td align="center" style="padding:28px 20px 56px;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:740px;width:100%;border-collapse:collapse;">
 
-      <!-- Section 1: New Highlight Spotlight Card -->
-      <div style="background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);border:2px solid #38bdf8;border-left:6px solid #f59e0b;padding:20px;border-radius:14px;margin-bottom:24px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-          <span style="display:inline-block;background:#f59e0b;color:#090d16;font-weight:800;font-size:11.5px;padding:4px 12px;border-radius:999px;">
-            {badge_label} · 이번에 추가된 내용 요약
-          </span>
-        </div>
-        {spotlight_inner_html}
-        <div style="margin-top:18px;text-align:center;">
-          <a href="{issue_url}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:bold;font-size:13.5px;">
-            ✏️ 댓글로 이 항목 수정/보완 지시하기 (GitHub Issue #{issue_number} 열기)
-          </a>
-        </div>
-      </div>
+          <!-- 1. Brand Header Row -->
+          <tr>
+            <td style="padding:0 0 20px;border-bottom:1px solid #e0e0df;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
+                <tr>
+                  <td style="font-size:15px;font-weight:700;letter-spacing:-0.02em;color:#201f20;">
+                    <span style="display:inline-block;width:10px;height:10px;border-radius:9999px;background:#2e5bff;margin-right:8px;vertical-align:middle;"></span>
+                    MyWiki Reading Digest
+                  </td>
+                  <td align="right" style="font-size:13px;color:#606060;">
+                    <a href="#new-highlight" style="color:#494949;text-decoration:none;margin-left:14px;">새 하이라이트</a>
+                    <a href="#full-note" style="color:#494949;text-decoration:none;margin-left:14px;">전체 노트</a>
+                    <a href="{note_url}" target="_blank" style="color:#2e5bff;text-decoration:none;font-weight:600;margin-left:14px;">GitHub 원문 ↗</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
-      <!-- Section 2: Full Reading Note with In-Context Highlight -->
-      <div style="background:#0f172a;border:1px solid #334155;border-radius:14px;padding:22px 24px;margin-bottom:22px;">
-        <div style="font-size:12px;color:#f59e0b;font-weight:bold;letter-spacing:0.8px;margin-bottom:4px;">
-          📖 FULL READING NOTE VIEW (전체 독서 노트 맥락 보기)
-        </div>
-        <p style="margin:0 0 16px;color:#94a3b8;font-size:12.5px;">
-          기존에 작성된 《{book['title']}》 전체 독서 노트와 하이라이트 타임라인입니다. 방금 추가된 항목은 하단에 <b style="color:#f59e0b;">금색 하이라이트 박스(🌟 {badge_label})</b>로 표시되어 있습니다.
-        </p>
-        <hr style="border:none;border-top:1px solid #334155;margin-bottom:18px;">
-        {full_note_rendered_html}
-      </div>
+          <!-- 2. Hero: Compact Heading + Two Pill Actions beside Key Numbers -->
+          <tr>
+            <td style="padding:38px 0 34px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
+                <tr>
+                  <td valign="top" style="width:63%;padding-right:24px;">
+                    <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#2e5bff;margin-bottom:10px;">
+                      {book.get('category', 'Future-Insight').upper()} · {prefix} · ISSUE #{issue_number}
+                    </div>
+                    <h1 style="margin:0 0 12px;font-size:32px;font-weight:500;letter-spacing:-0.03em;line-height:1.22;color:#201f20;">
+                      《{book['title']}》
+                    </h1>
+                    <p style="margin:0 0 22px;font-size:15px;line-height:1.62;color:#494949;">
+                      {book.get('author', '미상')} · 촬영하신 책 페이지와 핵심 통찰이 기존 독서 노트에 안전하게 병합되었습니다.
+                    </p>
+                    <div>
+                      <a href="{issue_url}" target="_blank" style="display:inline-block;background:#2e5bff;color:#fcfcfd;text-decoration:none;font-size:13.5px;font-weight:500;padding:11px 22px;border-radius:9999px;margin-right:8px;margin-bottom:8px;">
+                        댓글로 수정·보완하기
+                      </a>
+                      <a href="{note_url}" target="_blank" style="display:inline-block;background:#f7f6f6;color:#201f20;text-decoration:none;font-size:13.5px;font-weight:500;padding:11px 20px;border-radius:9999px;border:1px solid #e0e0df;margin-bottom:8px;">
+                        전체 원문 열기
+                      </a>
+                    </div>
+                    <div style="margin-top:10px;font-size:12.5px;color:#606060;">
+                      파일 경로: <code style="background:#f7f6f6;padding:2px 6px;border-radius:4px;color:#494949;">{book['note_path']}</code>
+                    </div>
+                  </td>
+                  <td valign="top" style="width:37%;">
+                    <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;background:#f7f6f6;border-radius:8px;border-collapse:separate;">
+                      <tr>
+                        <td style="padding:18px 20px 14px;border-bottom:1px solid #e0e0df;">
+                          <div style="font-size:34px;font-weight:500;letter-spacing:-0.03em;color:#2e5bff;line-height:1.1;">
+                            {book.get('quote_count', 1)}
+                          </div>
+                          <div style="font-size:12.5px;color:#606060;margin-top:4px;">누적 독서 하이라이트</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:14px 20px;border-bottom:1px solid #e0e0df;">
+                          <div style="font-size:28px;font-weight:500;letter-spacing:-0.02em;color:#201f20;line-height:1.1;">
+                            {total_photos}
+                          </div>
+                          <div style="font-size:12.5px;color:#606060;margin-top:4px;">보관된 원본 페이지 사진</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:14px 20px 18px;">
+                          <div style="font-size:24px;font-weight:500;letter-spacing:-0.02em;color:#201f20;line-height:1.1;">
+                            #{issue_number}
+                          </div>
+                          <div style="font-size:12.5px;color:#606060;margin-top:4px;">이번 업데이트 이슈 번호</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
-      <!-- Footer: Multi-Book Mini Cheatsheet -->
-      <div style="font-size:12px;color:#94a3b8;line-height:1.65;background:#111827;padding:16px;border-radius:10px;border:1px solid #1e293b;">
-        <b style="color:#e2e8f0;">📌 [모바일 다중 도서 미니 치트시트]</b><br>
-        • <b>현재 기본 책(Active Book):</b> 《{active_name}》 (이슈 제목 <code>[독서]</code>만 적으면 이 책에 자동 기록)<br>
-        • <b>등록된 책 별칭:</b> {aliases_summary}<br>
-        • <b>다른 책으로 이 기록 옮기기:</b> 위 수정 버튼 클릭 후 댓글에 <code>책 변경: [새책제목]</code> 입력
-      </div>
-    </div>
-    """
+          <!-- 3. Top Spotlight Card: Newly Added / Updated Entry -->
+          <tr>
+            <td id="new-highlight" style="padding:6px 0 36px;">
+              <div style="background:#f4f6ff;border:2px solid #2e5bff;border-radius:8px;padding:24px 26px;">
+                <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;margin-bottom:14px;">
+                  <tr>
+                    <td>
+                      <span style="display:inline-block;background:#2e5bff;color:#fcfcfd;font-size:11.5px;font-weight:600;padding:5px 14px;border-radius:9999px;letter-spacing:0.4px;">
+                        {badge_label}
+                      </span>
+                    </td>
+                    <td align="right" style="font-size:12.5px;color:#494949;font-weight:500;">
+                      이번에 반영된 내용 요약
+                    </td>
+                  </tr>
+                </table>
+                {spotlight_inner_html}
+              </div>
+            </td>
+          </tr>
+
+          <!-- 4. Full Reading Note Context View -->
+          <tr>
+            <td id="full-note" style="padding:10px 0 40px;">
+              <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#2e5bff;margin-bottom:6px;">
+                FULL READING NOTE VIEW
+              </div>
+              <h2 style="margin:0 0 8px;font-size:24px;font-weight:500;letter-spacing:-0.02em;color:#201f20;">
+                전체 독서 노트 맥락 보기
+              </h2>
+              <p style="margin:0 0 24px;font-size:14.5px;line-height:1.6;color:#606060;">
+                기존 《{book['title']}》 전체 독서 노트와 하이라이트 타임라인입니다. 방금 추가된 항목은 하단에 <strong style="color:#2e5bff;">코발트 블루 박스({badge_label})</strong>로 하이라이트되어 있습니다.
+              </p>
+              {full_note_rendered_html}
+            </td>
+          </tr>
+
+          <!-- 5. Inverse Dark Closing Panel (#141314 / #fcfcfd) -->
+          <tr>
+            <td style="padding:8px 0 32px;">
+              <div style="background:#141314;color:#fcfcfd;border-radius:8px;padding:30px 28px;">
+                <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#93c5fd;margin-bottom:8px;">
+                  MOBILE MULTI-BOOK CHEATSHEET
+                </div>
+                <h2 style="margin:0 0 10px;font-size:21px;font-weight:500;letter-spacing:-0.02em;color:#fcfcfd;">
+                  보완할 생각이나 다른 책으로 이동할 내용이 있나요?
+                </h2>
+                <p style="margin:0 0 20px;font-size:13.5px;line-height:1.7;color:#d4d4d8;">
+                  • <strong>현재 기본 책(Active Book):</strong> 《{active_name}》 (제목 <code>[독서]</code>만 적으면 자동 기록)<br>
+                  • <strong>등록된 책 별칭:</strong> {aliases_summary}<br>
+                  • <strong>내용 보강 / 책 변경:</strong> 아래 버튼을 눌러 댓글을 남기면 원본 사진을 다시 읽어 재작성하거나 <code>책 변경: [새책제목]</code>으로 즉시 이관됩니다.
+                </p>
+                <div>
+                  <a href="{issue_url}" target="_blank" style="display:inline-block;background:#2e5bff;color:#fcfcfd;text-decoration:none;font-size:13.5px;font-weight:500;padding:11px 22px;border-radius:9999px;margin-right:8px;">
+                    Issue #{issue_number}에 댓글 달기
+                  </a>
+                  <a href="{note_url}" target="_blank" style="display:inline-block;background:transparent;color:#fcfcfd;text-decoration:none;font-size:13.5px;font-weight:500;padding:10px 20px;border-radius:9999px;border:1px solid #3f3f46;">
+                    저장소에서 보기
+                  </a>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 6. Minimal Footer -->
+          <tr>
+            <td style="padding:18px 0 0;border-top:1px solid #e0e0df;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
+                <tr>
+                  <td style="font-size:13px;font-weight:600;color:#201f20;">
+                    MyWiki · 2nd Brain Book Automation
+                  </td>
+                  <td align="right" style="font-size:12px;color:#606060;">
+                    DesignPrompts Cobalt Editorial · Active Book: 《{active_name}》
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"""
     return html_body
 
 
