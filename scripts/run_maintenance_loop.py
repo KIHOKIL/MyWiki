@@ -17,7 +17,11 @@ from pathlib import Path
 from typing import List, Tuple
 
 MYWIKI_ROOT = Path(__file__).resolve().parent.parent
-REPORT_ROOT = Path(r"C:\Users\kihok\MySpace\AI_ML\Project\PhySwGroup1on1")
+_REPORT_CANDIDATES = [
+    Path(r"C:\Users\kihok\MySpace\AI_ML\Project\Report"),
+    Path(r"C:\Users\kihok\MySpace\AI_ML\Project\PhySwGroup1on1"),
+]
+REPORT_ROOT = next((p for p in _REPORT_CANDIDATES if p.exists()), _REPORT_CANDIDATES[0])
 
 
 def audit_workflows_static() -> Tuple[bool, str]:

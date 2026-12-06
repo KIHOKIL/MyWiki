@@ -22,7 +22,7 @@ summary: "PHY SW 그룹 173건 1-on-1 조직문화 진단 대시보드와 모바
 
 > **Live Portal:** [https://kihokil.github.io/Report/](https://kihokil.github.io/Report/)  
 > **OPIc Study Hub:** [https://kihokil.github.io/Report/study/opic/](https://kihokil.github.io/Report/study/opic/)  
-> **Local Workspace:** `C:\Users\kihok\MySpace\AI_ML\Project\PhySwGroup1on1`
+> **Local Workspace:** `C:\Users\kihok\MySpace\AI_ML\Project\Report`
 
 ---
 
