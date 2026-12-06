@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPIc '자유시간' 발화 훈련 HTML 3종 비교 뷰어 — MyWiki HTML Style Picker</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --amber:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif; background:var(--bg); color:var(--text); display:flex; flex-direction:column; height:100vh; }
+  .topbar { background:var(--panel); border-bottom:1px solid var(--border); padding:12px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .brand { font-weight:800; font-size:15px; display:flex; align-items:center; gap:8px; }
+  .brand span { background:#2e5bff; color:#fff; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .btn { border:1px solid var(--border); background:#0f172a; color:var(--text); padding:8px 13px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn:hover { border-color:var(--accent); color:var(--accent); }
+  .btn.active { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+  .btn.vp.active { background:var(--amber); color:#0f172a; border-color:var(--amber); }
+  .desc-bar { background:#131c2e; border-bottom:1px solid var(--border); padding:10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+  .desc-bar strong { color:#fff; }
+  .ext-links { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .ext-links a { color:var(--accent); text-decoration:none; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:4px 10px; border-radius:6px; font-size:12px; font-weight:600; }
+  .stage { flex:1; overflow:auto; padding:20px; display:flex; justify-content:center; gap:16px; background:radial-gradient(circle at top, #1e293b 0%, #0b1120 100%); }
+  .frame-wrap { display:flex; flex-direction:column; height:100%; min-height:760px; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#fff; transition:width 0.2s; }
+  .frame-header { background:#1e293b; color:#e2e8f0; padding:8px 14px; font-size:12px; font-weight:700; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+  .frame-header a { color:#38bdf8; text-decoration:none; }
+  iframe { width:100%; flex:1; border:none; }
+  .desktop-w { width:1120px; max-width:100%; }
+  .mobile-w { width:410px; max-width:100%; }
+  .grid-w { width:32.5%; min-width:360px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🎙️ OPIc '자유시간' 발화 훈련 대시보드 3종 비교 <span>해커스 임지혜 AL 특강</span></div>
+    <div class="controls">
+      <button class="btn active" id="tab-1" onclick="selectMode('1')">1️⃣ DesignPrompts Cobalt</button>
+      <button class="btn" id="tab-2" onclick="selectMode('2')">2️⃣ Warm Study Notebook</button>
+      <button class="btn" id="tab-3" onclick="selectMode('3')">3️⃣ Midnight Focus Trainer</button>
+      <button class="btn" id="tab-all" onclick="selectMode('all')">⚡ 3종 나란히 비교</button>
+      <span style="color:#475569;">|</span>
+      <button class="btn vp active" id="vp-desktop" onclick="setViewport('desktop')">🖥️ 데스크톱</button>
+      <button class="btn vp" id="vp-mobile" onclick="setViewport('mobile')">📱 모바일</button>
+    </div>
+  </div>
+  <div class="desc-bar">
+    <div id="style-desc"></div>
+    <div class="ext-links">
+      <span style="color:#cbd5e1;font-weight:700;font-size:12px;">🌐 직접 골라 프롬프트 복사하기:</span>
+      <a href="https://www.designprompts.dev/" target="_blank">DesignPrompts.dev ↗</a>
+      <a href="https://getdesign.md/" target="_blank">GetDesign.md ↗</a>
+      <a href="https://uidesignprompts.com/" target="_blank">UI Design Prompts ↗</a>
+    </div>
+  </div>
+  <div class="stage" id="stage"></div>
+<script>
+const SAMPLES = {
+  '1': { file:'sample_1_designprompts_cobalt.html', title:'1️⃣ DesignPrompts Cobalt Editorial', desc:'<strong>1️⃣ DesignPrompts Cobalt (추천):</strong> 순백(#ffffff) + 플랫 카드(#f7f6f6) + 코발트(#2e5bff) Pill 버튼 + Host Grotesk — 독서록과 통일된 초깔끔 모던 학습 앱 스타일.' },
+  '2': { file:'sample_2_warm_study_notebook.html', title:'2️⃣ Warm Study Notebook', desc:'<strong>2️⃣ Warm Study Notebook:</strong> 따뜻한 종이색(#f7f4ee) + 명조/세리프 제목 + 앰버 형광펜 — 영어 원서와 고급 단어장을 펼친 듯 눈이 편안한 스타일.' },
+  '3': { file:'sample_3_midnight_focus_trainer.html', title:'3️⃣ Midnight Focus Trainer', desc:'<strong>3️⃣ Midnight Focus Trainer:</strong> 딥 다크(#0b1120) + 시안/에메랄드 포인트 — 야간에 이어폰 끼고 타이머·TTS 섀도잉에 몰입하기 좋은 다크 모드.' }
+};
+let mode='1', vp='desktop';
+function render() {
+  ['1','2','3','all'].forEach(k => document.getElementById('tab-'+k).classList.toggle('active', k===mode));
+  document.getElementById('vp-desktop').classList.toggle('active', vp==='desktop');
+  document.getElementById('vp-mobile').classList.toggle('active', vp==='mobile');
+  const stage = document.getElementById('stage'), desc = document.getElementById('style-desc');
+  if (mode==='all') {
+    desc.innerHTML = '<strong>⚡ 3종 나란히 비교:</strong> 1️⃣ Cobalt · 2️⃣ Warm Notebook · 3️⃣ Midnight Focus를 동시에 비교해 보세요.';
+    stage.innerHTML = ['1','2','3'].map(k => `<div class="frame-wrap grid-w"><div class="frame-header"><span>${SAMPLES[k].title}</span><a href="${SAMPLES[k].file}" target="_blank">새 탭 ↗</a></div><iframe src="${SAMPLES[k].file}"></iframe></div>`).join('');
+  } else {
+    const s = SAMPLES[mode];
+    desc.innerHTML = s.desc;
+    stage.innerHTML = `<div class="frame-wrap ${vp==='mobile'?'mobile-w':'desktop-w'}"><div class="frame-header"><span>${s.title}</span><a href="${s.file}" target="_blank">원본 새 탭 ↗</a></div><iframe src="${s.file}"></iframe></div>`;
+  }
+}
+function selectMode(m){ mode=m; render(); }
+function setViewport(v){ vp=v; if(mode==='all') mode='1'; render(); }
+render();
+</script>
+</body>
+</html>
