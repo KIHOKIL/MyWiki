@@ -6,6 +6,7 @@ updated: 2026-12-06
 ## Recent Activity
 - **Global 4-Vendor Modem CPU Deep Research (`Report #B1`, 99/100 Verified) & Mandatory Deep Research Rubric (2026-12-06):**
   - **공개 벤치마킹 리포트 & Dark Silicon 웹 게시:** `_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md` 및 `KIHOKIL/Report/tech-research/modem-cpu-opt/index.html` (`Report #B1`) 발행 완료 — Qualcomm X85(Hexagon mDSP), MediaTek M90/T900/T930(MIPS+Coresonic SIMT + 사실검증), Apple C1➔C1X➔C2(2026 mmWave·DC 전력 -15%), ARM Cortex-R82/Exynos 5410(2026 Hybrid PQC) 통합 비교.
+  - **단일 용어 사전 & 웹 인라인 툴팁 자동화:** [[references/modem-phy-glossary|모뎀·PHY 용어 사전]](48종) 신설 + `scripts/sync_glossary_to_report.py` + `KIHOKIL/Report/tech-research/assets/glossary_widget.js`/`css` (본문 호버/탭 툴팁 + 우측 검색 용어집 서랍) 탑재 및 `AGENTS.md` 영구 규범 등록.
   - **영구 검증 규범 도입:** `AGENTS.md` & `GEMINI.md`에 **Mandatory Deep Research Verification Rubric (100점 5대 지표: 1차 출처 25 / 최신성 20 / 수치 정합성 20 / 공개·비공개 경계 15 / 보안 0% 유출 20)** 영구 등재.
   - **사내 정보 완전 격리:** 사내 모뎀 비교 및 3단계 최적화 전략은 `.gitignore`로 GitHub 업로드가 차단된 `_local_only/`에 단독 보관.
 - **Pre-6G MIMO (`8Rx DL Rank 8` & `4Tx UL Rank 4`, FR1+FR3) & Full-Stack Modem CPU Optimization Project Scaffolding (2026-12-06):**

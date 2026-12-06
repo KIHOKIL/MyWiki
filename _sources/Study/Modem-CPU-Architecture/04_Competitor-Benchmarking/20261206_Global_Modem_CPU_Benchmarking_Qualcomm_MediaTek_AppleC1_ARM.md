@@ -134,7 +134,16 @@ summary: "글로벌 4대 모바일 모뎀 아키텍처(Qualcomm Hexagon 통합 m
 
 ---
 
+> [!info]- 📖 본 문서 핵심 약어 미니 사전 (클릭하여 펼치기 · 전체 48종은 [[references/modem-phy-glossary|모뎀·PHY 용어 사전]] 참조)
+> - **VLIW / IMT / DMT / SMT:** 컴파일러가 4개 명령어를 묶어 동시 실행(VLIW)하고, 여러 HW 스레드가 교대(IMT)·동적(DMT)·동시(SMT) 실행해 메모리 스톨을 은폐하는 퀄컴 Hexagon 구조
+> - **SIMT / IEU / VEU / CALU·CMAC:** 스칼라 제어부(`IEU`)와 다수 복소수 벡터 연산부(`VEU`)를 분리해 비동기로 명령어를 뿌리는 미디어텍 Coresonic DSP 구조
+> - **L2TCM / VTCM / L2LOCKA / l2fetch:** 무손실 스크래치패드(L2TCM), 벡터 전용 메모리(VTCM), 캐시 라인 고정(L2LOCKA), 2D 비동기 프리페치(l2fetch)
+> - **QuRT / L2VIC / cL4:** 퀄컴 실시간 OS(QuRT), 최하위 스레드 전용 인터럽트 라우터(L2VIC), 애플 Exclave 파생 보안 마이크로커널 RTOS(cL4)
+> - **CCCI / MHCCIF / CLDMA / DPMAIF:** 미디어텍 AP↔모뎀 통합 IPC(CCCI), PCIe 도어벨(MHCCIF), 제어 DMA(CLDMA), L2 초고속 패킷 Zero-Copy DMA(DPMAIF)
+> - **SLC / DSU / MPKI / WCET / BEOL / RoT·PQC:** SoC 공용 캐시(SLC), ARM 클러스터 중재기(DSU), 1천 명령당 캐시 미스(MPKI), 최악 실행 시간(WCET), 반도체 금속 배선층(BEOL), 양자내성암호(PQC)
+
 ## 🔗 연관 문서
+- [[references/modem-phy-glossary|📖 모뎀 · PHY · 임베디드 CPU 핵심 약어 & 용어 사전 (전체 48종)]]
 - [[_sources/Study/Modem-CPU-Architecture/README|모뎀 CPU & 전체 SW 아키텍처 스터디 로드맵]]
 - [[Projects/Modem-CPU-Optimization|모뎀 전체 SW/CPU 최적화 프로젝트 허브]]
 - [[Projects/Pre6G-8Rx4Tx-Demo|연계 워크로드: Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 DEMO]]

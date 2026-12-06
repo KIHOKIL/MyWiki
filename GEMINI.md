@@ -172,6 +172,10 @@ See `wiki-query` and `wiki-export` skills for how the filter is applied.
   3. **Quantitative & Spec Consistency (20 pts):** Cross-check Gbps, MHz, nm, cache/TCM sizes, and benchmark units for zero contradictions (distinguishing FR1 vs FR2, theoretical peak vs field test).
   4. **Known vs. Undisclosed Honesty (15 pts):** Explicitly separate `[공개 확인]` from `[비공개/추정]` without fabricating undisclosed internal core counts or die areas.
   5. **Security & Public Sanitization Gate (20 pts):** Verify **0% leak** of internal company identifiers, internal SoC/core counts, or NDA measurements in any GitHub-tracked file or public web report (strictly isolate internal comparisons in `.gitignore`-blocked `_local_only/`).
+- **Mandatory Glossary & Acronym Support Protocol:** Whenever authoring or updating ANY Deep Research or technical study document/web report containing specialized hardware, modem, CPU, or 3GPP acronyms:
+  1. Upsert new unfamiliar acronyms (without duplicates) into the single-source-of-truth glossary `references/modem-phy-glossary.md` (`약어 | 원어 | 모뎀/PHY 관점 1줄 설명 | 연관 분야`).
+  2. Include a collapsible mini-glossary callout (`> [!info]- 📖 본 문서 핵심 약어 미니 사전`) linking to `[[references/modem-phy-glossary]]` in Markdown notes.
+  3. Run `python scripts/sync_glossary_to_report.py` to refresh `KIHOKIL/Report/tech-research/assets/glossary.json` & `glossary_data.js`, and include `glossary_widget.css` + `glossary_widget.js` on all Tech Research web reports for inline hover/tap tooltips and the searchable glossary drawer.
 - **Compile, don't retrieve.** The wiki is pre-compiled knowledge. Update existing pages — don't append or duplicate.
 - **Track everything.** Update `.manifest.json` after ingesting, `index.md`, `log.md`, and `hot.md` after any write operation.
 - **Connect with `[[wikilinks]]`.** Every page should link to related pages. This is what makes it a knowledge graph, not a folder of files.
