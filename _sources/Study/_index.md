@@ -37,6 +37,8 @@
 - [[README.md]] — 오건영 단장 강연 및 거시경제 스터디 아카이브
 - [[README.md]] — 오건영 단장 강연 및 거시경제 스터디 아카이브
 - [[README.md]] — 오건영 단장 강연 및 거시경제 스터디 아카이브
+- [[README.md]] — 오건영 단장 강연 및 거시경제 스터디 아카이브
+- [[README.md]] — 오건영 단장 강연 및 거시경제 스터디 아카이브
 - [[Research_report_LLM_2nd_Brain_Seoul (1).md]] — 🧠 Deep Research Report: 최근 LLM 2nd Brain 구축 방식 및 통합 아키텍처 가이드
 - [[Semantic_CodeGraph_Indexer_Clang.md]] — Semantic CodeGraph Indexer using Clang Lib Tools and CLI
 - [[big_tech_ai_workflow_proposal.md]] — 🚀 빅테크 사례 기반 LLM Wiki 워크플로우 제안서 (Agentic Scaffolding)
@@ -53,11 +55,13 @@
 - [[phy-review.md]] — 원본 문서 자료
 - [[second_brain_report_prompt.md]] — 📝 복합 소스 기반 초보자 맞춤형 해설 보고서 생성 프롬프트
 - [[suno_ai_songwriter_prompt.md]] — 🎵 Suno AI 감성 싱어송라이터: 당신의 이야기를 노래로 만들어드려요
+- [[오픽_staycation-at-home-opic-al.md]] — 오픽 '집에서 보내는 휴가(Staycation)' 완벽 대비! AL 실전 3단 콤보 공략
 - [[오픽_건강_돌발주제_클로이.md]] — 오픽 건강 돌발 주제: 표현 & 답변 구조 총정리 (해커스 클로이)
+- [[오픽_자유시간_돌발주제_AL공략_임지혜.md]] — 오픽 '자유시간(Free Time)' 돌발주제 완벽 대비! AL은 이렇게 말해요 (해커스 임지혜)
 - [[코드_리뷰가_병목이_되는_이유_메타_시니어_AI_코드_리뷰_실밸개발자.md]] — 코드 리뷰가 병목이 되는 이유 (실밸개발자 강의 전수 분석 & PHY SW 적용)
 
 ## 관련 위키 페이지
 *아직 인제스트되지 않았습니다. wiki-ingest를 실행하여 지식을 wiki로 변환하세요.*
 
 ---
-*마지막 갱신: 2026-11-30*
+*마지막 갱신: 2026-12-06*
