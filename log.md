@@ -4,6 +4,17 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-06 14:15] FEAT: Scaffold Two Flagship Modem/PHY Tech Study & Engineering Projects (Folder Structure & Lifecycle Roadmaps)
+  - **Track A (`Pre-6G MIMO — 8Rx DL Rank 8 & 4Tx UL Rank 4`, FR1 + FR3):**
+    - Created 5-stage study skeleton `_sources/Study/Pre-6G-MIMO/` (`01_Standards-and-Spectrum` ~ `05_Demo-Testbed-KPI`) + `README.md`.
+    - Created 5-phase execution skeleton `_sources/Projects/Pre6G-8Rx4Tx-Demo/` (`01_Setup_Charter_and_TASC` ~ `05_Closure_and_Retrospective`) + `00_Project_Roadmap_and_Checklist.md` (`visibility/internal`).
+    - Registered master hub [[Projects/Pre6G-8Rx4Tx-Demo]].
+  - **Track B (`Modem Full-Stack SW & CPU Subsystem Profiling · Competitor Benchmarking · Optimization`, L1+L2+L3 Integrated):**
+    - Created 5-stage study skeleton `_sources/Study/Modem-CPU-Architecture/` (`01_CPU-Core-and-ISA` ~ `05_Optimization-Methodology`) + `README.md`.
+    - Created 5-phase execution skeleton `_sources/Projects/Modem-CPU-Optimization/` (`01_Setup_Scope_and_Metrics` ~ `05_Verification_and_Closure`) + `00_Project_Roadmap_and_Checklist.md` (`visibility/internal`).
+    - Registered master hub [[Projects/Modem-CPU-Optimization]].
+  - **Web Portal Scaffolding (`KIHOKIL/Report`):** Initialized `tech-research/pre6g-mimo/` and `tech-research/modem-cpu-opt/` public report directories; synced `_sources/_index.md` (106 total source files).
+
 - [2026-12-06 13:30] CHORE: Wiki-Organize Full Pipeline + Unified Maintenance Loop Verification
   - **Step 1 (Ingest):**
     - Distilled `_sources/Study/Opic/임지혜/20261206/오픽_자유시간_돌발주제_AL공략_임지혜.md` (`MjCcqV2QP3M`), `_sources/Study/Opic/임지혜/20261206/오픽_fashion-al-jihye.md` (`y1BwpQ-KRvM`), `_sources/Study/Opic/임지혜/20261206/오픽_technology-al-jihye.md` (`LuDMmBO_PdQ`, auto-mirrored via IssueOps), `.agents/skills/html-style-picker/SKILL.md`, `scripts/run_maintenance_loop.py`, and `_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md` (Issues #12~#15).

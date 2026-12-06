@@ -135,7 +135,9 @@ title: Wiki Index
 ## Projects
 
 - [[HW Change List E2E]]
+- [[Modem-CPU-Optimization]]
 - [[NewsSummarizer]]
+- [[Pre6G-8Rx4Tx-Demo]]
 - [[Report-Hub]]
 
 ## Journal

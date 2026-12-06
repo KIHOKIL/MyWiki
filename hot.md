@@ -4,6 +4,11 @@ updated: 2026-12-06
 ---
 
 ## Recent Activity
+- **Pre-6G MIMO (`8Rx DL Rank 8` & `4Tx UL Rank 4`, FR1+FR3) & Full-Stack Modem CPU Optimization Project Scaffolding (2026-12-06):**
+  - **이원화 폴더 스켈레톤 구축 (`MyWiki` 내부/학습 본진 ↔ `KIHOKIL/Report` Public 웹 리포트):**
+    - **Track A (Pre-6G 8Rx/4Tx DEMO — FR1 & FR3 통합):** [[Projects/Pre6G-8Rx4Tx-Demo]] 허브, 공개 표준/이론 스터디 `_sources/Study/Pre-6G-MIMO/`(`01`~`05` 단계 폴더 + 6단계 학습 순서), 실무 실행 `_sources/Projects/Pre6G-8Rx4Tx-Demo/00_Project_Roadmap_and_Checklist.md`(Phase 0~5 체크리스트, `visibility/internal`), 웹 발행 폴더 `Report/tech-research/pre6g-mimo/` 생성.
+    - **Track B (모뎀 전체 SW L1+L2+L3 & CPU 벤치마킹/최적화):** [[Projects/Modem-CPU-Optimization]] 허브, 공개 아키텍처 스터디 `_sources/Study/Modem-CPU-Architecture/`(`01`~`05` 단계 폴더 + 6단계 학습 순서), 실무 실행 `_sources/Projects/Modem-CPU-Optimization/00_Project_Roadmap_and_Checklist.md`(Phase 0~5 체크리스트, `visibility/internal`), 웹 발행 폴더 `Report/tech-research/modem-cpu-opt/` 생성.
+  - **인덱스 동기화:** `_sources/` 총 106개 소스 파일(Study `58`, Projects `14`) 및 `index.md` 동기화 완료.
 - **OPIc Study Hub (`KIHOKIL/Report`), Multimodal YouTube IssueOps, `html-style-picker` & Unified Maintenance Loop (2026-12-06):**
   - **OPIc AL 학습 아카이브 및 `KIHOKIL/Report` Study/OPIc 6대 강화 쉐도잉 랩 구축:**
     - 해커스 임지혜 강사의 59분 자유시간 특강(`MjCcqV2QP3M`), 패션 기출 특강(`y1BwpQ-KRvM`), 기술(Technology) 특강(`LuDMmBO_PdQ`, 모바일 IssueOps 자동 생성·미러링)을 `_sources/Study/Opic/임지혜/20261206/`에 아카이빙.

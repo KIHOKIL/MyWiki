@@ -509,5 +509,23 @@
       "projects/Report-Hub.md",
       "skills/wiki-organize.md"
     ]
+  },
+  "_sources/Projects/Pre6G-8Rx4Tx-Demo/00_Project_Roadmap_and_Checklist.md": {
+    "path": "_sources/Projects/Pre6G-8Rx4Tx-Demo/00_Project_Roadmap_and_Checklist.md",
+    "timestamps": {
+      "ingested": "2026-12-06T14:15:00+09:00"
+    },
+    "pages_produced": [
+      "Projects/Pre6G-8Rx4Tx-Demo.md"
+    ]
+  },
+  "_sources/Projects/Modem-CPU-Optimization/00_Project_Roadmap_and_Checklist.md": {
+    "path": "_sources/Projects/Modem-CPU-Optimization/00_Project_Roadmap_and_Checklist.md",
+    "timestamps": {
+      "ingested": "2026-12-06T14:15:00+09:00"
+    },
+    "pages_produced": [
+      "Projects/Modem-CPU-Optimization.md"
+    ]
   }
 }
