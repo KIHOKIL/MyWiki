@@ -19,7 +19,13 @@ on:
       - "scripts/cloud_book_agent.py"
       - "scripts/book_memo_sync.py"
       - "tests/test_book_note_edd.py"
+  schedule:
+    # Weekly Maintenance Loop health check (Every Sunday 09:00 KST / 00:00 UTC)
+    - cron: "0 0 * * 0"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   edd-and-rubric-gate:

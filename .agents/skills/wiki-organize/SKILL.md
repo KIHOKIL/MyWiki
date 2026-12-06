@@ -67,6 +67,8 @@ flowchart TD
    - `index.md`: 신규 추가된 페이지 알파벳순 등록.
    - `log.md`: 파이프라인 수행 이력 타임스탬프 기록.
    - `hot.md`: 다음 작업 세션을 위한 Recent Activity 및 핫 캐시 요약 갱신.
+5. **통합 유지보수 검증 루프 (Maintenance Loop) 실행:**
+   - `$env:PYTHONIOENCODING="utf-8"; python scripts/run_maintenance_loop.py` 실행하여 MyWiki(독서록 15-TC EDD, NewsSummarizer pytest, YAML 무간섭 감사, 지식그래프 링크) 및 `KIHOKIL/Report`(OPIc 15-TC EDD) 전 기능 100% PASS 확인.
 
 ---
 
