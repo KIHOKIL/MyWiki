@@ -5,3 +5,4 @@
   - 📝 클린 자막 전문: [clean_transcript.txt](file:///c:/Users/kihok/%EB%82%B4%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C/MyWiki/_sources/Study/Opic/%EC%9E%84%EC%A7%80%ED%98%9C/20261206/clean_transcript.txt)
   - 🎙️ 인터랙티브 발화 훈련 대시보드 (3종 서식 비교): [compare_opic_dashboard_styles.html](file:///c:/Users/kihok/%EB%82%B4%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C/MyWiki/_sources/Study/Opic/%EC%9E%84%EC%A7%80%ED%98%9C/20261206/html_samples/compare_opic_dashboard_styles.html)
 - **[2026-12-06] 오픽 패션 돌발주제 완벽 대비! AL 실전 공략** — [마크다운 노트](20261206/오픽_fashion-al-jihye.md) · [🎙️ 쉐도잉 웹앱](https://kihokil.github.io/Report/study/opic/lessons/2026-12-06_fashion-al-jihye/)
+- **[2026-12-06] 오픽 돌발 주제 '기술(Technology)' 완벽 대비! IH/AL 실전 공략** — [마크다운 노트](20261206/오픽_technology-al-jihye.md) · [🎙️ 쉐도잉 웹앱](https://kihokil.github.io/Report/study/opic/lessons/2026-12-06_technology-al-jihye/)
