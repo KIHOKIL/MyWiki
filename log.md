@@ -6,10 +6,10 @@ title: Wiki Log
 
 - [2026-12-06 13:30] CHORE: Wiki-Organize Full Pipeline + Unified Maintenance Loop Verification
   - **Step 1 (Ingest):**
-    - Distilled `_sources/Study/Opic/임지혜/20261206/오픽_자유시간_돌발주제_AL공략_임지혜.md` (`MjCcqV2QP3M`), `_sources/Study/Opic/임지혜/20261206/오픽_fashion-al-jihye.md` (`y1BwpQ-KRvM`), `.agents/skills/html-style-picker/SKILL.md`, `scripts/run_maintenance_loop.py`, and `_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md` (Issues #12~#15).
+    - Distilled `_sources/Study/Opic/임지혜/20261206/오픽_자유시간_돌발주제_AL공략_임지혜.md` (`MjCcqV2QP3M`), `_sources/Study/Opic/임지혜/20261206/오픽_fashion-al-jihye.md` (`y1BwpQ-KRvM`), `_sources/Study/Opic/임지혜/20261206/오픽_technology-al-jihye.md` (`LuDMmBO_PdQ`, auto-mirrored via IssueOps), `.agents/skills/html-style-picker/SKILL.md`, `scripts/run_maintenance_loop.py`, and `_sources/Books/Future-Insight/20261129_리더의_용기_Dare_to_Lead_조직문화_적용.md` (Issues #12~#15).
     - **Created:** [[entities/hackers-jihye]], [[concepts/opic-al-shadowing-strategy]], [[skills/html-style-picker]], [[projects/Report-Hub]].
     - **Updated:** [[concepts/issueops]], [[concepts/eval-driven-development]], [[concepts/psychological-safety-leadership]], [[concepts/opic-mbc-framework]], [[entities/hackers-chloe]], [[skills/wiki-organize]], [[references/AI-Tools/ai-agent-skills-catalog]].
-  - **Step 2 (Generate-Index):** Executed `scripts/generate_index.py` across all 6 `_sources/` directories (total 101 source files: Books 4, Clippings 3, News 27, Projects 12, Study 55, Work-Ideas 0).
+  - **Step 2 (Generate-Index):** Executed `scripts/generate_index.py` across all 6 `_sources/` directories (total 102 source files: Books 4, Clippings 3, News 27, Projects 12, Study 56, Work-Ideas 0).
   - **Step 3 (Wiki-Lint & Unified Maintenance Loop):** Synchronized `index.md`, `.manifest.json`, `log.md`, and `hot.md`; executed `scripts/run_maintenance_loop.py` verifying all 5 cross-repo suites (MyWiki Book Note 15-TC EDD, NewsSummarizer Pytest, Cross-Repo YAML & Issue Non-Interference, Knowledge Graph Wikilinks, Report OPIc Study 15-TC EDD).
 
 - [2026-11-30 00:25] CHORE: Wiki-Organize 3-Step Pipeline Execution (Comprehension Bottleneck, Multi-Book IssueOps & Eval Suite)

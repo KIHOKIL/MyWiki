@@ -6,7 +6,7 @@ updated: 2026-12-06
 ## Recent Activity
 - **OPIc Study Hub (`KIHOKIL/Report`), Multimodal YouTube IssueOps, `html-style-picker` & Unified Maintenance Loop (2026-12-06):**
   - **OPIc AL 학습 아카이브 및 `KIHOKIL/Report` Study/OPIc 6대 강화 쉐도잉 랩 구축:**
-    - 해커스 임지혜 강사의 59분 자유시간 특강(`MjCcqV2QP3M`) 및 패션 기출 특강(`y1BwpQ-KRvM`, 모바일 IssueOps 자동 생성·미러링)을 `_sources/Study/Opic/임지혜/20261206/`에 아카이빙.
+    - 해커스 임지혜 강사의 59분 자유시간 특강(`MjCcqV2QP3M`), 패션 기출 특강(`y1BwpQ-KRvM`), 기술(Technology) 특강(`LuDMmBO_PdQ`, 모바일 IssueOps 자동 생성·미러링)을 `_sources/Study/Opic/임지혜/20261206/`에 아카이빙.
     - [[projects/Report-Hub|KIHOKIL/Report]]에 `study/opic/assets/` (`shadowing_engine.js`, `shadowing_theme.css`) + `lessons/<YYYY-MM-DD>_<slug>/` 구조로 **6대 클라이언트 사이드 HTTPS 강화 쉐도잉 엔진**(배속·다중 표현 개별/연속 TTS, 핸즈프리 에코 갭 루프, 녹음 A/B 비교, 실시간 STT 단어별 정확도 Diff, 3단계 블라인드 암기, 억양·청크 가이드 & 반복 카운터) 배포.
     - GitHub Actions 데이터센터 IP 차단을 **공식 YouTube oEmbed + Google Gemini REST `file_data.file_uri` 멀티모달 직독**(`gemini-3.5-flash` ➔ `gemini-3.8-flash` 폴백 + 환각 차단 가드 + `KIHOKIL` Owner-Only 보안 + `MYWIKI_PAT` 자동 클라우드 미러링)으로 해결.
   - **다중도서 독서노트 고도화 & `html-style-picker` 영구 프로토콜 도입:**
@@ -14,7 +14,7 @@ updated: 2026-12-06
     - [[skills/html-style-picker|HTML Style Picker]] 스킬 및 `AGENTS.md`/`GEMINI.md` 필수 프로토콜 확립; 채택된 **DesignPrompts Cobalt Editorial** 스타일을 `scripts/cloud_book_agent.py` 프로덕션 이메일에 적용·검증.
   - **크로스-레포 통합 유지보수 루프(`scripts/run_maintenance_loop.py`) & `wiki-organize` 완료:**
     - MyWiki(독서록 15-TC EDD, NewsSummarizer Pytest, Cross-Repo YAML & Issue 무간섭 감사, 지식그래프 링크) + Report(OPIc 15-TC EDD) **5/5 스위트 ALL GREEN** + 매주 일요일 09:00 KST 정기 CI 게이트키퍼 가동.
-    - 신규 지식 문서: [[entities/hackers-jihye]], [[concepts/opic-al-shadowing-strategy]], [[skills/html-style-picker]], [[projects/Report-Hub]]. `_sources/_index.md` 총 101개 소스 동기화 완료.
+    - 신규 지식 문서: [[entities/hackers-jihye]], [[concepts/opic-al-shadowing-strategy]], [[skills/html-style-picker]], [[projects/Report-Hub]]. `_sources/_index.md` 총 102개 소스 동기화 완료.
 - **Understanding Bottleneck Lecture (`G1JkA_W-dYM`), 12 Skills Installation & Interactive HTML App (2026-11-30):**
   - **강의 전수 분석 및 아카이빙 (`_sources/Study/AI-Lectures/실밸개발자/20261130_Understanding_Bottleneck_and_Into_Skill/`):** 실밸개발자(Meta 시니어 엔지니어 하재상)의 *"이해가 병목이다 | AI 답을 내 것으로 만드는 법"* 25분 10초 전문 자막 추출(`clean_transcript.txt`), 15대 스킬·기법 마스터 노트(`01_Understanding_Bottleneck_and_Skills_Master_Notes.md`), 그리고 `into` + `visualize` 스킬 아키텍처로 구현한 단일 인터랙티브 HTML 웹앱(`02_Interactive_Lecture_Into_Visualize.html`) 구축.
   - **12개 에이전트 스킬 로컬 설치 완료 (`.agents/skills/`):** `jha0313/skills_repo` 및 `careerhackeralex/visualize`에서 `into`(12종 자료 포맷 × 3단계 깊이 × 3종 출력), `visualize`(다크/라이트 테마 스켈레톤 기반 인터랙티브 HTML), `chief-of-staff`, `workflow-orchestrator`, `ai-readiness-cartography`, `skill-evaluator`, `eval-writer`, `skills-lint`, `codex-review`, `improve-token-efficiency`, `time-convert`, `disk-cleanup-analyzer` 총 12개 스킬 설치.

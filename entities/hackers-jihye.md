@@ -10,6 +10,7 @@ tags:
 sources:
   - _sources/Study/Opic/임지혜/20261206/오픽_자유시간_돌발주제_AL공략_임지혜.md
   - _sources/Study/Opic/임지혜/20261206/오픽_fashion-al-jihye.md
+  - _sources/Study/Opic/임지혜/20261206/오픽_technology-al-jihye.md
 created: 2026-12-06
 updated: 2026-12-06
 summary: "해커스어학원 종로캠퍼스 OPIc AL/IH 대표강사. 돌발주제 3단 콤보(자유시간·패션) 공략, IM2 탈출 7대 감점 회피 법칙, Sympathetic Listener 탈출 전략, 콩글리시→AL 원어민 표현 치환 체계로 고득점 발화를 지도하는 스피킹 전문가."
@@ -29,6 +30,8 @@ summary: "해커스어학원 종로캠퍼스 OPIc AL/IH 대표강사. 돌발주�
      - 자유시간 3단 콤보(Q1 현재 루틴 묘사 ➔ Q2 어린 시절 vs 현재 비교 ➔ Q3 최근 경험) 및 4가지 선택 모듈(집콕/넷플릭스, 꿀늦잠, 친구/카페, 야외 러닝) 구성.
   2. **[[_sources/Study/Opic/임지혜/20261206/오픽_fashion-al-jihye|오픽 패션(Fashion) 돌발주제 완벽 대비! AL 실전 공략]]** (`38:52`, `y1BwpQ-KRvM`)
      - 패션 3단 콤보(한국 패션 스타일 묘사 ➔ 과거 스키니진 vs 현재 애슬레저 비교 ➔ 최근 온라인 쇼핑 경험) 및 침묵(Pause) 방지 우회 전략(`simple colors`, `neutral-looking`).
+  3. **[[_sources/Study/Opic/임지혜/20261206/오픽_technology-al-jihye|오픽 돌발 주제 '기술(Technology)' 완벽 대비! IH/AL 실전 공략]]** (`31:50`, `LuDMmBO_PdQ`)
+     - 기술 3단 콤보(인기 기술 동향 · 자주 쓰는 기기 스마트폰/랩톱/노이즈캔슬링 이어폰/ChatGPT · 구동사 및 감정 표현 활용).
 
 ---
 
