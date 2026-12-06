@@ -14,7 +14,7 @@ sources:
   - _sources/Study/Modem-CPU-Architecture/README.md
 created: 2026-12-06
 updated: 2026-12-06
-summary: "모바일 모뎀 CPU·DSP·메모리·RTOS·IPC 및 3GPP 5G-Advanced/Pre-6G MIMO(8Rx/4Tx) 연구 전반에서 등장하는 핵심 약어 48종의 원어와 모뎀/PHY 관점 한 줄 설명을 관리하는 단일 진실 공급원(Single Source of Truth) 용어 사전."
+summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC 및 3GPP 5G-Advanced/Pre-6G MIMO(8Rx/4Tx) 연구 전반에서 등장하는 핵심 약어 60+종의 원어와 모뎀/PHY 관점 한 줄 설명을 관리하는 단일 진실 공급원(Single Source of Truth) 용어 사전."
 ---
 
 # 📖 모뎀 · PHY · 임베디드 CPU 핵심 약어 & 용어 사전
@@ -42,6 +42,23 @@ summary: "모바일 모뎀 CPU·DSP·메모리·RTOS·IPC 및 3GPP 5G-Advanced/P
 | **CALU** | Complex Arithmetic Logic Unit | 통신 I/Q 신호의 복소수 덧셈·뺄셈·논리 연산을 1사이클에 처리하는 전용 연산기 | MediaTek Coresonic |
 | **CMAC** | Complex Multiply-Accumulate | 복소수 곱셈-누적 연산기. 채널 추정·필터·FFT·MIMO 행렬 곱셈의 핵심 하드웨어 블록 | MediaTek Coresonic / PHY |
 | **ISA** | Instruction Set Architecture | CPU가 이해하는 기계어 명령어 집합 규격 (예: Armv8-A, Armv8-R, MIPS16e2, Hexagon, RISC-V) | 공통 |
+| **RVV** | RISC-V Vector Extension (v1.0) | 벡터 레지스터 길이에 독립적인(VLA) RISC-V 공식 벡터 연산 확장. OFDM FFT·MIMO 행렬·복소수 MAC 가속의 표준 기반 | RISC-V |
+| **VLEN** | Vector Register Length | RVV 하드웨어 구현에서 단일 벡터 레지스터의 비트 폭(128/256/512-bit 등). 바이너리 재컴파일 없이 성능 확장 가능 | RISC-V RVV |
+| **VCIX** | Vector Coprocessor Interface Extension | SiFive RISC-V 코어가 외부 전용 가속기(FFT/필터/NPU)를 초저지연으로 직접 제어하기 위한 코프로세서 인터페이스 | SiFive / RISC-V |
+| **ACE** | Andes Custom Extension | Andes RISC-V 코어에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 확장 프레임워크 | Andes / RISC-V |
+| **Zcb / Zcmp / Zcmt** | RISC-V Code Size Reduction Extensions (`Zce`) | 16-bit 빈번 연산(`Zcb`), 함수 Push/Pop 블록(`Zcmp`), 점프 테이블(`Zcmt`)로 ARM Thumb-2급 코드 밀도를 달성하는 비준 확장 | RISC-V |
+| **RVV** | RISC-V Vector Extension | 벡터 길이에 독립적인(VLA) RISC-V 공식 표준 벡터 확장(v1.0). 5G FFT·MIMO 행렬 연산에 활용 | RISC-V / PHY |
+| **VLEN** | Vector Register Length | RVV 벡터 레지스터 1개의 비트 폭(128/256/512-bit 등). 동일 바이너리로 하드웨어 병렬도 확장 가능 | RISC-V RVV |
+| **VCIX** | Vector Coprocessor Interface Extension | SiFive RISC-V 코어에서 전용 FFT/필터 HW 가속기를 초저지연으로 제어하는 커스텀 벡터 인터페이스 | SiFive / RISC-V |
+| **ACE** | Andes Custom Extension | Andes RISC-V 코어에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 프레임워크 | Andes / RISC-V |
+| **Zcb** | Basic Code Size Reduction Extension | 12개 빈번한 연산을 16-bit 압축 명령어로 제공하는 RISC-V 확장 (RVA23 포함, 평균 0.5~6% 코드 절감) | RISC-V |
+| **Zcmp** | Push/Pop & Stack Code Size Extension | 함수 진입·복귀(프롤로그/에필로그)의 다중 레지스터 Push/Pop을 단일 명령어로 압축하는 RISC-V 확장 | RISC-V |
+| **Zcmt** | Table Jump Code Size Extension | `switch`/점프 테이블을 16-bit 인덱스(`cm.jt`/`cm.jalt`)로 매핑해 프로토콜 코드 크기를 줄이는 RISC-V 확장 | RISC-V |
+| **RVV** | RISC-V Vector Extension | 5G/Pre-6G FFT·MIMO 행렬 연산을 벡터 길이 비종속(VLA) 방식으로 가속하는 RISC-V 공식 벡터 확장 규격(`RVV 1.0`) | RISC-V |
+| **VLEN** | Vector Register Length | `RVV` 하드웨어 벡터 레지스터의 비트 폭(128~1024-bit). 바이너리 호환성을 깨지 않고 하드웨어 병렬도만 확장 가능 | RISC-V |
+| **VCIX** | Vector Coprocessor Interface Xtension | SiFive RISC-V 코어에서 모뎀 전용 하드웨어 가속기(FFT/LDPC/필터)를 초저지연으로 직결 제어하는 코프로세서 인터페이스 | SiFive / RISC-V |
+| **ACE** | Andes Custom Extension | 표준 RISC-V ISA 위에 3GPP 비트 조작·채널 추정 등 도메인 특화 명령어를 추가하는 Andes 커스텀 확장 프레임워크 | Andes / RISC-V |
+| **Zcb / Zcmp / Zcmt** | RISC-V Code-Size Reduction Extensions | 16-bit 압축 연산(`Zcb`), 다중 레지스터 `push/pop`(`Zcmp`), 점프 테이블(`Zcmt`)로 ARM Thumb-2급 코드 밀도를 구현하는 비준 확장 | RISC-V |
 
 ---
 
@@ -81,11 +98,31 @@ summary: "모바일 모뎀 CPU·DSP·메모리·RTOS·IPC 및 3GPP 5G-Advanced/P
 | **CCCI** | Cross-Core Communication Interface | 미디어텍 AP(Linux)와 모뎀(RTOS) 간 공유 메모리·제어 메시지·AT 명령을 중계하는 통합 IPC 프레임워크 | MediaTek |
 | **MHCCIF** | Modem Host Cross-Core Interface | PCIe 기반 AP-모뎀 간 도어벨(Doorbell) 인터럽트와 예외 핸드셰이크를 담당하는 하드웨어 전송 계층 | MediaTek |
 | **CLDMA** | Cross Layer DMA | 미디어텍 모뎀에서 AT 명령·MBIM·RRC/NAS 등 제어 플레인 메시지를 전송하는 전용 DMA 엔진 | MediaTek |
+| **PLIC** | Platform-Level Interrupt Controller | RISC-V 시스템 버스에 부착되는 외부 인터럽트 컨트롤러. MMIO claim/complete 지연과 Tail-Chaining 부재로 Hard-RT PHY에는 부적합 | RISC-V |
+| **CLIC** | Core-Local Interrupt Controller (`Smclic`) | RISC-V 코어 내부에 직결되어 하드웨어 벡터링(`SHV`)·다단계 선점·`mnxti` Tail-Chaining을 제공하는 ARM NVIC급 실시간 컨트롤러 | RISC-V |
+| **SHV / mnxti** | Selective Hardware Vectoring / Machine Next Interrupt | `CLIC`에서 ISR 분기를 하드웨어가 직접 점프(`SHV`)하고, 종료 시 스택 복원 없이 다음 대기 ISR로 즉시 연결(`mnxti`)하는 기능 | RISC-V CLIC |
+| **AIA** | Advanced Interrupt Architecture | 멀티코어·가상화 환경을 위한 RISC-V 고급 인터럽트 규격 (실시간 확장 RTIA 등과 병행 발전) | RISC-V |
+| **N-Trace / E-Trace** | Nexus Trace (IEEE-5001) / Efficient Trace | 실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행 흐름·WCET를 추적하는 RISC-V 비준 하드웨어 트레이스 양대 표준 | RISC-V 프로파일링 |
+| **Embassy / RTIC** | Embedded Rust Async / Real-Time Interrupt-driven Concurrency | `no_std` 환경에서 메모리 안전성을 보장하며 비동기(`Embassy`) 또는 컴파일 타임 정적 우선순위 실시간 제어(`RTIC`)를 구현하는 Rust 프레임워크 | Embedded Rust |
 | **DPMAIF** | Data Plane Modern AP Interface | 멀티 기가비트 5G IP 패킷을 CPU 복사 없이 호스트 메모리로 직송하는 미디어텍 L2 데이터 플레인 하드웨어 DMA 엔진 | MediaTek |
 | **DRB** | Data Radio Bearer | 5G/LTE에서 사용자 데이터(IP 패킷)가 기지국과 단말 사이를 오가는 논리적 무선 전송 통로 | 3GPP L2 |
 | **RX PIT** | Receive Packet Information Table | `DPMAIF` 수신 경로에서 도착한 패킷의 메타데이터(길이·주소·오류 여부)를 기록하는 하드웨어 디스크립터 테이블 | MediaTek |
 | **FastRPC** | Fast Remote Procedure Call | 호스트 ARM CPU가 퀄컴 Hexagon DSP의 함수를 저지연으로 원격 호출하기 위한 RPC 프레임워크 | Qualcomm |
 | **SMMU** | System Memory Management Unit | CPU 외에 모뎀·DMA·가속기가 시스템 메모리에 접근할 때 가상 주소를 물리 주소로 변환·격리하는 IOMMU | ARM / Qualcomm |
+| **PLIC** | Platform-Level Interrupt Controller | 코어 외부 버스에 부착되는 기본 RISC-V 인터럽트 컨트롤러. MMIO claim 지연·Tail-Chaining 부재로 Hard-RT에 불리 | RISC-V |
+| **CLIC** | Core-Local Interrupt Controller | 코어 파이프라인에 직결되어 다단계 선점·하드웨어 벡터링(SHV)·Tail-Chaining(`mnxti`)을 지원하는 실시간 RISC-V 인터럽트 컨트롤러(`Smclic`) | RISC-V Real-Time |
+| **SHV** | Selective Hardware Vectoring | CLIC에서 소프트웨어 분기 없이 하드웨어가 곧장 해당 ISR 벡터 주소로 점프하게 하는 초저지연 기능 | RISC-V CLIC |
+| **mnxti** | Machine Next Interrupt | ISR 종료 시 스택 복원 없이 대기 중인 다음 인터럽트로 즉각 연결(Tail-Chaining)하는 CLIC 전용 CSR/메커니즘 | RISC-V CLIC |
+| **AIA** | Advanced Interrupt Architecture | MSI(메시지 기반 인터럽트)와 가상화를 지원하는 RISC-V 차세대 인터럽트 아키텍처 표준 | RISC-V |
+| **N-Trace / E-Trace** | Nexus Trace / Efficient Trace | 실시간 실행을 멈추지 않고 풀스피드로 명령어 흐름을 기록하는 RISC-V 양대 비준 하드웨어 트레이스 표준 | RISC-V 디버깅 |
+| **Embassy / RTIC** | Embedded Async / Real-Time Interrupt-driven Concurrency | `no_std` Embedded Rust의 양대 실시간 프레임워크 (`Embassy`: async/await, `RTIC`: 컴파일 타임 정적 우선순위·제로 오버헤드) | Embedded Rust |
+| **CLIC** | Core-Local Interrupt Controller | RISC-V 코어 파이프라인 내부에 직결되어 하드웨어 벡터링(`SHV`)과 초저지연 선점을 제공하는 실시간 인터럽트 컨트롤러(`Smclic`) | RISC-V |
+| **PLIC** | Platform-Level Interrupt Controller | RISC-V 코어 외부 시스템 버스에 위치해 MMIO Claim/Complete가 필요한 레거시 플랫폼 인터럽트 컨트롤러 (Tail-Chaining 미지원) | RISC-V |
+| **AIA** | Advanced Interrupt Architecture | 메시지 신호 인터럽트(MSI)와 가상화를 지원하는 차세대 RISC-V 인터럽트 아키텍처 (실시간 확장 `RTIA` 논의 병행) | RISC-V |
+| **mnxti** | Machine Next Interrupt | RISC-V `CLIC`에서 ISR 종료 시 스택 복원 없이 다음 대기 인터럽트로 즉시 연쇄 점프(Tail-Chaining)하는 특수 CSR/메커니즘 | RISC-V CLIC |
+| **N-Trace / E-Trace** | Nexus Trace / Efficient Trace | 실시간 슬롯을 멈추지 않고 풀스피드로 CPU 실행·`WCET`를 추적하는 RISC-V 공식 비침습 하드웨어 트레이스 표준 | RISC-V 디버깅 |
+| **no_std** | Rust Core-Only Bare-Metal Mode | OS 표준 라이브러리 없이 힙 할당 없이도 임베디드 펌웨어·모뎀 코어에서 안전하게 실행되는 Embedded Rust 모드 | Embedded Rust |
+| **RTIC / Embassy** | Real-Time Interrupt-driven Concurrency / Embassy | `RTIC`은 컴파일 타임 정적 우선순위 Hard-RT 프레임워크, `Embassy`는 `async/await` 기반 경량 비동기 Embedded Rust 프레임워크 | Embedded Rust |
 
 ---
 
@@ -106,5 +143,6 @@ summary: "모바일 모뎀 CPU·DSP·메모리·RTOS·IPC 및 3GPP 5G-Advanced/P
 
 ## 🔗 연관 문서
 - [[_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM|글로벌 4대 모뎀 CPU Deep Research 벤치마킹 (Report #B1)]]
+- [[_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research|차세대 모뎀용 RISC-V 스칼라·벡터 서브시스템 Deep Research (Report #B2)]]
 - [[Projects/Modem-CPU-Optimization|모뎀 전체 SW/CPU 최적화 프로젝트 허브]]
 - [[Projects/Pre6G-8Rx4Tx-Demo|Pre-6G 8Rx/4Tx DEMO 프로젝트 허브]]
