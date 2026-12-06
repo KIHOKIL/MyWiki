@@ -4,3 +4,4 @@
   - 📘 마스터 학습 노트: [오픽_자유시간_돌발주제_AL공략_임지혜.md](file:///c:/Users/kihok/%EB%82%B4%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C/MyWiki/_sources/Study/Opic/%EC%9E%84%EC%A7%80%ED%98%9C/20261206/%EC%98%A4%ED%94%BD_%EC%9E%90%EC%9C%A0%EC%8B%9C%EA%B0%84_%EB%8F%8C%EB%B0%9C%EC%A3%BC%EC%A0%9C_AL%EA%B3%B5%EB%9E%B5_%EC%9E%84%EC%A7%80%ED%98%9C.md)
   - 📝 클린 자막 전문: [clean_transcript.txt](file:///c:/Users/kihok/%EB%82%B4%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C/MyWiki/_sources/Study/Opic/%EC%9E%84%EC%A7%80%ED%98%9C/20261206/clean_transcript.txt)
   - 🎙️ 인터랙티브 발화 훈련 대시보드 (3종 서식 비교): [compare_opic_dashboard_styles.html](file:///c:/Users/kihok/%EB%82%B4%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C/MyWiki/_sources/Study/Opic/%EC%9E%84%EC%A7%80%ED%98%9C/20261206/html_samples/compare_opic_dashboard_styles.html)
+- **[2026-12-06] 오픽 패션 돌발주제 완벽 대비! AL 실전 공략** — [마크다운 노트](20261206/오픽_fashion-al-jihye.md) · [🎙️ 쉐도잉 웹앱](https://kihokil.github.io/Report/study/opic/lessons/2026-12-06_fashion-al-jihye/)
