@@ -4,6 +4,11 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-06 19:53] FEAT: Global 4-Vendor Modem CPU Deep Research Benchmarking (Report #B1) & Mandatory 100-Pt Verification Rubric
+  - **Public Deep Research Report:** Created `_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md` covering Qualcomm Hexagon (`mDSP` X75~X85), MediaTek (`MIPS + Coresonic SIMT` M80~M90/T900/T930 + Fact-Check Audit), Apple (`C1 ➔ C1X ➔ C2` 2026), and ARM Cortex-R82 / Exynos 5400/5410 (**Verified 99/100 PASS**, 0% internal leak).
+  - **Dark Silicon Web Report (`KIHOKIL/Report`):** Published interactive `tech-research/modem-cpu-opt/index.html` (`Report #B1`) and linked live on `tech-research/index.html`.
+  - **Permanent Governance:** Embedded **Mandatory Deep Research Verification Rubric (100-Point 5-Pillar Gate)** into `AGENTS.md` and `GEMINI.md`; isolated internal company comparison strictly inside `.gitignore`-blocked `_local_only/`.
+
 - [2026-12-06 14:15] FEAT: Scaffold Two Flagship Modem/PHY Tech Study & Engineering Projects (Folder Structure & Lifecycle Roadmaps)
   - **Track A (`Pre-6G MIMO — 8Rx DL Rank 8 & 4Tx UL Rank 4`, FR1 + FR3):**
     - Created 5-stage study skeleton `_sources/Study/Pre-6G-MIMO/` (`01_Standards-and-Spectrum` ~ `05_Demo-Testbed-KPI`) + `README.md`.

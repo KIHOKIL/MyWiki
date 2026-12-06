@@ -166,6 +166,12 @@ See `wiki-query` and `wiki-export` skills for how the filter is applied.
   2. Generate **3 live Sample HTML files** using actual user content + a **desktop/mobile comparison viewer HTML**.
   3. **Automatically open the comparison preview window** in the user's browser so they can inspect visually.
   4. Present the 3 sample choices alongside **3 famous external style/prompt reference links** (`designprompts.dev`, `getdesign.md`, `reallygoodemails.com` / `react.email/examples`) and wait for the user's selection or custom prompt before applying to production code.
+- **Mandatory Deep Research Verification Rubric (100-Point 5-Pillar Gate):** Whenever conducting ANY Deep Research or competitor/technology benchmarking, **ALWAYS** execute and embed a 5-pillar verification scorecard before finalizing (Pass threshold: **≥ 90/100** AND Pillar 5 Security **20/20** Zero-Tolerance):
+  1. **Primary Source Grounding & Factuality (25 pts):** Verify claims against 1st-party datasheets, ISSCC/Hot Chips/IEEE papers, patents, Linux kernel drivers, or teardowns; explicitly flag or strip unverified rumors/community estimates.
+  2. **Recency & Timeline Freshness (20 pts):** Run live web verification against the current date to catch newly launched successors, process updates, or 3GPP/standard revisions.
+  3. **Quantitative & Spec Consistency (20 pts):** Cross-check Gbps, MHz, nm, cache/TCM sizes, and benchmark units for zero contradictions (distinguishing FR1 vs FR2, theoretical peak vs field test).
+  4. **Known vs. Undisclosed Honesty (15 pts):** Explicitly separate `[공개 확인]` from `[비공개/추정]` without fabricating undisclosed internal core counts or die areas.
+  5. **Security & Public Sanitization Gate (20 pts):** Verify **0% leak** of internal company identifiers, internal SoC/core counts, or NDA measurements in any GitHub-tracked file or public web report (strictly isolate internal comparisons in `.gitignore`-blocked `_local_only/`).
 - **Compile, don't retrieve.** The wiki is pre-compiled knowledge. Update existing pages — don't append or duplicate.
 - **Track everything.** Update `.manifest.json` after ingesting, `index.md`, `log.md`, and `hot.md` after any write operation.
 - **Connect with `[[wikilinks]]`.** Every page should link to related pages. This is what makes it a knowledge graph, not a folder of files.
