@@ -111,13 +111,13 @@ summary: "글로벌 4대 모바일 모뎀 아키텍처(Qualcomm Hexagon 통합 m
   - **DSU L3 Cache Partitioning의 양면성:** A-프로파일 코어에서 TCM 부재를 보완하기 위해 **DSU Per-Way L3 파티셔닝(또는 MPAM)**으로 L1/PHY 코어 영역을 격리할 수 있으나, ① L3 접근 지연(15~25+ 사이클)은 0-wait TCM(1~2사이클)과 본질적으로 다르고, ② 나머지 L2/L3 코어의 가용 L3 용량을 축소시키며, ③ 저전력 진입 시 DSU 파워게이팅(`cpuidle`)이 파티션 레지스터를 초기화하거나 웨이크업 지연 스파이크를 유발하는 함정이 존재한다.
 
 ### 5.1 Pre-6G (`DL 400MHz 8Rx Rank 8` · `UL 4Tx Rank 4`) 도입 시 범용 ARM 멀티코어(`Cortex-A55`)의 3대 치명적 챌린지
-3GPP Rel-18/19 및 Pre-6G 플래그십 스펙(**DL 400MHz BW + 8Rx Rank 8(2-CW, 10~15+ Gbps)**, **UL 4Tx Rank 4 + `t4r8` 스위칭**)은 PHY 가속기뿐 아니라 **범용 멀티코어 제어 CPU & DSU 메모리 서브시스템**에 3가지 구조적 병목(Code Red)을 유발한다([[_sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report|Report #A1 상세 연동]]):
+3GPP Rel-18/19 및 Pre-6G 플래그십 스펙(**DL 400MHz BW[4.0×] + 8Rx Rank 8[2-CW, 10~15+ Gbps]**, **UL 4Tx Rank 4 + `t4r8` 스위칭**, **Multi-RAT `4G+5G+6G FR3+NTN` 동시 활성**)은 PHY 가속기뿐 아니라 **범용 멀티코어 제어 CPU & DSU 메모리 서브시스템**에 정량적 임계치 돌파(`1-Slot Rx OFDM 그리드 2.71~5.60 MB`, `스칼라 제어 부하 3.8×`)와 3가지 구조적 병목(Code Red)을 유발한다([[_sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report|Report #A1 상세 연동]]):
 1. **DSU 캐시 일관성 붕괴 (L2 패킷 디스크립터 포화):** 10~15+ Gbps(1024-QAM 포함 시 20 Gbps 근접) 환경에서 초당 수백만 건의 MAC/RLC/PDCP 패킷 디스크립터·헤더 파싱·암호화 제어가 멀티코어 간 이동하면서 **ARM DSU 스누핑 대역폭과 메모리 버스 한계를 포화**시킨다.
-2. **L1 제어 스케줄링 폭주 & TCM 부재 ➔ TTI 데드라인 위반:** 8Rx 안테나 포트·멀티-CC 환경에서 HARQ·CSI 피드백·빔 관리 인터럽트가 폭증하며, **줄어들지 않는 5G L1 RTOS 제어 부하** 속에서 TCM이 없는 인오더 코어의 L1/L2/DSU 캐시 미스 지터가 곧장 **TTI/`N1` 하드 데드라인 위반**으로 직결된다.
+2. **L1 제어 스케줄링 폭주 & TCM 부재 ➔ TTI 데드라인 위반:** 8Rx 안테나 포트·멀티-CC 환경에서 HARQ·CSI 피드백·빔 관리 인터럽트가 폭증하며, **줄어들지 않는 5G L1 RTOS 제어 부하(3.8×)** 속에서 TCM이 없는 인오더 코어의 L1/L2/DSU 캐시 미스 지터가 곧장 **TTI/`N1` 하드 데드라인 위반**으로 직결된다.
 3. **UL 4Tx `t4r8` 스위칭 & 빔포밍 제어 부하 ➔ RTOS 100% 포화:** UL 4-Layer(Rank 4) 프리코딩(TPMI)·`t4r8` 안테나 스위칭·전력 제어 연산이 단일 스레드 인오더 코어의 RTOS 스케줄링 용량을 100% 초과해 포화시킨다.
 
-- **차세대 아키텍처 전환 트렌드 (`RISC-V` 서브시스템 & `Embedded Rust` RTOS):**
-  - 이 같은 범용 A-프로파일 멀티코어의 한계를 돌파하기 위해 업계는 ① **Cortex-R82 + 자율형 HW Sequencer + L2 패킷 오프로드 엔진** 조합, 또는 ② **RISC-V 스칼라(`CLIC`/`Zcb`/`Zcmp`) + 벡터(`RVV 1.0` + 듀얼 핑퐁 `VTCM`) 서브시스템**([[_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research|Report #B2 상세]]) 및 메모리 안전 L2/L3 파서용 **Embedded Rust (`no_std`, `RTIC`/`Embassy`)** 도입으로 빠르게 이동하고 있다.
+- **차세대 아키텍처 전환 트렌드 (`Modular Tile` · `3-Pillar HW Decoupling` · `TCM/TIM` 3-Tier 메모리):**
+  - 단순 범용 A-프로파일 코어 증설은 DSU 스누핑·면적·전력을 악화시키므로, 업계는 ① **모듈형 스케일러블 타일**(실시간 제어 코어 `Cortex-R82` 또는 `RISC-V` + 제품 등급별 `1×/2×/4×` 확장 가능한 `RVV 1.0`/SIMT 벡터 타일, [[_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research|Report #B2 상세]]), ② **3-Pillar HW-SW 디커플링**(`슬롯 단위 Command Descriptor 큐` + `자율형 DL/UL Stage Manager` + `RAT-Agnostic HAL`), ③ **3-Tier 메모리 계층화**(`Tier 1: ITCM/DTCM/TIM 128KB~2MB Hot ISR 0% Miss` · `Tier 2: LLRAM 2~4MB/VTCM OFDM·HARQ 버퍼` · `Tier 3: DRAM Cold 코드 격리`) 및 L2/L3 파서용 **Embedded Rust (`no_std`, `RTIC`/`Embassy`)** 도입으로 빠르게 이동하고 있다.
 
 ---
 

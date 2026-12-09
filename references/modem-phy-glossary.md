@@ -78,6 +78,7 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC 및 3GPP 5G-Ad
 | **SCU** | Snoop Control Unit | 멀티코어 CPU 사이에서 L1/L2 데이터 일관성(Cache Coherency)을 유지하기 위해 버스 스누핑을 수행하는 하드웨어 블록 | ARM |
 | **MPKI** | Misses Per Kilo-Instruction | 명령어 1,000개 실행당 발생하는 캐시 미스 횟수. CPU 메모리 병목을 정량 진단하는 핵심 프로파일링 지표 | 프로파일링 공통 |
 | **LLRAM** | Low-Latency RAM | ARM Cortex-R82에서 TCM 외에 외부 저지연 온칩 SRAM에 직접 접근하기 위해 제공하는 전용 포트 | ARM Cortex-R82 |
+| **TIM** | Tightly Integrated Memory | RISC-V 실시간 코어(SiFive 등)에서 ARM의 `ITCM/DTCM`에 해당하는 0-wait 결정론적 온칩 로컬 메모리 | RISC-V |
 | **BEOL** | Back-End of Line | 반도체 공정에서 트랜지스터 위를 다층 금속 배선(예: Apple C1 16-layer Cu/Al)으로 연결하는 배선 층 구조 | 반도체 공정 / Apple C1 |
 
 ---
