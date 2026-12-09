@@ -4,6 +4,8 @@ updated: 2026-12-06
 ---
 
 ## Recent Activity
+- **Report #B3 전면 공개 및 웹 발행 — 8×Cortex-A55 (`PHY 5+3 · DSU L3 Partitioning`) 진단 · `MSP/MVP` 전환 전략 · 4대 정량 Audit & TF 로드맵 (2026-12-09):**
+  - 사용자 요청으로 기존 `_local_only/`에 분리해 둔 2건(`8×A55 심층 진단 & MSP/MVP 전환 전략`, `실리콘 동결 전 4대 정량 Audit 플레이북`)을 공식 추적 스터디 문서(`_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/`)로 승격하고, Light Editorial 인터랙티브 웹 리포트(`KIHOKIL/Report/tech-research/modem-cpu-opt/a55-transition-roadmap.html`, **Report #B3**)로 발행 완료 (`Report/index.html` `4 Reports` 갱신).
 - **최종 통합 리포트 2건 완성 — Report #B1 (ARM Cortex-A55 · Pre-6G 3대 챌린지 통합) & Report #A1 (Pre-6G 8Rx/4Tx 마스터 리포트) + Light Editorial 웹 발행 (2026-12-07):**
   - **Report #B1 확장 (99/100 Verified, 0% 유출):** `_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md` 및 `KIHOKIL/Report/tech-research/modem-cpu-opt/index.html`에 **ARM Cortex-A55(8-stage 인오더·TCM 부재·DSU L3 파티셔닝 양면성 & `cpuidle` 함정)** 및 **Pre-6G(DL 400MHz 8Rx Rank 8 / UL 4Tx Rank 4) 3대 치명적 챌린지**(DSU 캐시 일관성 붕괴, L1 제어 폭주 & TCM 부재 ➔ TTI 데드라인 위반, UL 4Tx `t4r8`·빔포밍 RTOS 100% 포화) 통합 완료. 사내 전용 비교(`8×A55: PHY 5 + 기타 3`, `MSP/MVP`)는 `.gitignore` 차단 `_local_only/`에 단독 업데이트.
   - **Report #A1 최종 통합 (100/100 Verified, 0% 유출):** Pre-6G 4개 스터디 문서를 단일 마스터 리포트(`_sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md`)로 통합하고 **Light Editorial** 인터랙티브 웹 리포트(`KIHOKIL/Report/tech-research/pre6g-mimo/index.html`) 발행 + `tech-research/index.html` & `Report/index.html`(`3 Reports`) 연동 완료 (`3GPP Rel-19 TR 38.901 RP-234018` · `Rel-20 TR 38.914 / RP-251881` 2026-12 최신성 검증 반영).

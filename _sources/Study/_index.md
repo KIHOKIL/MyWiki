@@ -27,6 +27,8 @@
 - [[20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md]] — 📡 Report #A1 — Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 (FR1+FR3) 최종 통합 리포트
 - [[20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research.md]] — ⚡ 차세대 모뎀용 RISC-V 스칼라·벡터 서브시스템 Deep Research (`Report #B2`)
 - [[20261206_RISCV_Scalar_Vector_Modem_Subsystem_Deep_Research.md]] — ⚡ 차세대 RISC-V 모뎀 스칼라 · 벡터 서브시스템 아키텍처 Deep Research
+- [[20261209_8xA55_4_Quantitative_Audits_Playbook.md]] — 🧪 8×Cortex-A55 실리콘 동결 전 4대 정량 Audit 실무 실행 체크시트 (Phase 0: M1~M3)
+- [[20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap.md]] — 🖥️ Report #B3 — 8×Cortex-A55 (`PHY 5 + Non-PHY 3 · L3 Partitioning`) 심층 진단 · `MSP/MVP` 전환 전략 & TF 로드맵
 - [[AGENTS.md]] — AGENTS.md — PHY Embedded SW Group Code Review Harness Rules
 - [[AI_시대_새로운_패러다임_Spec_Driven_Development_실밸개발자.md]] — AI 시대의 새로운 패러다임 | Spec-Driven Development (스펙 주도 개발과 하네스 프레임워크)
 - [[AI_시대에_상위_1퍼센트가_되는_법.md]] — AI 시대에 상위 1%가 되는 법 — 메타 개발자의 커리어 팁 12가지
@@ -74,4 +76,4 @@
 *아직 인제스트되지 않았습니다. wiki-ingest를 실행하여 지식을 wiki로 변환하세요.*
 
 ---
-*마지막 갱신: 2026-12-07*
+*마지막 갱신: 2026-12-09*
