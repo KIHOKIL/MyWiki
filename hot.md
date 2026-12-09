@@ -4,6 +4,8 @@ updated: 2026-12-06
 ---
 
 ## Recent Activity
+- **Report #B4 발행 — 6G 모뎀 Cross-Layer 선행 과제 셋업 바이블 (Confluence 마스터 원고 + 팀장·개발실장님 제출용 계획서 & 12대 기능과제, 2026-12-09):**
+  - `5:3 코어 고착(FR2 8DL+4UL 고정, Load-Balancing 불가) & 75:25 L3 비대칭 기아 구조` 단일 근본 원인 진단을 바탕으로 ① 타 Layer 미합의 상태의 선행 과제 셋업 5원칙 & 30분 인터뷰 질문지, ② Confluence 복붙용 상세 과제 페이지 원고, ③ 팀장·개발실장님 제출용 선행 과제 계획서 본문 및 12대 개별 기능과제(`F-01~F-12`, P0 7건 + P1 5건)를 `_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md` 및 원클릭 복사가 지원되는 `KIHOKIL/Report/tech-research/modem-cpu-opt/prestudy-setup-guide.html`(**Report #B4**, `5 Reports`)로 발행 완료.
 - **Report #B3 전면 공개 및 웹 발행 — 8×Cortex-A55 (`PHY 5+3 · DSU L3 Partitioning`) 진단 · `MSP/MVP` 전환 전략 · 4대 정량 Audit & TF 로드맵 (2026-12-09):**
   - 사용자 요청으로 기존 `_local_only/`에 분리해 둔 2건(`8×A55 심층 진단 & MSP/MVP 전환 전략`, `실리콘 동결 전 4대 정량 Audit 플레이북`)을 공식 추적 스터디 문서(`_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/`)로 승격하고, Light Editorial 인터랙티브 웹 리포트(`KIHOKIL/Report/tech-research/modem-cpu-opt/a55-transition-roadmap.html`, **Report #B3**)로 발행 완료 (`Report/index.html` `4 Reports` 갱신).
 - **최종 통합 리포트 2건 완성 — Report #B1 (ARM Cortex-A55 · Pre-6G 3대 챌린지 통합) & Report #A1 (Pre-6G 8Rx/4Tx 마스터 리포트) + Light Editorial 웹 발행 (2026-12-07):**

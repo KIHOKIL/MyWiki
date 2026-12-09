@@ -4,6 +4,10 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-09 23:36] FEAT: Publish Report #B4 — 6G Cross-Layer Pre-Study Setup Playbook, Confluence Master Page & Executive Proposal + 12 Functional Tasks
+  - **MyWiki Master Doc:** Created `_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md` consolidating `5:3 Core & 75:25 L3` root-cause diagnosis, 5 setup principles, 30-min per-layer interview script, Confluence copy-paste master page, and Executive Proposal + 12 Functional Tasks (`F-01~F-12`) for Team Director & Head of Development.
+  - **Web Report #B4 (`KIHOKIL/Report`):** Published `tech-research/modem-cpu-opt/prestudy-setup-guide.html` with 1-click clipboard copy buttons, linked live on `tech-research/index.html`, `a55-transition-roadmap.html`, and `Report/index.html` (`5 Reports`).
+
 - [2026-12-09 22:45] FEAT: Open `_local_only/` 8×Cortex-A55 Strategy & 4 Quantitative Audits as Tracked Study Docs & Publish Report #B3 (`KIHOKIL/Report`)
   - **MyWiki Promotion:** Promoted `_local_only/` contents into tracked `_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap.md` and `20261209_8xA55_4_Quantitative_Audits_Playbook.md`.
   - **Web Report #B3 (`KIHOKIL/Report`):** Published Light Editorial interactive report `tech-research/modem-cpu-opt/a55-transition-roadmap.html` (4 tabs: 8×A55 5+3 Diagnosis, Horizon 1–3 & MSP/MVP 6 Checkpoints, 4 Quantitative Audits, 15–20 TF & M1–M24 Roadmap), linked live on `tech-research/index.html`, `modem-cpu-opt/index.html`, and `Report/index.html` (`4 Reports`).
