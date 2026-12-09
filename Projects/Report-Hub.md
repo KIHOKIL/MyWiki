@@ -1,26 +1,33 @@
 ---
-title: "KIHOKIL/Report — 1on1 조직문화 & OPIc Study Hub"
+title: "KIHOKIL/Report — 1on1 조직문화 · OPIc Study · Tech Study(Modem & Pre-6G) 통합 포털"
 category: projects
 tags:
   - project
   - github-pages
   - issueops
   - opic
+  - modem-cpu
+  - pre-6g
   - leadership
   - edd
 sources:
   - _sources/Study/Opic/임지혜/20261206/오픽_자유시간_돌발주제_AL공략_임지혜.md
   - _sources/Study/Opic/임지혜/20261206/오픽_fashion-al-jihye.md
+  - _sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md
+  - _sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md
+  - _sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md
   - scripts/run_maintenance_loop.py
   - scripts/sync_report_opic_to_wiki.py
+  - scripts/sync_glossary_to_report.py
 created: 2026-12-06
-updated: 2026-12-06
-summary: "PHY SW 그룹 173건 1-on-1 조직문화 진단 대시보드와 모바일 YouTube IssueOps 기반 OPIc AL 6대 강화 쉐도잉 랩을 통합 호스팅하고, MyWiki 클라우드 자동 미러링 및 15-TC EDD CI 게이트키퍼로 운영하는 GitHub Pages 포털 프로젝트."
+updated: 2026-12-09
+summary: "PHY SW 그룹 173건 1-on-1 조직문화 진단 대시보드, 모바일 YouTube IssueOps 기반 OPIc AL 6대 강화 쉐도잉 랩, 그리고 차세대 모뎀 CPU & Pre-6G MIMO 5대 기술 리포트(인라인 용어 툴팁·서랍 내장)를 Light Editorial 테마로 통합 호스팅하는 GitHub Pages 포털."
 ---
 
-# 🌐 KIHOKIL/Report — 1on1 조직문화 & OPIc Study Hub
+# 🌐 KIHOKIL/Report — 1on1 조직문화 · OPIc Study · Tech Study 통합 포털
 
 > **Live Portal:** [https://kihokil.github.io/Report/](https://kihokil.github.io/Report/)  
+> **Tech Study & Modem Engineering Hub (5 Live Reports):** [https://kihokil.github.io/Report/tech-research/](https://kihokil.github.io/Report/tech-research/)  
 > **OPIc Study Hub:** [https://kihokil.github.io/Report/study/opic/](https://kihokil.github.io/Report/study/opic/)  
 > **Local Workspace:** `C:\Users\kihok\MySpace\AI_ML\Project\Report`
 
@@ -76,6 +83,11 @@ KIHOKIL/Report/
 ---
 
 ## 연관 개념 및 프로젝트
+- [[Projects/Modem-CPU-Optimization|모뎀 전체 SW & CPU 최적화 프로젝트 (Report #B1~#B4)]]
+- [[Projects/Pre6G-8Rx4Tx-Demo|Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 DEMO 프로젝트 (Report #A1)]]
+- [[concepts/modem-deterministic-memory-and-decoupling|모뎀 결정론적 메모리 계층화(TIM/TCM) 및 Cross-Layer 하드웨어 디커플링]]
+- [[concepts/pre6g-mimo-8rx-4tx-architecture|Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 시스템 아키텍처]]
+- [[references/modem-phy-glossary|모뎀 · PHY · 임베디드 CPU 핵심 약어 사전]]
 - [[concepts/opic-al-shadowing-strategy|OPIc AL 감점 회피 및 6대 강화 쉐도잉 전략]]
 - [[entities/hackers-jihye|해커스 임지혜 (Jihye)]]
 - [[concepts/issueops|이슈옵스 (IssueOps)]]

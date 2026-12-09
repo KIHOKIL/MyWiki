@@ -4,6 +4,11 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-09 23:42] ORGANIZE: Execute Full 3-Step `wiki-organize` Pipeline across Modem CPU (`#B1~#B4`) & Pre-6G MIMO (`#A1`)
+  - **Step 1 (`wiki-ingest`):** Distilled [[concepts/modem-deterministic-memory-and-decoupling]], [[concepts/pre6g-mimo-8rx-4tx-architecture]], [[entities/qualcomm-hexagon-mdsp]], and [[entities/riscv-modem-subsystem]]; updated [[Projects/Modem-CPU-Optimization]], [[Projects/Pre6G-8Rx4Tx-Demo]], [[Projects/Report-Hub]], and `.manifest.json`.
+  - **Step 2 (`generate-index`):** Archived duplicate untracked RISC-V draft to `_raw/_archived/` and synchronized `_sources/_index.md` & 6 subfolder indexes (116 source files total: Study 68, News 27, Projects 14, Books 4, Clippings 3).
+  - **Step 3 (`wiki-lint & cross-link`):** Updated `index.md`, `hot.md`, `log.md`, and executed unified 5-suite `run_maintenance_loop.py` verification.
+
 - [2026-12-09 23:36] FEAT: Publish Report #B4 — 6G Cross-Layer Pre-Study Setup Playbook, Confluence Master Page & Executive Proposal + 12 Functional Tasks
   - **MyWiki Master Doc:** Created `_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md` consolidating `5:3 Core & 75:25 L3` root-cause diagnosis, 5 setup principles, 30-min per-layer interview script, Confluence copy-paste master page, and Executive Proposal + 12 Functional Tasks (`F-01~F-12`) for Team Director & Head of Development.
   - **Web Report #B4 (`KIHOKIL/Report`):** Published `tech-research/modem-cpu-opt/prestudy-setup-guide.html` with 1-click clipboard copy buttons, linked live on `tech-research/index.html`, `a55-transition-roadmap.html`, and `Report/index.html` (`5 Reports`).

@@ -4,7 +4,7 @@ title: Wiki Index
 
 # Wiki Index
 
-*This index is automatically maintained. Last updated: 2026-12-06*
+*This index is automatically maintained. Last updated: 2026-12-09*
 
 ## Concepts
 
@@ -48,6 +48,7 @@ title: Wiki Index
 - [[mcp-server]]
 - [[memgpt]]
 - [[memory-tree]]
+- [[modem-deterministic-memory-and-decoupling]]
 - [[moe-streaming]]
 - [[multi-agent-code-review]]
 - [[multi-tier-knowledge-architecture]]
@@ -56,6 +57,7 @@ title: Wiki Index
 - [[opic-mbc-framework]]
 - [[phy-embedded-code-review]]
 - [[physical-ai]]
+- [[pre6g-mimo-8rx-4tx-architecture]]
 - [[predictive-maintenance]]
 - [[problem-definition]]
 - [[psychological-safety-leadership]]
@@ -102,7 +104,9 @@ title: Wiki Index
 - [[openhuman]]
 - [[optimus]]
 - [[presentation-slides-generator]]
+- [[qualcomm-hexagon-mdsp]]
 - [[rhema]]
+- [[riscv-modem-subsystem]]
 - [[second-brain-eval-kit]]
 - [[slotstream]]
 - [[smolcoder]]

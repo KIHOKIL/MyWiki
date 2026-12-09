@@ -522,10 +522,56 @@
   "_sources/Projects/Modem-CPU-Optimization/00_Project_Roadmap_and_Checklist.md": {
     "path": "_sources/Projects/Modem-CPU-Optimization/00_Project_Roadmap_and_Checklist.md",
     "timestamps": {
-      "ingested": "2026-12-06T14:15:00+09:00"
+      "ingested": "2026-12-06T14:15:00+09:00",
+      "updated": "2026-12-09T23:40:00+09:00"
     },
     "pages_produced": [
       "Projects/Modem-CPU-Optimization.md"
+    ]
+  },
+  "_sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md": {
+    "path": "_sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md",
+    "timestamps": {
+      "ingested": "2026-12-09T23:40:00+09:00"
+    },
+    "pages_produced": [
+      "concepts/pre6g-mimo-8rx-4tx-architecture.md",
+      "Projects/Pre6G-8Rx4Tx-Demo.md",
+      "Projects/Report-Hub.md",
+      "references/modem-phy-glossary.md"
+    ]
+  },
+  "_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md": {
+    "path": "_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md",
+    "timestamps": {
+      "ingested": "2026-12-09T23:40:00+09:00"
+    },
+    "pages_produced": [
+      "entities/qualcomm-hexagon-mdsp.md",
+      "concepts/modem-deterministic-memory-and-decoupling.md",
+      "Projects/Modem-CPU-Optimization.md",
+      "references/modem-phy-glossary.md"
+    ]
+  },
+  "_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research.md": {
+    "path": "_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research.md",
+    "timestamps": {
+      "ingested": "2026-12-09T23:40:00+09:00"
+    },
+    "pages_produced": [
+      "entities/riscv-modem-subsystem.md",
+      "references/modem-phy-glossary.md"
+    ]
+  },
+  "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md": {
+    "path": "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md",
+    "timestamps": {
+      "ingested": "2026-12-09T23:40:00+09:00"
+    },
+    "pages_produced": [
+      "concepts/modem-deterministic-memory-and-decoupling.md",
+      "Projects/Modem-CPU-Optimization.md",
+      "Projects/Report-Hub.md"
     ]
   }
 }

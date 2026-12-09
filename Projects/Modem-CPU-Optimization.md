@@ -11,7 +11,7 @@ sources:
   - _sources/Study/Modem-CPU-Architecture/README.md
   - _sources/Projects/Modem-CPU-Optimization/00_Project_Roadmap_and_Checklist.md
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-09
 summary: "L1(PHY 제어)·L2(데이터 플레인)·L3(프로토콜)·RTOS 전체 모뎀 SW 및 CPU/메모리 서브시스템을 정량 진단하고, 글로벌 경쟁사(Qualcomm·MediaTek·Exynos·Apple) 벤치마킹을 통해 단·중·장기 최적화를 수행하는 프로젝트 허브."
 ---
 
@@ -38,8 +38,18 @@ summary: "L1(PHY 제어)·L2(데이터 플레인)·L3(프로토콜)·RTOS 전체
 
 ---
 
+## 3. 발행 완료된 핵심 아키텍처 리포트 & 실무 가이드 (`Report #B1 ~ #B4`)
+- **Report #B1 (글로벌 4대 벤더 벤치마킹):** [[_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM|Qualcomm · MediaTek · Apple C1/C2 · ARM/Exynos 5410 벤치마킹 (99/100)]]
+- **Report #B2 (RISC-V 서브시스템):** [[_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research|차세대 모뎀용 RISC-V 스칼라·벡터 서브시스템 Deep Research (98/100)]]
+- **Report #B3 (8×A55 `5+3` 진단 & 4대 Audit):** [[_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap|8×Cortex-A55 심층 진단 · MSP/MVP 전환 전략 & TF 로드맵]] · [[_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_4_Quantitative_Audits_Playbook|실리콘 동결 전 4대 정량 Audit 실행 체크시트]]
+- **Report #B4 (선행 과제 셋업 바이블):** [[_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal|6G 모뎀 Cross-Layer 선행 과제 셋업 방법론 · Confluence 원고 · 계획서 & 12대 기능과제]]
+
 ## 연관 개념 및 프로젝트
 - [[Projects/Pre6G-8Rx4Tx-Demo|연계 워크로드: Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 DEMO]]
+- [[concepts/modem-deterministic-memory-and-decoupling|모뎀 결정론적 메모리 계층화(TIM/TCM) 및 Cross-Layer 하드웨어 디커플링]]
+- [[entities/qualcomm-hexagon-mdsp|Qualcomm Hexagon mDSP]]
+- [[entities/riscv-modem-subsystem|RISC-V 모뎀 스칼라·벡터 서브시스템 (MSP/MVP)]]
+- [[references/modem-phy-glossary|모뎀 · PHY · 임베디드 CPU 핵심 약어 사전]]
 - [[concepts/embedded-software|임베디드 소프트웨어 (Embedded SW)]]
 - [[concepts/isr-concurrency-verification|ISR 동시성 검증]]
 - [[concepts/phy-embedded-code-review|PHY 임베디드 AI 코드 리뷰]]

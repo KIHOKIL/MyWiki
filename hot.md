@@ -1,9 +1,12 @@
 ---
 title: Hot Cache
-updated: 2026-12-06
+updated: 2026-12-09
 ---
 
 ## Recent Activity
+- **`wiki-organize` 3단계 올인원 정리 완료 — 모뎀 CPU(`#B1~#B4`) & Pre-6G MIMO(`#A1`) 지식 증류·인덱싱·5대 유지보수 검증 (2026-12-09):**
+  - **신규 지식 그래프 증류 (`concepts/` 2종 + `entities/` 2종):** [[concepts/modem-deterministic-memory-and-decoupling|모뎀 결정론적 메모리 계층화(TIM/TCM) 및 Cross-Layer 하드웨어 디커플링]], [[concepts/pre6g-mimo-8rx-4tx-architecture|Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 시스템 아키텍처]], [[entities/qualcomm-hexagon-mdsp|Qualcomm Hexagon mDSP]], [[entities/riscv-modem-subsystem|RISC-V 모뎀 스칼라·벡터 서브시스템(MSP/MVP)]] 생성 및 [[Projects/Modem-CPU-Optimization]], [[Projects/Pre6G-8Rx4Tx-Demo]], [[Projects/Report-Hub]] 상호 연결 완료.
+  - **소스 인덱스 & 매니페스트 동기화:** `_sources/` 총 116개 소스 파일(Study 68, News 27, Projects 14, Books 4, Clippings 3) 인덱싱, 중복 초안 `_raw/_archived/` 아카이빙, `.manifest.json` 및 `index.md` 갱신 완료.
 - **Report #B4 발행 — 6G 모뎀 Cross-Layer 선행 과제 셋업 바이블 (Confluence 마스터 원고 + 팀장·개발실장님 제출용 계획서 & 12대 기능과제, 2026-12-09):**
   - `5:3 코어 고착(FR2 8DL+4UL 고정, Load-Balancing 불가) & 75:25 L3 비대칭 기아 구조` 단일 근본 원인 진단을 바탕으로 ① 타 Layer 미합의 상태의 선행 과제 셋업 5원칙 & 30분 인터뷰 질문지, ② Confluence 복붙용 상세 과제 페이지 원고, ③ 팀장·개발실장님 제출용 선행 과제 계획서 본문 및 12대 개별 기능과제(`F-01~F-12`, P0 7건 + P1 5건)를 `_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md` 및 원클릭 복사가 지원되는 `KIHOKIL/Report/tech-research/modem-cpu-opt/prestudy-setup-guide.html`(**Report #B4**, `5 Reports`)로 발행 완료.
 - **Report #B3 전면 공개 및 웹 발행 — 8×Cortex-A55 (`PHY 5+3 · DSU L3 Partitioning`) 진단 · `MSP/MVP` 전환 전략 · 4대 정량 Audit & TF 로드맵 (2026-12-09):**

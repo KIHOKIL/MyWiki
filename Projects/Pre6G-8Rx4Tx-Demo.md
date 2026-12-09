@@ -11,7 +11,7 @@ sources:
   - _sources/Study/Pre-6G-MIMO/README.md
   - _sources/Projects/Pre6G-8Rx4Tx-Demo/00_Project_Roadmap_and_Checklist.md
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-09
 summary: "FR1(Sub-6GHz) 및 FR3(7~24GHz Upper Mid-Band) 양 대역을 지원하는 Pre-6G 8Rx Downlink Rank 8(2-CW) 및 4Tx Uplink Rank 4 피처 개발·검증·DEMO 프로젝트 허브."
 ---
 
@@ -35,8 +35,15 @@ summary: "FR1(Sub-6GHz) 및 FR3(7~24GHz Upper Mid-Band) 양 대역을 지원하�
 
 ---
 
+## 3. 발행 완료된 스터디 및 마스터 리포트 (`Report #A1`)
+- **Report #A1 (최종 통합 마스터 리포트):** [[_sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report|Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 (FR1+FR3) 최종 통합 리포트 (100/100)]]
+- **세부 Step 문서:** [[_sources/Study/Pre-6G-MIMO/01_Standards-and-Spectrum/01_Step1_Step2_FR1_FR3_and_3GPP_Release_Features|Step 1&2 FR1/FR3 및 3GPP Feature List]] · [[_sources/Study/Pre-6G-MIMO/02_DL-8Rx-Rank8/01_Step3_DL_8Rx_Rank8_Pipeline_and_Considerations|Step 3 DL 8Rx Rank 8]] · [[_sources/Study/Pre-6G-MIMO/03_UL-4Tx-Rank4/01_Step4_UL_4Tx_Rank4_Pipeline_and_Considerations|Step 4 UL 4Tx Rank 4 & t4r8]] · [[_sources/Study/Pre-6G-MIMO/01_Standards-and-Spectrum/02_Cross_Layer_Considerations_RnR_and_Methodology|Cross-Layer 7계층 R&R & 5대 방법론]]
+
 ## 연관 개념 및 프로젝트
 - [[Projects/Modem-CPU-Optimization|연계 프로젝트: 모뎀 전체 SW/CPU 시스템 분석 · 벤치마킹 · 최적화]]
+- [[concepts/pre6g-mimo-8rx-4tx-architecture|Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 시스템 아키텍처]]
+- [[concepts/modem-deterministic-memory-and-decoupling|모뎀 결정론적 메모리 계층화(TIM/TCM) 및 Cross-Layer 하드웨어 디커플링]]
+- [[references/modem-phy-glossary|모뎀 · PHY · 임베디드 CPU 핵심 약어 사전]]
 - [[Projects/HW Change List E2E/HW Change List E2E|HW Change List E2E]]
 - [[concepts/spec-driven-development|스펙 주도 개발 (SDD)]]
 - [[concepts/clang-codegraph|Clang 코드그래프]]

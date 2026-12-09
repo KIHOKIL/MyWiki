@@ -45,8 +45,8 @@ _sources/Study/Pre-6G-MIMO/
    - 4-Port SRS 및 `t4r8` TDD 채널 가역성(Reciprocity) ➔ 4Tx Codebook(TPMI) vs Non-Codebook ➔ Full-Power UL Transmission Mode 1/2 ➔ `N2` PUSCH 준비 타임라인.
 5. **Step 5 — RF 프론트엔드 · 안테나 · 발열 제약 (`04_RF-Antenna-Thermal/`):**
    - 단말 폼팩터 내 8Rx 상관 행렬(Correlation) 한계, 4개 PA 동시 구동 시 전력 클래스(PC2/PC1.5)·위상 보정(Calibration)·장시간 시연 시 열화(Thermal Throttling) 대응.
-6. **Step 6 — Pre-6G DEMO 시나리오 및 웹 리포트 컴파일 (`05_Demo-Testbed-KPI/`):**
-   - Cabled ➔ Chamber OTA 단계별 검증 시나리오 정리 및 [[Projects/Report-Hub|KIHOKIL/Report]] `tech-research/pre6g-mimo/` 웹 리포트 발행.
+6. **Step 6 — Pre-6G DEMO 시나리오 및 웹 리포트 컴파일 (`05_Demo-Testbed-KPI/`):** ✅ 완료 (`20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md`)
+   - Cabled ➔ Chamber OTA 5단계 검증 시나리오 정리 및 [[Projects/Report-Hub|KIHOKIL/Report]] `tech-research/pre6g-mimo/index.html` (`Report #A1`, 100/100 Verified) 웹 리포트 발행 완료.
 
 ---
 

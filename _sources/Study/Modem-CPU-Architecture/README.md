@@ -52,8 +52,12 @@ _sources/Study/Modem-CPU-Architecture/
    - **Horizon 1 (현행 SW):** TCM 섹션 재배치, 캐시 라인 구조체 정렬(SoA), 컴파일러(ARM Clang LTO/PGO), ISR 배칭 및 Lock-free IPC, L2 Zero-Copy 경로 최적화.
    - **Horizon 2 (차기 칩 HW-SW Co-design):** 심볼 단위 SW 개입을 없애는 **자율형 HW Command Sequencer**, L2 헤더/집성 가속기, TCM/Cache 리사이징.
    - **Horizon 3 (차세대 아키텍처):** 64-bit 전환, CPU + Vector DSP + Micro-NPU 이기종 통합 스케줄링.
-6. **Step 6 — 공개용 아키텍처 비교 웹 리포트 발행:**
-   - 사내 수치를 제외한 일반화 아키텍처 백서를 [[Projects/Report-Hub|KIHOKIL/Report]] `tech-research/modem-cpu-opt/`에 인터랙티브 리포트로 발행.
+6. **Step 6 — 공개용 아키텍처 비교 및 선행 과제 셋업 웹 리포트 발행:** ✅ 완료 (`Report #B1 ~ #B4`)
+   - **Report #B1:** `04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md`
+   - **Report #B2:** `01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research.md`
+   - **Report #B3:** `05_Optimization-Methodology/20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap.md` & `20261209_8xA55_4_Quantitative_Audits_Playbook.md`
+   - **Report #B4:** `05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md`
+   - [[Projects/Report-Hub|KIHOKIL/Report]] `tech-research/modem-cpu-opt/`에 Light Editorial 인터랙티브 웹 리포트 4종 발행 완료.
 
 ---
 
