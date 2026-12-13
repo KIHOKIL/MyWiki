@@ -147,8 +147,10 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC·Cross-Layer(L
 | **IRAT HO** | Inter-RAT Handover | `4G · 5G · 6G · NTN` 등 서로 다른 무선 접속 기술(시간축·프레임 구조 상이) 간 끊김 없이 연결을 전환하는 핸드오버 시나리오 | Multi-RAT L1/L3 |
 | **RAT-Agnostic HAL** | Radio Access Technology Agnostic Hardware Abstraction Layer | 4G/5G/6G/NTN 공통 하드웨어 제어 인터페이스를 추상화해 사일로별 코드 복제(DRAM 고갈)와 하위 레지스터 종속성을 제거하는 계층 | Multi-RAT SW Reuse |
 | **ARB** | Architecture Review Board | 분리된 조직(`L1·L2·L3·RF·PHY·Framework`) 사이의 책임 공백(Gray 영역) 경계 계약과 HW-SW 분할을 최종 의결하는 상위 아키텍처 위원회 | 엔지니어링 거버넌스 |
+| **NoC** | Network-on-Chip | SoC 내부의 CPU, DSP, 가속기, 메모리 간 데이터를 라우터 기반 패킷 통신으로 고속 중재하는 온칩 네트워크 백본 | SoC / Bus Interconnect |
+| **I/O Coherency** | Input/Output Cache Coherency | DMA 또는 베이스밴드 가속기가 CPU 캐시 플러시 없이도 최신 CPU 캐시 데이터를 직접 스누핑하여 읽고 쓰는 구조 | HW-SW Co-design |
+| **QoS** | Quality of Service | NoC 상에서 대역폭 점유율과 전송 지연 시간을 트래픽 클래스별로 차등 보장하여 모뎀 실시간 데드라인을 유지하는 기법 | Bus Architecture |
 
-| **SVE2** | Scalable Vector Extension 2 | 벡터 길이 비종속(VLA) ARMv9 차세대 벡터 확장(A510부터 도입) | ARMv9 |
 ---
 
 ## 🔗 연관 문서
