@@ -1,9 +1,11 @@
 ---
 title: Hot Cache
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 ## Recent Activity
+- **Report #B4 고도화 — Multi-RAT(`4G+5G+6G+NTN` Locality·IRAT HO·SW Reuse/DRAM 고갈), 숨은 6대 지뢰 & 6개 그룹 Gray 영역 해소 ARB 거버넌스 통합 (`15대 기능과제 F-01~F-15`, 2026-12-13):**
+  - `_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md`, `KIHOKIL/Report/tech-research/modem-cpu-opt/prestudy-setup-guide.html`, 및 [[concepts/modem-deterministic-memory-and-decoupling]]에 ① Multi-RAT 3대 리스크, ② 숨은 6대 지뢰(통합 Thermal/DVFS Governor, 중앙 HW Arbiter, 단일 Wall-Clock Time-Tag, AI-Native 버퍼 격리, MPU 도메인 장애 격리, 비침습 DMA 로깅), ③ 6개 그룹 분절(Conway's Law) & Gray 영역 돌파 `Cross-Layer ARB` 거버넌스 및 기능과제 `F-13~F-15`를 전면 반영·동기화 완료.
 - **`wiki-organize` 3단계 올인원 정리 완료 — 모뎀 CPU(`#B1~#B4`) & Pre-6G MIMO(`#A1`) 지식 증류·인덱싱·5대 유지보수 검증 (2026-12-09):**
   - **신규 지식 그래프 증류 (`concepts/` 2종 + `entities/` 2종):** [[concepts/modem-deterministic-memory-and-decoupling|모뎀 결정론적 메모리 계층화(TIM/TCM) 및 Cross-Layer 하드웨어 디커플링]], [[concepts/pre6g-mimo-8rx-4tx-architecture|Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 시스템 아키텍처]], [[entities/qualcomm-hexagon-mdsp|Qualcomm Hexagon mDSP]], [[entities/riscv-modem-subsystem|RISC-V 모뎀 스칼라·벡터 서브시스템(MSP/MVP)]] 생성 및 [[Projects/Modem-CPU-Optimization]], [[Projects/Pre6G-8Rx4Tx-Demo]], [[Projects/Report-Hub]] 상호 연결 완료.
   - **소스 인덱스 & 매니페스트 동기화:** `_sources/` 총 116개 소스 파일(Study 68, News 27, Projects 14, Books 4, Clippings 3) 인덱싱, 중복 초안 `_raw/_archived/` 아카이빙, `.manifest.json` 및 `index.md` 갱신 완료.

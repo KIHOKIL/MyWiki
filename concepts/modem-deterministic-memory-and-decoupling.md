@@ -48,7 +48,9 @@ summary: "캐시 전용 범용 멀티코어(예: 5:3 코어 고착 & 75:25 L3 �
 | **PHY ↔ BB HW** | 매 심볼 수천 회 MMIO 레지스터 설정/Read-back 스톨 및 세밀한 ISR | **슬롯 단위 `Command Descriptor` 큐 + 자율형 `Stage Manager`** (`FFT➔CE➔TI➔SD➔Dec` 연속 자율 구동 후 완료 IRQ 1회) |
 | **L1 ↔ PHY** | DFE(`DC/IQ/Decim/Dmixer/DGC`) 및 시나리오 건별 IPC 지연·순서 꼬임 | **원자적(Atomic) 슬롯 디스크립터** 기반 선언형 상태 전이 & `RAT-Agnostic HAL` |
 | **PHY ↔ LMAC ↔ MAC** | `UL Grant` 다단계 IPC 교환 후 Max TP UL MAC 인코딩 지연 | **`UL Grant` 공유 디스크립터 Fast-Path + UL PDU 사전 조립(Pre-build)** + Dual-TB `HW LMAC`/Zero-Copy DMA(`DPMAIF`급) 확장 |
-| **PHY ↔ RF MCU ↔ RFFE** | 8Rx/4Tx(`t4r8`) 전환 시 `PA·SM·FEM·Switch` 직접 제어 지연 | **Time-Triggered 명령 큐 기반 `RF MCU` 자율 시퀀싱 위임** (가드 타임 내 지연 은폐) |
+| **PHY ↔ RF MCU ↔ RFFE** | 8Rx/4Tx(`t4r8`) 전환 시 `PA·SM·FEM·Switch` 직접 제어 지연 | **Time-Triggered 명령 큐 기반 `RF MCU` 자율 시퀀싱 위임** (단일 HW Wall-Clock 동기화) |
+| **Multi-RAT (`4G/5G/6G/NTN`)** | 교차 실행 시 Cache Locality 붕괴, IRAT HO Teardown/Setup 경합, 복제 코드 DRAM 소진 | **`RAT-Agnostic HAL` SW Reuse + Cold Dynamic Overlay + 통합 동적 버퍼 풀 + 중앙 HW Arbiter** |
+| **조직 분절 (Conway's Law)** | `L1·L2·L3·RF·PHY·Framework` 그룹 분리로 경계(Gray 영역) 이슈 핑퐁 및 통합 논의 교착 | **내부 구현 불간섭 + 경계 계약(Contract-First) 선동결 + 월간 `Cross-Layer ARB` & 6개 그룹 DRI** |
 
 ---
 

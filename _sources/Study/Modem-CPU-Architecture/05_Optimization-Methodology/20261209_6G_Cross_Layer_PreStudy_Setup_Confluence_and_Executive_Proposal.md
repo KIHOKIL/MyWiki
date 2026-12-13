@@ -15,11 +15,11 @@ sources:
   - _sources/Study/Pre-6G-MIMO/05_Demo-Testbed-KPI/20261206_Pre6G_8Rx_DL_Rank8_4Tx_UL_Rank4_Consolidated_Report.md
   - _sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM.md
 created: 2026-12-09
-updated: 2026-12-09
-summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는 6G 모뎀 Cross-Layer 선행 과제 셋업 방법론 총정리: (0) 타 Layer 미합의 상태의 과제 셋업 5대 원칙, (1) Confluence 상세 과제 마스터 페이지 원고, (2) 팀장님·개발실장님 제출용 선행 과제 계획서 본문 및 12대 개별 기능과제(Sub-task) 마스터 리스트."
+updated: 2026-12-13
+summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는 6G 모뎀 Cross-Layer 선행 과제 셋업 방법론 총정리: (0) 6개 그룹 분절(Conway's Law) & Gray 영역 해소 거버넌스 + 셋업 6대 원칙, (1) Confluence 상세 과제 마스터 원고(Multi-RAT Locality/IRAT HO/SW Reuse & 숨은 6대 지뢰 포함), (2) 팀장님·개발실장님 제출용 선행 과제 계획서 본문 및 15대 개별 기능과제(F-01~F-15) 리스트."
 ---
 
-# 🧭 Report #B4 — 6G 모뎀 Cross-Layer 선행 과제 셋업 바이블 (Confluence 상세 원고 + 팀장·실장님 제출용 계획서 & 12대 기능과제 리스트)
+# 🧭 Report #B4 — 6G 모뎀 Cross-Layer 선행 과제 셋업 바이블 (Confluence 상세 원고 + 팀장·실장님 제출용 계획서 & 15대 기능과제 리스트)
 
 > **활용 안내 (내일 회사 출근 후 작업 순서):**
 > 1. **Part 0 (셋업 방법론)**으로 전체 논리 뼈대와 타 부서(L1·L2·RF·L3) 설득 프레임을 5분 만에 리마인드합니다.
@@ -53,7 +53,15 @@ summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는
 
 ### 원칙 5. 문서 이원화 — **Confluence(실무 상세 방향 & 협업 보드)** vs **보고서(의사결정 & 기능과제 예산/R&R)**
 - **Confluence 페이지**에는 *"우리가 왜 힘든지, 어떤 기술 방향으로 풀 것인지, 각 Layer와 무엇을 같이 볼 것인지"*를 상세히 적어 실무자들의 공감과 참여를 유도합니다.
-- **팀장/실장님 제출 계획서**에는 *"문제의 경영적 임팩트, 정량 목표(KPI), 단계별 Gate 산출물, 그리고 예산·인력을 배정할 명확한 개별 기능과제 리스트(F-01~F-12)"*를 간결하고 단단하게 제시합니다.
+- **팀장/실장님 제출 계획서**에는 *"문제의 경영적 임팩트, 정량 목표(KPI), 단계별 Gate 산출물, Gray 영역 의결 거버넌스(ARB), 그리고 예산·인력을 배정할 명확한 개별 기능과제 리스트(F-01~F-15)"*를 간결하고 단단하게 제시합니다.
+
+### 원칙 6. 조직 분절(Conway's Law: `L1·L2·L3·RF·PHY·Framework` 6개 그룹 분리) & Gray 영역 돌파 거버넌스
+- **현실 진단:** 6개 그룹이 각자 상용 과제를 수행하므로 통일된 구조가 부재하며, 모든 치명적 버그(`L1-PHY 시그널링`, `PHY-LMAC-MAC UL 타이밍`, `PHY-RF RFFE 지연`, `Multi-RAT DRAM/캐시 경합`)는 그룹 간 **책임 공백(Gray 영역)**에서 발생합니다.
+- **수평 설득 대화법 (방어벽 차단):** *"내부 구조를 통일하자(❌)"*가 아니라 **"각 그룹 내부 설계는 불간섭하되, 서로 억울하게 야근·핑퐁 치게 만드는 Gray 경계선 5곳의 계약서(Interface Contract)와 예산만 같이 정리해 상위 HW/메모리 요구사항으로 올리자(⭕)"**로 접근합니다.
+- **팀장님·개발실장님께 반드시 요청할 3대 거버넌스 안전장치:**
+  1. **실장/팀장 주재 월간 `Cross-Layer ARB (Architecture Review Board)` 공식 의결권:** 수평 그룹 간 합의가 어려운 Gray 영역 R&R과 경계 분쟁을 데이터 기반으로 최종 의결.
+  2. **6개 그룹 대표 아키텍트(DRI) 각 1인 지정 & 공식 공수(20~30%) 배정:** 상용 업무 외 덤이 아닌 공식 선행 과제 멤버·KPI로 등록.
+  3. **「내부 구현 불간섭 · 경계 계약(Contract-First)」 원칙 공식 선언.**
 
 ---
 
@@ -96,6 +104,23 @@ summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는
    - **UL:** MAC ↔ PHY 간 `UL Grant` 정보를 IPC 메시지로 교환 후 **UL MAC 인코딩(PDU 조립)** 수행 ➔ **Max TP 시나리오에서 UL MAC 타이밍 밀림(`N2` 데드라인 위반)이 빈번히 발생**하며, `PHY-LMAC-MAC` 체인 간 Operation Timing 이슈가 상존함.
 4. **[PHY ↔ RF MCU ↔ RFFE 경계] 6G 다중안테나 제어 Latency 폭증 전망:**
    - Pre-6G/6G 전환 시 대역폭 **4배(400MHz)**, 행렬 연산 **8배($8\times8$)**, 1-Slot Rx 버퍼 **`2.71~5.60 MB`**, 스칼라 제어 부하 **3.8배** 증가와 함께, **`8Rx/4Tx`(`t4r8` 스위칭 포함) RFIC 및 RFFE(PA·SM·FEM·Switch) 제어 트랜잭션과 Latency가 대폭 증가**하여 현행 CPU 직접 제어 구조로는 심볼/슬롯 가드 타임 준수가 불가능함.
+5. **[Multi-RAT (`4G + 5G + 6G + NTN`) 동시 동작] Cache Locality 붕괴 · IRAT HO 취약성 · DRAM 메모리 고갈:**
+   - **Cache Locality 저하:** 4개 RAT 코드/상태 테이블이 좁은 25% L3 위에서 교차 실행되면 Measurement Gap·전환 시마다 캐시 전체가 축출(**Cache Thrashing**)되어 극심한 Cold Miss 유발.
+   - **Inter-RAT Handover (`IRAT HO` · `TN↔NTN`) 취약성:** 서로 다른 시간축(`4G 1ms` · `5G 0.5ms` · `6G FR3 0.25/0.125ms` · `NTN 수십~수백ms RTT 및 대형 도플러`) 충돌 및 이전 RAT HW Flush 완료 전 신규 RAT Setup 진입 시 **Race Condition · 레지스터 덮어쓰기 · Call Drop** 발생.
+   - **SW Reuse 부재 시 DRAM 용량 소진:** RAT별 사일로 복제 코드(Copy-Paste) 및 정적 버퍼(`static` HARQ/CSI/L2 풀) 중복 적재 시 **모뎀 할당 DRAM 메모리 한계 초과(Memory Exhaustion)** 직면 ➔ `RAT-Agnostic 공통 코어/HAL`, `Cold 코드 Dynamic Overlay`, `전 RAT 통합 동적 버퍼 풀` 필수.
+
+##### 2.3 현행 얽힌 구조에서 선제 방어해야 할 숨은 6대 아키텍처 지뢰 (Hidden Landmines)
+| # | 잠재 아키텍처 지뢰 | 발생 메커니즘 (`L1·PHY·L2·L3·RF MCU·Framework`) | 6G 선제 방어 설계 방향 |
+| :---: | :--- | :--- | :--- |
+| **1** | **발열·DVFS 제어 각자도생** | 발열 시 PA 백오프·Rank 축소·MIF 클럭 강등이 조율 없이 각자 동작 ➔ MIF 하향으로 UL MAC 밀려 Call Drop | **단일 Power/Thermal Governor** 연동 (클럭 하향 전 슬롯 마진·Rank 선제 조정) |
+| **2** | **공유 HW 자원 중재 충돌** | Multi-RAT 동시 활성 시 제한된 RF 체인·`t4r8` 스위치·가속기(FFT/LDPC/LMAC)를 SW IPC로 중재 시 데드락 | **중앙 HW Resource Arbiter** (슬롯 단위 자원 예약·선점 테이블) |
+| **3** | **`L1`↔`PHY`↔`RF MCU` 시간축 불일치** | DFE(L1)·Tx 필터(PHY)·RFFE(`RF MCU`) 3자 간 절대 시간 기준 불일치 시 1~2 µs 오차로 EVM·ACLR 붕괴 | **단일 HW Wall-Clock 기반 Time-Tagged Command** 통일 |
+| **4** | **6G AI-Native 메모리·지연 침식** | `AI-CSI`/빔 예측 가중치(Weights)가 L3/DRAM을 추가 잠식하고 추론 대기 시간이 `N1`/`N2` 마진 잠식 | **전용 `VTCM`/NPU 로컬 버퍼 격리** 및 메인 HARQ와 비동기 분리 |
+| **5** | **단일 주소 공간 장애 전파** | 비핵심 L3/NTN 파서(ASN.1/NAS) 메모리 오류 1건이 PHY/L1 전체 모뎀 리셋(Crash)으로 전파 | **MPU/MMU 도메인 격리**(`cL4` 패턴) 및 신규 파서 메모리 안전성 강화 |
+| **6** | **로깅 자체의 관측자 효과 (Heisenbug)** | 20Gbps + Multi-RAT 디버깅 로그(DM)가 25% L3와 MIF 대역폭을 잠식해 로그 활성화 시 타이밍 붕괴 | **비침습 HW Trace(`ETM`/`N-Trace`)** 및 전용 DMA 로깅 경로 분리 |
+
+##### 2.4 조직 분절(Conway's Law) 및 Gray 영역 해소 거버넌스
+- `L1 · L2 · L3 · RF · PHY · Framework` 6개 그룹 분절 운영에 따른 **그룹 간 Gray 영역 이슈 핑퐁**을 막기 위해, 각 그룹 내부 구현은 자율에 맡기되 **① 실장/팀장 주재 월간 ARB 최종 의결**, **② 6개 그룹 지정 아키텍트(DRI 각 1인, 공수 20~30%) 합동 워킹그룹**, **③ 데이터 기반 Cross-Layer 경계 계약서(Interface Contract) 선동결** 원칙으로 운영한다.
 
 #### 3. 아키텍처 전환 방향 (To-Be Engineering Direction)
 
@@ -137,7 +162,7 @@ summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는
 
 ---
 
-## 📊 Part 2. [팀장님 · 개발실장님 제출용] 선행 과제 계획서 & 12대 개별 기능과제 리스트
+## 📊 Part 2. [팀장님 · 개발실장님 제출용] 선행 과제 계획서 & 15대 개별 기능과제 리스트
 
 *(아래 내용은 회사 공식 선행 과제 계획서 양식 및 기능과제 등록 시트에 그대로 옮겨 적을 수 있는 경영진/실장님 보고용 원고입니다.)*
 
@@ -155,12 +180,15 @@ summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는
    - **처리량/타이밍 KPI:** Max TP 및 Pre-6G(`8Rx R8 / 4Tx R4`) 기준 **`PHY-LMAC-MAC` UL `N2` 타이밍 마진 30% 이상 확보** 및 `8Rx/4Tx` RFFE 스위칭 제어 지연 가드 타임 100% 충족.
 4. **추진 방식 (리스크 최소화 Stage-Gate):**
    - **1단계(1~3개월, 정량 진단 & 전 계층 스터디)** ➔ **2단계(4~6개월, HW-SW 기능 분할 및 타겟 아키텍처 Gate 확정)** ➔ **3단계(7~12개월, 최우선 병목 PoC 집중 개발 및 차기 칩 스펙 이관)**.
+5. **조직적 제약(Gray 영역) 해소 거버넌스 및 지원 요청사항:**
+   - 현재 `L1·L2·L3·RF·PHY·Framework`가 개별 그룹 단위로 운영됨에 따라 단일 그룹 내부가 아닌 **그룹 간 경계(Gray 영역: `L1-PHY 시그널링`, `PHY-LMAC-MAC 타이밍`, `PHY-RF 제어`, `Multi-RAT DRAM/캐시 공유`)**에서 아키텍처 불일치와 이슈 핑퐁이 집중됨.
+   - 본 과제는 개별 그룹 내부 구현을 침해하지 않으면서도 **① 실장/팀장 주재 월간 `Cross-Layer ARB`를 통한 Gray 영역 최종 의결 체계**, **② 6개 그룹 대표 아키텍트(각 1인, 공식 공수 20~30%) 참여 워킹그룹**, **③ 데이터(PMU/ETM) 기반 경계 계약서(Interface Contract) 선동결** 방식으로 추진하고자 함.
 
 ---
 
-### 2.2 개별 기능과제(세부 단위 과제) 마스터 리스트 (총 12개 항목)
+### 2.2 개별 기능과제(세부 단위 과제) 마스터 리스트 (총 15개 항목: P0 핵심 8건 + P1 확장 7건)
 
-팀장님·개발실장님 보고 시 **전체 큰 과제 아래 각 파트(Framework·PHY·L1·L2·RF·L3)가 분담하거나 단계별로 수행할 세부 기능과제 리스트**입니다. 회사 상황에 맞춰 `P0(필수 핵심 7건)`만 먼저 등록하거나 `전체 12건`을 풀세트로 제출하실 수 있습니다.
+팀장님·개발실장님 보고 시 **전체 큰 과제 아래 각 파트(Framework·PHY·L1·L2·RF·L3)가 분담하거나 단계별로 수행할 세부 기능과제 리스트**입니다. 회사 상황에 맞춰 `P0(필수 핵심 8건)`만 먼저 등록하거나 `전체 15건`을 풀세트로 제출하실 수 있습니다.
 
 | 코드 | 우선순위 | 개별 기능과제명 | 주관 / 협업 Layer | 해결 대상 현안 (Pain Point) | 핵심 연구 · 개발 내용 | 최종 산출물 (Deliverables) |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -176,6 +204,9 @@ summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는
 | **F-10** | **P1** | **`4G+5G+6G+NTN` Multi-RAT 동시 동작 시 L3 캐시 간섭 격리 및 코드 밀집화** | **L3·Framework** | 거대한 L3 코드가 좁은 공유 캐시를 오염시켜 L1/L2 실시간성까지 악화시키는 현상 | • `ARM Clang` LTO/PGO 기반 핫 경로 밀집화, 비실시간 L3 코드 DRAM 격리, 코어/스레드 Affinity 격리 규칙 수립 | • `Multi-RAT 메모리·코어 격리 설계서` |
 | **F-11** | **P1** | **비대칭 하드웨어 인터럽트 격리(`L2VIC`/`CLIC`형) 및 Lock-Free IPC 프레임워크 고도화** | **Framework** / 전 계층 | 비긴급 인터럽트 및 코어 간 스핀락/IPI가 실시간 슬롯 스레드를 선점·지연시키는 문제 | • 비긴급/OAM IRQ 전담 코어 라우팅 및 SPSC Lock-Free 링버퍼 기반 Cross-Layer IPC 표준화 | • `차세대 RTOS IRQ/IPC 프레임워크` |
 | **F-12** | **P1** | **Cross-Layer End-to-End 슬롯 타이밍 예산 표준화 및 CI 기반 `WCET` 회귀 검증 구축** | **전 계층 합동** (Framework 주관) | 계층 간(`L1-PHY`, `PHY-LMAC-MAC`, `PHY-RF`) 암묵적 타이밍 가정 불일치로 통합 단계 뒤늦은 이슈 폭발 | • 심볼/µs 단위 전 계층 공식 Timing Contract 시트 제정 및 빌드별 `WCET`/메모리 초과 자동 탐지 게이트 구축 | • `6G Cross-Layer Timing Contract 표준`<br>• `자동화 WCET 회귀 게이트` |
+| **F-13** | **P0** | **`4G+5G+6G+NTN` Multi-RAT SW Reuse(`RAT-Agnostic HAL`) 및 DRAM 용량 최적화** | **Framework·PHY·L1** / L2·L3 | RAT별 사일로 복제 코드 및 정적 버퍼 중복 적재로 인한 **DRAM 메모리 소진(Exhaustion) 및 Cache Locality 붕괴** | • 공통 신호처리/제어 `RAT-Agnostic HAL` 추상화(SW Reuse)<br>• 비활성 RAT Cold 코드 Dynamic Overlay 및 전 RAT 통합 동적 버퍼 풀(Unified Pool) 설계 | • `Multi-RAT SW Reuse & DRAM 절감 아키텍처`<br>• `통합 동적 메모리 풀 PoC` |
+| **F-14** | **P1** | **Inter-RAT Handover(`IRAT HO`·`TN↔NTN`) 무결성 및 단일 Wall-Clock 동기화·HW 중재 설계** | **L1·PHY·RF·L3** / Framework | 이종 RAT 시간축(1ms~0.125ms, NTN 긴 RTT) 전환 시 Flush/Setup 경합 Call Drop 및 공유 RF/HW 충돌 | • `L1(DFE)-PHY-RF MCU` 단일 HW Wall-Clock 기반 Time-Tagged 명령 동기화<br>• 중앙 **HW Resource Arbiter** 및 원자적 IRAT HO Teardown/Setup 상태 머신 | • `무결성 IRAT HO & HW 중재 규격서`<br>• `3자 Time-Tag 동기화 검증서` |
+| **F-15** | **P1** | **통합 Power/Thermal-DVFS Governor · MPU 장애 격리 · 비침습 DMA 로깅 구조 설계** | **Framework·RF·PHY** / L2·L3 | 발열 시 MIF 강등으로 UL MAC 밀려 Drop 발생하는 악순환, L3 파서 오류 전파 Crash, 로깅 대역폭 간섭 | • 클럭 강등 전 Rank/슬롯 마진 선조정 **통합 Thermal/DVFS Governor**<br>• MPU/MMU 도메인 장애 격리 및 비침습 HW Trace(`ETM`/`N-Trace`) + 전용 DMA 로깅 분리 | • `통합 Thermal-DVFS 제어 정책서`<br>• `도메인 장애 격리 & 비침습 로깅 스펙` |
 
 ---
 

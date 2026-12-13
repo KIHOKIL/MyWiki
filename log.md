@@ -4,6 +4,10 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-13 16:18] ENHANCE: Update Report #B4 & Concept Graph with Multi-RAT Risks, 6 Hidden Landmines & 6-Group Gray-Zone ARB Governance (`F-01~F-15`)
+  - **Report #B4 (`MyWiki` & `KIHOKIL/Report`):** Expanded Confluence Master Page, Setup Methodology (6 Principles), and Executive Proposal with Multi-RAT (`4G+5G+6G+NTN` Cache Locality, `IRAT HO` time-domain race conditions, SW Reuse/DRAM exhaustion), 6 Hidden Architectural Landmines (Thermal-DVFS Governor, HW Resource Arbiter, Unified Wall-Clock Time-Tag, AI-Native memory isolation, MPU fault isolation, non-intrusive DMA logging), Conway's Law Gray-Zone `Cross-Layer ARB` governance, and Functional Tasks `F-13~F-15` (15 tasks total).
+  - **Concept & Index Sync:** Updated [[concepts/modem-deterministic-memory-and-decoupling]], `_sources/Study/_index.md`, `hot.md`, and verified link integrity + EDD suite.
+
 - [2026-12-09 23:42] ORGANIZE: Execute Full 3-Step `wiki-organize` Pipeline across Modem CPU (`#B1~#B4`) & Pre-6G MIMO (`#A1`)
   - **Step 1 (`wiki-ingest`):** Distilled [[concepts/modem-deterministic-memory-and-decoupling]], [[concepts/pre6g-mimo-8rx-4tx-architecture]], [[entities/qualcomm-hexagon-mdsp]], and [[entities/riscv-modem-subsystem]]; updated [[Projects/Modem-CPU-Optimization]], [[Projects/Pre6G-8Rx4Tx-Demo]], [[Projects/Report-Hub]], and `.manifest.json`.
   - **Step 2 (`generate-index`):** Archived duplicate untracked RISC-V draft to `_raw/_archived/` and synchronized `_sources/_index.md` & 6 subfolder indexes (116 source files total: Study 68, News 27, Projects 14, Books 4, Clippings 3).
