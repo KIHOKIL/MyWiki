@@ -635,5 +635,13 @@
       "references/modem-phy-glossary.md"
     ],
     "summary": "SCU (Snoop Control Unit) & NoC (Network-on-Chip) modem architecture deep dive"
+  },
+  "_sources/Study/Modem-CPU-Architecture/03_FullStack-SW-and-RTOS/20261213_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-.md": {
+    "ingested": "2026-12-13",
+    "pages": [
+      "Projects/Modem-CPU-Optimization.md",
+      "references/modem-phy-glossary.md"
+    ],
+    "summary": "TIM/TCM PHY code sizing, DCI-to-UL Zero-IPC Slot Timeline Board, and UCI-on-PUSCH MSP/HW 4-stage split"
   }
 }

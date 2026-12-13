@@ -152,6 +152,13 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC·Cross-Layer(L
 | **QoS** | Quality of Service | NoC 상에서 대역폭 점유율과 전송 지연 시간을 트래픽 클래스별로 차등 보장하여 모뎀 실시간 데드라인을 유지하는 기법 | Bus Architecture |
 
 | **SVE2** | Scalable Vector Extension 2 | 벡터 길이 비종속(VLA) ARMv9 차세대 벡터 확장(A510부터 도입) | ARMv9 |
+| **UCI** | Uplink Control Information | 단말이 기지국으로 보내는 상향링크 제어 정보(HARQ-ACK, SR, CSI Part 1/2). PUCCH 또는 PUSCH에 다중화(UCI-on-PUSCH)되어 전송됨. | 3GPP PHY / UL |
+| **K0/K1/K2** | 3GPP NR Slot Timing Offsets (DCI->PDSCH, PDSCH->HARQ, DCI->PUSCH) | NR 슬롯 타이밍 예산 파라미터. K0는 DCI->PDSCH, K1은 PDSCH->HARQ-ACK, K2는 DCI->PUSCH 전송까지의 슬롯 간격을 정의. | 3GPP PHY / Timing |
+| **Demand Paging** | On-Demand Code/Data Paging | 전체 펌웨어가 TCM보다 클 때 Cold 코드/데이터를 DDR에 두고 실행 시점에만 동적으로 TCM/캐시에 적재하는 RTOS(QuRT 등) 메모리 기법. | RTOS / Memory |
+| **Overlay** | Dynamic Memory Overlay | 상호 배타적인 RAT/모드별 코드(예: LTE vs NR vs Idle)를 동일한 소용량 TCM 영역에 시분할로 교체 적재해 SRAM 면적을 절감하는 기법. | Embedded Memory |
+| **Late-Binding** | Late-Binding Hardware/Data Injection | UCI-on-PUSCH 등에서 MAC TB/LDPC를 크기 정보만으로 병렬 선행하고, 늦게 확정되는 HARQ-ACK/CSI 값만 전송 직전 HW 버퍼에 직결하는 파이프라인 기법. | PHY HW-SW Co-Design |
+| **Puncturing** | Bit/RE Puncturing (TS 38.212) | O_ACK <= 2bit 등 소량 UCI를 PUSCH에 실을 때 UL-SCH Rate-Matching을 다시 하지 않고 이미 매핑된 RE 위에 덮어써 지연을 줄이는 기법. | 3GPP PHY / Coding |
+| **RVC** | RISC-V Compressed Instruction Set Extension | 16-bit 압축 명령어를 도입하는 RISC-V 확장. Zcb/Zcmp/Zcmt와 결합해 AArch64 대비 코드 크기를 25~35% 줄여 소용량 TIM 수용력을 극대화. | RISC-V / ISA |
 ---
 
 ## 🔗 연관 문서

@@ -4,6 +4,11 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-13 23:52] STUDY + ORGANIZE: Publish Tech Study Archive #3 (`TIM/TCM PHY Sizing · DCI-to-UL Zero-IPC & UCI-on-PUSCH MSP/HW Split`) & Run `wiki-organize`
+  - **Step 1 (`wiki-ingest`):** Generated `KIHOKIL/Report/tech-research/studies/2026-12-13_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-/` (`index.html`, `notes.md`, `data.json`), mirrored to `MyWiki/_sources/Study/Modem-CPU-Architecture/03_FullStack-SW-and-RTOS/20261213_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-.md`, linked in [[Projects/Modem-CPU-Optimization]], and registered in `.manifest.json` (57 entries).
+  - **Step 2 (`Glossary & Index Sync`):** Expanded `references/modem-phy-glossary.md` by 7 terms (`UCI`, `K0/K1/K2`, `Demand Paging`, `Overlay`, `Late-Binding`, `Puncturing`, `RVC`) → synced `glossary.json`/`glossary_data.js`, and rebuilt `_sources/` indexes (121 files: Study 73).
+  - **Step 3 (`wiki-lint & Maintenance Loop`):** Verified `test_tech_study_edd.py` (5/5 PASS) and `run_maintenance_loop.py` (5/5 ALL GREEN), then pushed `Report` & `MyWiki` to GitHub.
+
 - [2026-12-13 23:42] ORGANIZE: Execute Full 3-Step `wiki-organize` Pipeline (Manifest Sync · Cross-Link · Index · 5/5 Maintenance Loop)
   - **Step 1 (`wiki-ingest`):** Verified `_raw/` (0 pending drafts), registered 2 new TechStudy archive notes (`20261213_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa.md`, `20261213_scu-and-noc-modem-architecture.md`) in `.manifest.json` (56 entries total), and linked them in [[Projects/Modem-CPU-Optimization]].
   - **Step 2 (`generate-index`):** Rebuilt all 6 `_sources/` subfolder indexes and master `_sources/_index.md` (120 source files: Study 72, News 27, Projects 14, Books 4, Clippings 3).

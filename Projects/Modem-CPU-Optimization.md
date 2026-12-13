@@ -46,6 +46,7 @@ summary: "L1(PHY 제어)·L2(데이터 플레인)·L3(프로토콜)·RTOS 전체
 - **Tech Study 누적 아카이브 (`IssueOps` 미러링):**
   - [[_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261213_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa|ARM A55~C1-Nano/R82 · MTE · Custom vs ARM 판단 & 핵심 6대 Q&A]]
   - [[_sources/Study/Modem-CPU-Architecture/02_Memory-Bus-and-DMA/20261213_scu-and-noc-modem-architecture|SCU & NoC Modem Architecture 스터디 노트]]
+  - [[_sources/Study/Modem-CPU-Architecture/03_FullStack-SW-and-RTOS/20261213_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-|소용량 TIM/TCM PHY 이관 · DCI-to-UL Zero-IPC & UCI-on-PUSCH MSP/HW 4단 분할]]
 
 ## 연관 개념 및 프로젝트
 - [[synthesis/6g-cross-layer-modem-architecture-strategy|6G Cross-Layer 모뎀 아키텍처 전환 종합 합성 (Synthesis)]]

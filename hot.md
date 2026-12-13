@@ -4,6 +4,8 @@ updated: 2026-12-13
 ---
 
 ## Recent Activity
+- **Tech Study 누적 아카이브 3호 노트 발행 & 용어 사전 113종 확장 (`TIM/TCM PHY 이관 · DCI-to-UL Zero-IPC & UCI-on-PUSCH MSP/HW 4단 분할`, 2026-12-13):**
+  - `_sources/Study/Modem-CPU-Architecture/03_FullStack-SW-and-RTOS/20261213_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-.md` 및 `KIHOKIL/Report/tech-research/studies/2026-12-13_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-/index.html` 발행 + [[references/modem-phy-glossary]] 7종(`UCI`, `K0/K1/K2`, `Demand Paging`, `Overlay`, `Late-Binding`, `Puncturing`, `RVC`) 추가·동기화 완료.
 - **2027년 공식 선행 과제 제안서 확정 — `A안 타이틀(1+4 과제, 과제 1 '1CC' 제거)` · `41명 + 기술 TL(간사)`[직속 3 · Power KPI 3 · 5개 그룹 35, 180.4~188.6 PM] & Phase 1("첫 단추", 12주) 6대 Evaluation Tool · 6단계 실행 가이드 반영 (2026-12-13):**
   - `_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md` (Part 3 · Section 3.5), `synthesis/6g-cross-layer-modem-architecture-strategy.md`, 및 `KIHOKIL/Report/tech-research/modem-cpu-opt/prestudy-setup-guide.html` · `tech-research/index.html` · `Report/README.md`에 **대표 과제명(「6G 대비 차세대 모뎀 Full-Stack 아키텍처 혁신 선행 연구」)**, **A안 5대 과제 타이틀(`과제 0~4`, 과제 1 `1CC` 제거)**, **기술 TL(간사) · 직속(3명) · Power KPI(3명) 합류 41명 PM 표(180.4~188.6 PM)**, 및 **Phase 1(12주) 6대 Evaluation Tool · Step 1~6 실행 순서**를 익명화·동기화 완료.
 - **Tech Study 누적 아카이브 1호 노트 발행 & CPU/HW 핵심 용어 103종 확장 (`ARM A55~C1-Nano/R82 + Custom vs ARM + 6대 Q&A`, 2026-12-13):**
