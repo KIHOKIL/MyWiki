@@ -7,3 +7,4 @@
 - **[2026-12-06] 오픽 패션 돌발주제 완벽 대비! AL 실전 공략** — [마크다운 노트](20261206/오픽_fashion-al-jihye.md) · [🎙️ 쉐도잉 웹앱](https://kihokil.github.io/Report/study/opic/lessons/2026-12-06_fashion-al-jihye/)
 - **[2026-12-06] 오픽 돌발 주제 '기술(Technology)' 완벽 대비! IH/AL 실전 공략** — [마크다운 노트](20261206/오픽_technology-al-jihye.md) · [🎙️ 쉐도잉 웹앱](https://kihokil.github.io/Report/study/opic/lessons/2026-12-06_technology-al-jihye/)
 - **[2026-12-12] 오픽 '커뮤니티&돌발주제' 완벽 대비! IH/AL 실전 공략** — [마크다운 노트](20261212/오픽_community-al-lim-jihye.md) · [🎙️ 쉐도잉 웹앱](https://kihokil.github.io/Report/study/opic/lessons/2026-12-12_community-al-lim-jihye/)
+- **[2026-12-13] 오픽 돌발·경험 문제 완벽 대비! 특별한 일화가 없을 때 IH/AL 답변 전략** — [마크다운 노트](20261213/오픽_coffee-transit-health-experience-jihye.md) · [🎙️ 쉐도잉 웹앱](https://kihokil.github.io/Report/study/opic/lessons/2026-12-13_coffee-transit-health-experience-jihye/)
