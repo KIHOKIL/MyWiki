@@ -4,6 +4,11 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-13 23:20] ORGANIZE: Upgrade 2027 Proposal to `1 Common (과제 0) + 4 Sub-Projects` & Add Phase 1 ("첫 단추", 12-Week) Evaluation Tooling & 6-Step Execution Guide
+  - **Step 1 (`wiki-ingest` & Synthesis):** Upgraded Report #B4 Markdown (`20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md` Part 3 & Section 3.5) and [[synthesis/6g-cross-layer-modem-architecture-strategy]] with `[과제 0 · 공통]` (Full-Stack A55 diagnosis · Evaluation/ROI · Interface Contract integration within existing 35 engineers) and Phase 1 ("첫 단추", 2027.01~03) 6-category Evaluation Tool Stack + Step 1~6 execution sequence.
+  - **Step 2 (`generate-index` & Report Sync):** Updated `KIHOKIL/Report/tech-research/modem-cpu-opt/prestudy-setup-guide.html`, `tech-research/index.html`, `Report/README.md`, and regenerated `_sources/` indexes.
+  - **Step 3 (`wiki-lint & Verification`):** Ran `run_maintenance_loop.py` (5/5 ALL GREEN) and `test_tech_study_edd.py` (5/5 PASS), then synced both `KIHOKIL/Report` and `KIHOKIL/MyWiki` to GitHub.
+
 - [2026-12-13 23:12] FEAT: Finalize 2027 Official Pre-Study Proposal (4 Sub-Projects, 35-Person Jan–Nov PM Plan, 6-Axis Evaluation/ROI & Business Impact) across MyWiki & Report
   - Added Part 3 (`2027 Official Proposal`) to Report #B4 Markdown (`20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md`) and added default Tab `🏆 2027 공식 과제 제안서` with 1-click copy to `KIHOKIL/Report/tech-research/modem-cpu-opt/prestudy-setup-guide.html`.
   - Synced `synthesis/6g-cross-layer-modem-architecture-strategy.md`, `Report/tech-research/index.html`, `Report/README.md`, `hot.md`, and `_sources/_index.md`.

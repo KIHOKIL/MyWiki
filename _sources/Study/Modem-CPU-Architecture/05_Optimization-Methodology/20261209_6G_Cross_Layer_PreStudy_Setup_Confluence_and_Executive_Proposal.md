@@ -216,19 +216,21 @@ summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는
 
 ---
 
-## 🏆 Part 3. [2027년 1~11월 공식 과제 제안서 완성본] 4대 하위 기능과제 · 35명 PM 구성 · Evaluation/ROI · 개선 및 사업화 효과
+## 🏆 Part 3. [2027년 1~11월 공식 과제 제안서 완성본] 1 공통 과제 + 4대 하위 기능과제 · 35명 PM 구성 · Phase 1 첫 단추 실행 가이드
 
-### 3.1 대표 과제명 및 4대 하위 기능과제 구성
+### 3.1 대표 과제명 및 `1 공통 과제(과제 0) + 4대 하위 기능과제(과제 1~4)` 포트폴리오
 - **대표 과제명:** **「Pre-6G/6G 대응 차세대 모뎀 서브시스템(`MSP/MVP`) · HW 오프로딩 및 Cross-Layer Zero-Wait 아키텍처 선행 연구」**
+- **포트폴리오 구조:** **`[공통 과제 (과제 0)]`**가 전 계층 아키텍처 진단 · 후보안 Evaluation/ROI · Interface Contract 통합을 총괄하는 우산(Umbrella) 역할을 수행하고, 그 아래 **`과제 1 ~ 4`**가 각 핵심 병목의 PoC 및 정량 검증을 실행하는 **1+4 통합 포트폴리오**로 운영한다. (※ `과제 0`은 기존 35명 내 각 그룹 대표 아키텍트 1~2인이 10~15% 겸임 배분 — **추가 인원 증원 불필요**)
 
 | 코드 | 하위 기능과제명 | 주관 / 협업 | 핵심 연구 내용 및 산출물 (Deliverables) |
 | :---: | :--- | :--- | :--- |
+| **과제 0 (공통)** | **[공통] 차세대 모뎀 Full-Stack(L1·L2·L3·RF·PHY) 아키텍처 진단 · 후보 구조 Evaluation 및 ROI 정량 검증** | **전 계층 합동**<br>(Framework·PHY 공동 간사 + L1·L2·RF DRI) | • 현행 `8×A55` 전 계층 통합 구조 장단점 정량 진단(4대 Audit) · 후보 구조(`Option 0/1/2`) 6대 지표 Evaluation & ROI 검증 · `과제 1~4` Interface Contract 통합 & 월간 `Cross-Layer ARB` 운영<br>• **산출물:** `현행 8×A55 전 계층 정량 진단서`, `Cross-Layer Interface Contract v1.0`, **`차세대 모뎀 아키텍처 최종 Evaluation·ROI 의사결정서(ARB 의결)`** |
 | **과제 1** | **차세대 PHY 서브시스템(`MSP/MVP`) 도입을 위한 `1CC MSP` 포팅 · HW-SW Co-design 및 `PPA` 정량 평가** | **PHY** / Framework · SoC | • `1CC` PHY 핵심 경로의 `MSP` 포팅 및 `TIM/TCM` 배치, HW-SW Co-design<br>• **산출물:** `1CC MSP 포팅 프로토타입(VP/FPGA)`, `HW-SW Co-design 스펙서`, **`8×A55 vs MSP/MVP PPA·ROI 최종 평가서`** |
 | **과제 2** | **MAC Layer Data Plane `DRAM Access` 부하 저감을 위한 Encoding · Scheduler `HW Offloading` 확대 연구** | **L2(MAC)** / PHY · HW | • Max TP / 2-CW / 4Tx 시 MAC DRAM 접근 프로파일링 및 Encoding·Scheduler HW 오프로딩 확장<br>• **산출물:** `MAC DRAM 병목 실측서`, **`MAC Encoding·Scheduler HW Offload HRS`**, `UL N2 마진 개선 시뮬레이션` |
 | **과제 3** | **RF 전용 `MCU` 기반 RFFE 독립 제어 확대 및 Dynamic 시나리오 저지연 직렬 인터페이스(`RFIC-BB-RFFE`) 운영 연구** | **RF** / PHY · L1 | • `RF-PHY-L1` IPC 및 `RFIC-BB-RFFE` Serial I/F(MIPI 등) 대기 지연 개선, `RF MCU` RFFE 독립 처리 확대<br>• **산출물:** `RF-PHY-L1 제어 지연 분석서`, **`RF MCU RFFE 독립 제어 PoC`**, `Dynamic 8Rx/4Tx 타이밍 검증서` |
 | **과제 4** | **L1·PHY·RF `Rx/Tx Path On/Off` 통합 제어를 위한 `HW Sequencer` 기반 `Zero-Wait` · 저전력 프레임워크 연구** | **Framework** / L1 · PHY · RF | • `Rx/Tx Path On/Off` 다계층 IPC 통신을 **`HW Sequencer` 통합 프레임워크**로 전환해 `Zero-Wait` & 저전력 달성<br>• **산출물:** `Path On/Off 통합 시퀀스 규격`, **`Zero-Wait HW Sequencer 프레임워크 PoC`**, `전환 지연·전력 절감 리포트` |
 
-### 3.2 현행 `8×A55` 장단점 · 차세대 후보 3안 및 6대 Evaluation & ROI 프레임워크
+### 3.2 현행 `8×A55` 장단점 · 차세대 후보 3안 및 6대 Evaluation & ROI 프레임워크 (`과제 0` 주관)
 - **현행 `8×A55` 전 계층 수용 구조 장단점:** [장점] 단일 Armv8.2-A ISA·표준 툴체인·초기 TCO 최소 / [단점] `TIM/TCM` 부재로 인한 `5:3 코어 & 75:25 L3` 비대칭 기아, `MIF/DSU` 저클럭 Crash, Max TP UL MAC 밀림, `HW MTE` 미지원, Multi-RAT Locality·DRAM 고갈, 6G `8Rx/4Tx` 확장 불가.
 - **정량 Evaluation 대상 3안 + 공통 HW 오프로드:**
   - `Option 0 (Baseline + SW Opt)`: 현행 `8×A55` SW 최적화 기준선
@@ -238,19 +240,42 @@ summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는
 - **6대 정량 Evaluation & ROI 평가 기준:** ① 실시간성 & 6G 수용력(25%: `WCET`·`UL N2`·`8Rx/4Tx`), ② 면적·전력·메모리 효율(20%: `PPA`·L3 75%➔20%↓·DRAM 절감), ③ 개발 비용 & Hidden TCO(20%: SW 재사용률·LLVM/VP/디버거 비용), ④ 품질·보안·디버깅(15%: `MTE`/`MPU` 격리), ⑤ 상용화 일정 적기성(10%), ⑥ Cross-Layer 확장성(10%: Gray 영역 해소).
 
 ### 3.3 2027년 1월 ~ 11월 (11개월) 인력 및 PM(Person-Month) 투입 계획 (`총 35명`)
-- **일정 3단계:** `Phase 1 (1~3월, 3M)`: 정량 진단·스터디·Interface Contract 동결 ➔ `Phase 2 (4~8월, 5M)`: `1CC MSP` 포팅·HW Offload·`RF MCU`·`HW Sequencer` 핵심 구현 ➔ `Phase 3 (9~11월, 3M)`: 통합 Evaluation·`PPA`/ROI 최종 보고·본 과제 HRS/SRS 이관.
+- **일정 3단계:** `Phase 1 (1~3월, 3M)`: **`[과제 0]` 주도 정량 진단·스터디·VP 셋업·Interface Contract 동결(Gate 1)** ➔ `Phase 2 (4~8월, 5M)`: `1CC MSP` 포팅·HW Offload·`RF MCU`·`HW Sequencer` 핵심 구현 ➔ `Phase 3 (9~11월, 3M)`: **`[과제 0]` 통합 Evaluation·`PPA`/ROI 최종 의결**·본 과제 HRS/SRS 이관.
 
-| 참여 그룹 | 인원 | 주요 담당 과제 | Phase 1 (`1~3월`, 3M) | Phase 2 (`4~8월`, 5M) | Phase 3 (`9~11월`, 3M) | **합계 PM (40% 병행)** | *(참고: 100% 전담)* |
+| 참여 그룹 | 인원 | 주요 담당 과제 (`과제 0` 공통 10~15% 겸임 포함) | Phase 1 (`1~3월`, 3M) | Phase 2 (`4~8월`, 5M) | Phase 3 (`9~11월`, 3M) | **합계 PM (40% 병행)** | *(참고: 100% 전담)* |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **PHY** | **11명** | **과제 1 주관** (`1CC MSP`), 과제 3·4 협업 | 13.2 PM | 22.0 PM | 13.2 PM | **48.4 PM** | *(121.0 PM)* |
-| **L1** | **6명** | **과제 4 공동 주관** (`Path On/Off`), 과제 3 협업 | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
-| **L2 (MAC)** | **6명** | **과제 2 주관** (`MAC HW Offloading`) | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
-| **RF** | **6명** | **과제 3 주관** (`RF MCU` RFFE 독립), 과제 4 협업 | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
-| **Framework** | **6명** | **과제 4 주관** (`HW Sequencer`), 과제 1·PMU/VP | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
-| **합계** | **35명** | **4대 기능과제 + 월간 `Cross-Layer ARB`** | **42.0 PM** | **70.0 PM** | **42.0 PM** | **154.0 PM** | *(385.0 PM)* |
+| **PHY** | **11명** | **과제 0 공동 간사** + **과제 1 주관** (`1CC MSP`), 과제 3·4 협업 | 13.2 PM | 22.0 PM | 13.2 PM | **48.4 PM** | *(121.0 PM)* |
+| **L1** | **6명** | **과제 0 DRI** + **과제 4 공동 주관** (`Path On/Off`), 과제 3 협업 | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
+| **L2 (MAC)** | **6명** | **과제 0 DRI** + **과제 2 주관** (`MAC HW Offloading`) | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
+| **RF** | **6명** | **과제 0 DRI** + **과제 3 주관** (`RF MCU` RFFE 독립), 과제 4 협업 | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
+| **Framework** | **6명** | **과제 0 공동 간사** + **과제 4 주관** (`HW Sequencer`), 과제 1·PMU/VP | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
+| **합계** | **35명** | **1 공통 과제(과제 0) + 4대 기능과제 + 월간 `Cross-Layer ARB`** | **42.0 PM** | **70.0 PM** | **42.0 PM** | **154.0 PM** | *(385.0 PM)* |
 
-> *(※ 탄력 투입안: `Phase 1 30%(31.5 PM)` ➔ `Phase 2 50%(87.5 PM)` ➔ `Phase 3 40%(42.0 PM)` = **총 161.0 PM** 적용 가능)*
+> *(※ 탄력 투입안: `Phase 1 30%(31.5 PM)` ➔ `Phase 2 50%(87.5 PM)` ➔ `Phase 3 40%(42.0 PM)` = **총 161.0 PM** / `과제 0`은 Phase 1·3에 집중 투입하고 Phase 2에는 월간 ARB 정합성 점검만 유지)*
 
 ### 3.4 기술적 개선 효과 & 사업화 효과
-- **기술적 개선 효과:** ① `1CC MSP` + `TIM/TCM`으로 PHY의 L3 75% 독점 해소 및 비-PHY 가용 캐시 **3배+ 회복** · MIF/DSU 저클럭 무결성 확보, ② MAC HW 오프로딩으로 Data Plane **DRAM Access 대폭 절감** 및 Max TP UL `N2` 마진 확보, ③ `RF MCU` 독립화 + `HW Sequencer` 통합으로 `Rx/Tx Path On/Off` 및 `RFIC-BB-RFFE` 직렬 지연 **`Zero-Wait` 달성** 및 동적/대기 소비전력 절감.
+- **기술적 개선 효과:** ① `1CC MSP` + `TIM/TCM`으로 PHY의 L3 75% 독점 해소 및 비-PHY 가용 캐시 **3배+ 회복** · MIF/DSU 저클럭 무결성 확보, ② MAC HW 오프로딩으로 Data Plane **DRAM Access 대폭 절감** 및 Max TP UL `N2` 마진 확보, ③ `RF MCU` 독립화 + `HW Sequencer` 통합으로 `Rx/Tx Path On/Off` 및 `RFIC-BB-RFFE` 직렬 지연 **`Zero-Wait` 달성** 및 동적/대기 소비전력 절감, ④ `과제 0` 공통 Evaluation/ROI 검증을 통한 **감(感)이 아닌 데이터 기반 차세대 아키텍처 의사결정 체계** 확립.
 - **사업화 효과:** ① Qualcomm(`X85`)·Apple(`C2`)·MediaTek(`M90`)과 정면 경쟁 가능한 **차기 플래그십 5G-A/Pre-6G 저전력·고안정성 모뎀 아키텍처 확보**, ② DRAM/SRAM 대역폭·실리콘 면적(PPA) 최적화에 따른 **BOM 원가 및 8Rx/4Tx 발열 경쟁력 제고**, ③ 2027년 11월 말 HRS/SRS 조기 동결로 **차기 6G 양산 테이프아웃 일정 단축 및 재작업 리스크 제거**, ④ 5개 그룹 간 Gray 영역(IPC 꼬임·타이밍 분쟁) 해소로 **상용 디버깅 공수 획기적 절감**.
+
+### 3.5 🚀 첫 단추 (Phase 1: 2027.01~03, 12주) 실무 실행 가이드 — 구체적 Evaluation Tool & 단계별 진행 순서
+> **핵심 원칙:** 첫 3개월(Phase 1)은 "누구 의견이 맞나"를 토론하는 시간이 아니라, **동일 3대 워크로드 × 실측 프로파일링 × Cycle-Accurate 시뮬레이터**로 현행 `8×A55`의 병목과 차세대 후보안의 정량 숫자를 확보해 **3월 말 `Gate 1 (Cross-Layer ARB)`에서 흔들리지 않는 합의 기준선**을 만드는 단계다.
+
+#### ① Phase 1 구체적 Evaluation Tool Stack (6대 영역)
+| 영역 | 목적 / 계측 대상 | 구체적 Evaluation Tool | 핵심 추출 지표 (Metrics) |
+| :--- | :--- | :--- | :--- |
+| **1. 현행 `8×A55` 실측 프로파일링** | 실시간 슬롯 실행, 캐시 미스, MMIO 스톨, DSU Snoop 실측 | • **ARM CoreSight `ETM/PTM`** (비침습 트레이스)<br>• **Cortex-A55 `PMU`** (`0x0011` Cycles · `0x0008` Inst · `0x0024` Backend Stall · `0x0019` Bus)<br>• **DSU `PMU`** (`0x002B`/`0x002A` L3 Miss/Refill · Snoop)<br>• **Lauterbach Trace32** / **ARM Development Studio (Streamline)** | • 슬롯별 `WCET` (`Avg`/`P99`/`Max`)<br>• MMIO Read Stall 비율(%)<br>• L3 75:25 분할 시 비-PHY `MPKI`·Snoop 지연 |
+| **2. 메모리·풋프린트 · Multi-RAT 분석** | `TIM/TCM` 필요 용량 산출 및 Multi-RAT 코드/버퍼 중복 파악 | • **Linker `.map` + `readelf -S` / `arm-none-eabi-nm`**<br>• **Clang AST CodeGraph** (호출 그래프·레지스터 접근 맵)<br>• `ARM Clang` `LTO/PGO` 프로파일 | • Hot/Cold 99% CDF 풋프린트(`KB`)<br>• `4G+5G+6G+NTN` 코드·정적 버퍼 중복률(%) |
+| **3. 버스·DRAM·MIF/DVFS 트래픽 분석** | MIF/DSU 저클럭 민감도 및 MAC Data Plane DRAM 병목 실측 | • **SoC Bus / NoC / MIF Performance Monitor**<br>• **AXI Transaction Profiler** + DVFS 클럭 고정 스윕 스크립트 | • MIF/DSU 클럭 단계별 `N1`/`N2` 지연 증가량(`µs`)<br>• MAC Encoding/Scheduler 구간 DDR Read/Write BW(`GB/s`) |
+| **4. 차세대 코어 VP / ISS 평가** | `Option 1(ARM R82/A520)` vs `Option 2(RISC-V MSP/MVP)` 정량 비교 | • **ARM:** `ARM Fast Models` / `Corstone` / `Cortex-R82·A520 Cycle Model`<br>• **RISC-V:** `QEMU`/`Spike`/`Imperas`(기능) + **SiFive/Andes Cycle-Accurate ISS + `N-Trace`** | • `1CC` PHY 핵심 커널 사이클 수(`MCPS`)<br>• `CLIC` vs `GIC` 인터럽트 지연(`cycles`)<br>• `Zcb/Zcmp` vs `Thumb-2` 코드 밀도(%) |
+| **5. HW 오프로드 & `PPA` 정량 평가** | `과제 1~4` HW 오프로딩 효과 및 면적·전력·클럭(`PPA`) 산출 | • **SystemC / TLM-2.0** 트랜잭션 모델링(MAC Offload · `HW Sequencer` · `RF MCU` 큐)<br>• **RTL 합성 추정** (`Synopsys DC` / `Cadence Genus`) & **FPGA 프로토타이핑** | • 실리콘 면적(`mm²`) · 동적/누설 전력(`mW`) · `Fmax(MHz)`<br>• Path On/Off 전환 시간(`µs`) · Serial Wait 절감폭 |
+| **6. 자동화 회귀 & ROI 의사결정** | 정량 데이터 취합, `WCET` 회귀 감시, 후보 3안 최종 채점 | • **Python `WCET` CDF 분석기** & **CI 성능 회귀 게이트**<br>• **6대 지표 가중치 ROI 스코어카드 시트** (Hidden TCO 포함) | • 후보 3안(`Option 0/1/2`) 100점 환산 ROI 점수<br>• Hidden TCO(툴체인·VP·디버거·포팅 공수) 비교 |
+
+#### ② Phase 1 (12주) 단계별 진행 순서 (`Step 1` ➔ `Step 6`)
+| 단계 / 주차 | 주관 | 핵심 실행 내용 | 완료 기준 (Exit Criteria) |
+| :--- | :---: | :--- | :--- |
+| **Step 1**<br>(`W1~W2`, 1월 초~중) | **과제 0**<br>(전 그룹 DRI) | • **킥오프 & 5개 그룹 DRI(각 1~2인) 공식 지정**<br>• **3대 표준 평가 워크로드 동결:** `WL-1`(Idle/DRX 저전력), `WL-2`(상용 5G CA/Max TP + MIF/DSU 저클럭 DVFS), `WL-3`(Pre-6G `8Rx/4Tx` + Multi-RAT 스트레스) | • 3대 표준 워크로드 테스트 시나리오 & 계측 포맷 합의 |
+| **Step 2**<br>(`W2~W4`, 1월 중~말) | **Framework·PHY**<br>(과제 0) | • **Trace32 / ETM / A55·DSU PMU / MIF 계측 하네스 셋업**<br>• 현행 **`8×A55` 4대 정량 Audit 실측** (Hot/Cold 99% CDF, MMIO Stall, L3 75:25 기아, MIF/DSU 클럭 스윕별 Crash 임계점) | • **`현행 8×A55 정량 진단 리포트 v1.0`** 발행 (전 그룹 공유) |
+| **Step 3**<br>(`W4~W6`, 2월 초~중) | **과제 1~4**<br>(각 주관 그룹) | • **4대 기능과제별 병목 구간 정밀 계측:**<br>  - `과제 1`: 1CC PHY Hot 함수·사이클·`TIM` 필요 용량 분해<br>  - `과제 2`: MAC DRAM Read/Write 트래픽 & UL `N2` 구간별 `µs`<br>  - `과제 3`: `RF-PHY-L1` IPC & MIPI Serial Wait `µs` 실측<br>  - `과제 4`: Rx/Tx Path On/Off IPC 횟수·전환 지연·전력 실측 | • 4대 과제별 Baseline 병목 수치표 & 목표 KPI 확정 |
+| **Step 4**<br>(`W6~W8`, 2월 중~말) | **Framework·PHY·SoC**<br>(과제 0·1) | • **차세대 후보 3안(`Option 0/1/2`) VP / ISS & TLM-2.0 평가 환경 구축**<br>• 대표 커널(슬롯 스케줄링·CE/SD 제어·인터럽트) 1차 벤치마크 구동<br>• 컴파일러(`LLVM`)·디버거·VP 라이선스·포팅 공수 등 **Hidden TCO** 데이터 수집 | • ARM vs RISC-V Cycle-Accurate 1차 벤치마크 & Hidden TCO 시트 |
+| **Step 5**<br>(`W9~W10`, 3월 초~중) | **전 그룹 합동**<br>(과제 0) | • **5대 Cross-Layer 경계 계약(`IF-1~IF-5`) 초안 합의** (지연 `µs` · 메모리 `MB` · 제어 횟수 · 전력 `mW` · 디스크립터 규격)<br>• **6대 지표 ROI 1차 채점** 및 `Option 1 vs Option 2` 트레이드오프 정리 | • `Interface Contract v1.0` 초안 & 1차 ROI 스코어카드 |
+| **Step 6**<br>(`W11~W12`, 3월 말) | **Cross-Layer ARB**<br>(실장·팀장·DRI) | • **`Phase 1 Gate Review` 개최:** 현행 `8×A55` 진단 결과 · 후보안 1차 ROI · `Interface Contract v1.0` 공식 의결<br>• **Phase 2 (`4~8월`) 집중 구현 범위(`1CC MSP` 포팅 · MAC HW Offload · `RF MCU` · `HW Sequencer`) 동결 및 착수 승인** | • **ARB Gate 1 공식 승인서** & Phase 2 상세 WBS 확정 |
