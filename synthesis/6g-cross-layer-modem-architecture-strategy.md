@@ -57,9 +57,9 @@ flowchart TD
 - **숨은 6대 지뢰 선제 방어:** ① 통합 **Power/Thermal-DVFS Governor**(MIF 강등 전 Rank 선조정), ② 중앙 **HW Resource Arbiter**(Multi-RAT RF/가속기 선점 테이블), ③ `L1(DFE)-PHY-RF MCU` **단일 Wall-Clock Time-Tag**, ④ **6G AI-Native(`AI-CSI`/Beam)** 전용 버퍼 비동기 격리, ⑤ **MPU/MMU 장애 전파 차단**, ⑥ **비침습 HW Trace(`ETM/N-Trace`) + 전용 DMA 로깅**(Heisenbug 제거).
 - **6개 그룹(`Framework · PHY · L1 · L2 · L3 · RF`) Gray 영역 해소 거버넌스:**
   - [[concepts/psychological-safety-leadership|심리적 안전감과 경계 합의(TASC)]] 원리를 적용해 각 그룹 내부 구현은 불간섭하되, **5대 Gray 경계(`IF-1 ~ IF-5`)의 계약서(Interface Contract)**만 데이터(4대 정량 Audit)로 선동결한다.
-  - 수평 그룹 간 교착을 끝내기 위해 **실장/팀장 주재 월간 `Cross-Layer ARB` 의결권**과 **6개 그룹 대표 아키텍트(DRI 각 1인, 공식 공수 20~30%)**를 선행 과제 필수 전제로 운영하며, **2027년 1~11월(11개월 · 35명[PHY 11·L1 6·L2 6·RF 6·Framework 6] · 154~161 PM)** 일정으로 **`1 공통 과제(과제 0)` + `4대 핵심 하위 기능과제(과제 1~4)`** 포트폴리오를 실행한다:
-    - **`[과제 0 · 공통]`:** 현행 `8×A55` 전 계층 통합 구조 장단점 정량 진단(4대 Audit) · 차세대 후보 3안(`Option 0/1/2`) 6대 지표 Evaluation/ROI 검증 · `IF-1~IF-5` 경계 계약 통합(기존 35명 내 10~15% 겸임 배분).
-    - **`[과제 1~4]`:** `① 1CC MSP 포팅·HW-SW Co-design & PPA 평가`, `② MAC DRAM 저감 Encoding·Scheduler HW Offloading`, `③ RF MCU RFFE 독립 제어 & Dynamic Serial I/F`, `④ L1·PHY·RF Rx/Tx Path On/Off 통합 HW Sequencer Zero-Wait·저전력 프레임워크`.
+  - 수평 그룹 간 교착을 끝내기 위해 **실장/팀장 주재 월간 `Cross-Layer ARB` 의결권**과 **기술 TL(간사) · 직속(PMO·아키텍처 3명) · Power KPI(3명) · 5개 실행 그룹(35명) = 총 41명(180.4~188.6 PM, 2027.01~11)** 체제로 **`1 공통 과제(과제 0)` + `4대 핵심 하위 기능과제(과제 1~4)`** 포트폴리오를 실행한다:
+    - **`[과제 0 · 공통]`:** `[공통]` 차세대 모뎀 Full-Stack 아키텍처 진단 · Evaluation 및 ROI 검증 *(현행 `8×A55` 4대 Audit · Power KPI DVFS/전력 기준선 · Multi-RAT 메모리/SW Reuse · 후보 3안 ROI · `IF-1~IF-5` 통합)*.
+    - **`[과제 1~4]`:** `① MSP 포팅 기반 차세대 PHY(MSP/MVP) HW-SW Co-design 및 PPA 검증`, `② MAC Data Plane DRAM 저감을 위한 Encoding · Scheduler HW 오프로딩 확대`, `③ 전용 RF MCU 기반 RFFE 독립 제어 및 Dynamic 저지연 인터페이스 고도화`, `④ L1·PHY·RF 통합 HW Sequencer 기반 Zero-Wait · 저전력 Path 제어 연구`.
   - **Phase 1 ("첫 단추", 1~3월 12주) 실무 실행:** 6대 Evaluation Tool(`CoreSight ETM/A55·DSU PMU/Trace32`, `Linker .map/Clang CodeGraph`, `Bus·NoC·MIF PMU`, `ARM Fast Models vs RISC-V SiFive/Andes Cycle-Accurate ISS`, `SystemC/TLM-2.0 + RTL PPA`, `Python WCET CDF & ROI 시트`)을 기반으로 **Step 1(3대 표준 워크로드 동결) ➔ Step 2(4대 정량 Audit 실측) ➔ Step 3(과제 1~4 병목 계측) ➔ Step 4(후보 3안 VP/TCO) ➔ Step 5(IF-1~5 초안·1차 ROI) ➔ Step 6(3월 말 ARB Gate 1 의결)** 순으로 착수한다.
 
 ---
