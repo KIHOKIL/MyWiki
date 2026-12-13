@@ -66,6 +66,8 @@
 - [[phy-review.md]] — 원본 문서 자료
 - [[second_brain_report_prompt.md]] — 📝 복합 소스 기반 초보자 맞춤형 해설 보고서 생성 프롬프트
 - [[suno_ai_songwriter_prompt.md]] — 🎵 Suno AI 감성 싱어송라이터: 당신의 이야기를 노래로 만들어드려요
+- [[오픽_coffee-transit-health-experience-jihye.md]] — 오픽 돌발·경험 문제 완벽 대비! 특별한 일화가 없을 때 IH/AL 답변 전략
+- [[오픽_community-al-lim-jihye.md]] — 오픽 '커뮤니티&돌발주제' 완벽 대비! IH/AL 실전 공략
 - [[오픽_fashion-al-jihye.md]] — 오픽 패션 돌발주제 완벽 대비! AL 실전 공략
 - [[오픽_technology-al-jihye.md]] — 오픽 돌발 주제 '기술(Technology)' 완벽 대비! IH/AL 실전 공략
 - [[오픽_건강_돌발주제_클로이.md]] — 오픽 건강 돌발 주제: 표현 & 답변 구조 총정리 (해커스 클로이)
