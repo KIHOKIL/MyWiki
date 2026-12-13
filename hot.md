@@ -4,6 +4,10 @@ updated: 2026-12-13
 ---
 
 ## Recent Activity
+- **전체 조사 종합 합성(`synthesis/6g-cross-layer-modem-architecture-strategy`) · GitHub Pages 허브 업그레이드 · `wiki-organize` 완결 (2026-12-13):**
+  - **종합 합성 문서 생성:** [[synthesis/6g-cross-layer-modem-architecture-strategy|6G Cross-Layer 모뎀 아키텍처 전환 종합 합성]]으로 Track A(`Pre-6G 8Rx/4Tx`) + Track B(`글로벌 4사 벤치마킹 #B1` · `RISC-V #B2` · `8×A55 5:3/75:25 진단 & 4대 Audit #B3` · `Multi-RAT/6대 지뢰/ARB 거버넌스 & 15대 기능과제 #B4`) 전 과정을 단일 인과 사슬로 통합하고, `KIHOKIL/Report/tech-research/index.html` 상단에 **Executive Synthesis 배너**를 추가 배포.
+  - **용어 사전 중복 완전 제거 및 확장:** [[references/modem-phy-glossary]] 내 잔여 중복 행 제거 + 신규 Cross-Layer/Multi-RAT 약어(`DFE`, `LMAC`, `MIF`, `SM/FEM`, `RF MCU`, `IRAT HO`, `RAT-Agnostic HAL`, `Stage Manager`, `MSP/MVP`, `ARB`) 반영 후 `sync_glossary_to_report.py` 동기화 완료.
+  - **원격 OPIc 신규 노트 2건(`2026-12-12`, `2026-12-13`) 포함 총 118개 소스 인덱싱 & 5/5 유지보수 루프 ALL GREEN 확인.**
 - **Report #B4 고도화 — Multi-RAT(`4G+5G+6G+NTN` Locality·IRAT HO·SW Reuse/DRAM 고갈), 숨은 6대 지뢰 & 6개 그룹 Gray 영역 해소 ARB 거버넌스 통합 (`15대 기능과제 F-01~F-15`, 2026-12-13):**
   - `_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md`, `KIHOKIL/Report/tech-research/modem-cpu-opt/prestudy-setup-guide.html`, 및 [[concepts/modem-deterministic-memory-and-decoupling]]에 ① Multi-RAT 3대 리스크, ② 숨은 6대 지뢰(통합 Thermal/DVFS Governor, 중앙 HW Arbiter, 단일 Wall-Clock Time-Tag, AI-Native 버퍼 격리, MPU 도메인 장애 격리, 비침습 DMA 로깅), ③ 6개 그룹 분절(Conway's Law) & Gray 영역 돌파 `Cross-Layer ARB` 거버넌스 및 기능과제 `F-13~F-15`를 전면 반영·동기화 완료.
 - **`wiki-organize` 3단계 올인원 정리 완료 — 모뎀 CPU(`#B1~#B4`) & Pre-6G MIMO(`#A1`) 지식 증류·인덱싱·5대 유지보수 검증 (2026-12-09):**

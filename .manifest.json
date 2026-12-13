@@ -566,11 +566,56 @@
   "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md": {
     "path": "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md",
     "timestamps": {
-      "ingested": "2026-12-09T23:40:00+09:00"
+      "ingested": "2026-12-09T23:40:00+09:00",
+      "updated": "2026-12-13T16:22:00+09:00"
     },
     "pages_produced": [
       "concepts/modem-deterministic-memory-and-decoupling.md",
+      "synthesis/6g-cross-layer-modem-architecture-strategy.md",
       "Projects/Modem-CPU-Optimization.md",
+      "Projects/Report-Hub.md"
+    ]
+  },
+  "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap.md": {
+    "path": "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap.md",
+    "timestamps": {
+      "ingested": "2026-12-13T16:22:00+09:00"
+    },
+    "pages_produced": [
+      "concepts/modem-deterministic-memory-and-decoupling.md",
+      "entities/riscv-modem-subsystem.md",
+      "synthesis/6g-cross-layer-modem-architecture-strategy.md"
+    ]
+  },
+  "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_4_Quantitative_Audits_Playbook.md": {
+    "path": "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_4_Quantitative_Audits_Playbook.md",
+    "timestamps": {
+      "ingested": "2026-12-13T16:22:00+09:00"
+    },
+    "pages_produced": [
+      "concepts/modem-deterministic-memory-and-decoupling.md",
+      "synthesis/6g-cross-layer-modem-architecture-strategy.md"
+    ]
+  },
+  "_sources/Study/Opic/임지혜/20261212/오픽_community-al-lim-jihye.md": {
+    "path": "_sources/Study/Opic/임지혜/20261212/오픽_community-al-lim-jihye.md",
+    "timestamps": {
+      "ingested": "2026-12-13T16:22:00+09:00"
+    },
+    "pages_produced": [
+      "entities/hackers-jihye.md",
+      "concepts/opic-al-shadowing-strategy.md",
+      "Projects/Report-Hub.md"
+    ]
+  },
+  "_sources/Study/Opic/임지혜/20261213/오픽_coffee-transit-health-experience-jihye.md": {
+    "path": "_sources/Study/Opic/임지혜/20261213/오픽_coffee-transit-health-experience-jihye.md",
+    "timestamps": {
+      "ingested": "2026-12-13T16:22:00+09:00"
+    },
+    "pages_produced": [
+      "entities/hackers-jihye.md",
+      "concepts/opic-al-shadowing-strategy.md",
       "Projects/Report-Hub.md"
     ]
   }

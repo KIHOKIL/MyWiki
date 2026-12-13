@@ -13,8 +13,8 @@ sources:
   - _sources/Study/Pre-6G-MIMO/README.md
   - _sources/Study/Modem-CPU-Architecture/README.md
 created: 2026-12-06
-updated: 2026-12-06
-summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC 및 3GPP 5G-Advanced/Pre-6G MIMO(8Rx/4Tx) 연구 전반에서 등장하는 핵심 약어 60+종의 원어와 모뎀/PHY 관점 한 줄 설명을 관리하는 단일 진실 공급원(Single Source of Truth) 용어 사전."
+updated: 2026-12-13
+summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC·Cross-Layer(L1/PHY/LMAC/MAC/RF MCU/L3) 및 3GPP 5G-Advanced/Pre-6G MIMO(8Rx/4Tx)/Multi-RAT 연구 전반에서 등장하는 핵심 약어 80+종의 원어와 모뎀/PHY 관점 한 줄 설명을 관리하는 단일 진실 공급원(Single Source of Truth) 용어 사전."
 ---
 
 # 📖 모뎀 · PHY · 임베디드 CPU 핵심 약어 & 용어 사전
@@ -42,23 +42,13 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC 및 3GPP 5G-Ad
 | **CALU** | Complex Arithmetic Logic Unit | 통신 I/Q 신호의 복소수 덧셈·뺄셈·논리 연산을 1사이클에 처리하는 전용 연산기 | MediaTek Coresonic |
 | **CMAC** | Complex Multiply-Accumulate | 복소수 곱셈-누적 연산기. 채널 추정·필터·FFT·MIMO 행렬 곱셈의 핵심 하드웨어 블록 | MediaTek Coresonic / PHY |
 | **ISA** | Instruction Set Architecture | CPU가 이해하는 기계어 명령어 집합 규격 (예: Armv8-A, Armv8-R, MIPS16e2, Hexagon, RISC-V) | 공통 |
-| **RVV** | RISC-V Vector Extension (v1.0) | 벡터 레지스터 길이에 독립적인(VLA) RISC-V 공식 벡터 연산 확장. OFDM FFT·MIMO 행렬·복소수 MAC 가속의 표준 기반 | RISC-V |
-| **VLEN** | Vector Register Length | RVV 하드웨어 구현에서 단일 벡터 레지스터의 비트 폭(128/256/512-bit 등). 바이너리 재컴파일 없이 성능 확장 가능 | RISC-V RVV |
-| **VCIX** | Vector Coprocessor Interface Extension | SiFive RISC-V 코어가 외부 전용 가속기(FFT/필터/NPU)를 초저지연으로 직접 제어하기 위한 코프로세서 인터페이스 | SiFive / RISC-V |
-| **ACE** | Andes Custom Extension | Andes RISC-V 코어에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 확장 프레임워크 | Andes / RISC-V |
-| **Zcb / Zcmp / Zcmt** | RISC-V Code Size Reduction Extensions (`Zce`) | 16-bit 빈번 연산(`Zcb`), 함수 Push/Pop 블록(`Zcmp`), 점프 테이블(`Zcmt`)로 ARM Thumb-2급 코드 밀도를 달성하는 비준 확장 | RISC-V |
-| **RVV** | RISC-V Vector Extension | 벡터 길이에 독립적인(VLA) RISC-V 공식 표준 벡터 확장(v1.0). 5G FFT·MIMO 행렬 연산에 활용 | RISC-V / PHY |
-| **VLEN** | Vector Register Length | RVV 벡터 레지스터 1개의 비트 폭(128/256/512-bit 등). 동일 바이너리로 하드웨어 병렬도 확장 가능 | RISC-V RVV |
-| **VCIX** | Vector Coprocessor Interface Extension | SiFive RISC-V 코어에서 전용 FFT/필터 HW 가속기를 초저지연으로 제어하는 커스텀 벡터 인터페이스 | SiFive / RISC-V |
-| **ACE** | Andes Custom Extension | Andes RISC-V 코어에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 프레임워크 | Andes / RISC-V |
-| **Zcb** | Basic Code Size Reduction Extension | 12개 빈번한 연산을 16-bit 압축 명령어로 제공하는 RISC-V 확장 (RVA23 포함, 평균 0.5~6% 코드 절감) | RISC-V |
-| **Zcmp** | Push/Pop & Stack Code Size Extension | 함수 진입·복귀(프롤로그/에필로그)의 다중 레지스터 Push/Pop을 단일 명령어로 압축하는 RISC-V 확장 | RISC-V |
-| **Zcmt** | Table Jump Code Size Extension | `switch`/점프 테이블을 16-bit 인덱스(`cm.jt`/`cm.jalt`)로 매핑해 프로토콜 코드 크기를 줄이는 RISC-V 확장 | RISC-V |
-| **RVV** | RISC-V Vector Extension | 5G/Pre-6G FFT·MIMO 행렬 연산을 벡터 길이 비종속(VLA) 방식으로 가속하는 RISC-V 공식 벡터 확장 규격(`RVV 1.0`) | RISC-V |
-| **VLEN** | Vector Register Length | `RVV` 하드웨어 벡터 레지스터의 비트 폭(128~1024-bit). 바이너리 호환성을 깨지 않고 하드웨어 병렬도만 확장 가능 | RISC-V |
-| **VCIX** | Vector Coprocessor Interface Xtension | SiFive RISC-V 코어에서 모뎀 전용 하드웨어 가속기(FFT/LDPC/필터)를 초저지연으로 직결 제어하는 코프로세서 인터페이스 | SiFive / RISC-V |
-| **ACE** | Andes Custom Extension | 표준 RISC-V ISA 위에 3GPP 비트 조작·채널 추정 등 도메인 특화 명령어를 추가하는 Andes 커스텀 확장 프레임워크 | Andes / RISC-V |
-| **Zcb / Zcmp / Zcmt** | RISC-V Code-Size Reduction Extensions | 16-bit 압축 연산(`Zcb`), 다중 레지스터 `push/pop`(`Zcmp`), 점프 테이블(`Zcmt`)로 ARM Thumb-2급 코드 밀도를 구현하는 비준 확장 | RISC-V |
+| **RVV** | RISC-V Vector Extension (`v1.0`) | 벡터 레지스터 길이에 독립적인(VLA) RISC-V 공식 벡터 연산 확장. OFDM FFT·MIMO 행렬·복소수 MAC 가속의 표준 기반 | RISC-V |
+| **VLEN** | Vector Register Length | `RVV` 하드웨어 구현에서 단일 벡터 레지스터의 비트 폭(128~1024-bit). 바이너리 재컴파일 없이 병렬도 확장 가능 | RISC-V RVV |
+| **VCIX** | Vector Coprocessor Interface Extension | SiFive RISC-V 코어가 외부 전용 가속기(FFT/필터/NPU)를 초저지연으로 직결 제어하는 코프로세서 인터페이스 | SiFive / RISC-V |
+| **ACE** | Andes Custom Extension | 표준 RISC-V ISA 위에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 확장 프레임워크 | Andes / RISC-V |
+| **Zcb / Zcmp / Zcmt** | RISC-V Code-Size Reduction Extensions (`Zce`) | 16-bit 빈번 연산(`Zcb`), 다중 레지스터 Push/Pop(`Zcmp`), 점프 테이블(`Zcmt`)로 ARM Thumb-2급 코드 밀도를 구현하는 비준 확장 | RISC-V |
+| **MSP / MVP** | Modem Scalar Processor / Modem Vector Processor | 차세대 모뎀에서 스칼라 실시간 제어(`MSP`)와 모듈형 베이스밴드 벡터 연산(`MVP`)을 분리·스케일링하는 이원화 서브시스템 | 차세대 모뎀 / RISC-V |
+| **Stage Manager** | Autonomous PHY Hardware Chain Sequencer | CPU 개입 없이 하위 가속기 체인(`FFT➔CE➔TI➔SD➔Dec` 및 UL Tx)을 자율 연속 구동하고 완료 인터럽트만 발생시키는 HW 시퀀서 | 모뎀 HW-SW 디커플링 |
 
 ---
 
@@ -80,6 +70,7 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC 및 3GPP 5G-Ad
 | **LLRAM** | Low-Latency RAM | ARM Cortex-R82에서 TCM 외에 외부 저지연 온칩 SRAM에 직접 접근하기 위해 제공하는 전용 포트 | ARM Cortex-R82 |
 | **TIM** | Tightly Integrated Memory | RISC-V 실시간 코어(SiFive 등)에서 ARM의 `ITCM/DTCM`에 해당하는 0-wait 결정론적 온칩 로컬 메모리 | RISC-V |
 | **BEOL** | Back-End of Line | 반도체 공정에서 트랜지스터 위를 다층 금속 배선(예: Apple C1 16-layer Cu/Al)으로 연결하는 배선 층 구조 | 반도체 공정 / Apple C1 |
+| **MIF** | Memory Interface (LPDDR Controller Domain) | 외부 LPDDR DRAM과 SoC 내부 버스를 연결하는 메모리 인터페이스 클럭 도메인. 저전력 DVFS 하향 시 캐시 미스 지연이 급증함 | 모뎀 DVFS / 메모리 |
 
 ---
 
@@ -138,6 +129,13 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC 및 3GPP 5G-Ad
 | **N1 / N2** | PDSCH Decoding Time (`N1`) / PUSCH Prep Time (`N2`) | `N1`: PDSCH 수신 후 HARQ-ACK 송신까지 최소 처리 시간, `N2`: UL Grant 수신 후 PUSCH 송신까지 최소 준비 시간(심볼 단위) | 3GPP TS 38.214 |
 | **PHR** | Power Headroom Report | 단말의 4PA 동시 송신 시 잔여 전력 여유($P_{\text{CMAX}}$ 대비)를 기지국 MAC 스케줄러에 보고하는 제어 요소(MAC CE) | 3GPP L2 MAC |
 | **DPD / CFR** | Digital Pre-Distortion / Crest Factor Reduction | 4PA 동시 고출력 송신 시 PA 비선형성(ACLR/EVM)을 디지털 역보상(`DPD`)하고 PAPR을 억제(`CFR`)하는 송신 신호처리 블록 | RF / Baseband |
+| **DFE** | Digital Front-End | RF 트랜시버 직후단에서 `DC Remover`, `IQ Compensation`, `Decimation`, `Digital Mixer`, `DGC(이득 제어)`를 수행하는 디지털 전단 블록 | L1 / PHY |
+| **LMAC** | Hardware Lower MAC | PHY와 상위 L2 MAC 사이에서 DL 디코딩 TB 전달·헤더 파싱 및 UL MAC 프레임 처리를 하드웨어로 중계·가속하는 블록 | PHY ↔ L2 MAC |
+| **SM / FEM** | Supply Modulator / Front-End Module | PA 전원 전압을 포락선(ET/APT)에 맞춰 동적 조절하는 모듈(`SM`)과 PA·LNA·스위치·필터를 집적한 RFFE 패키지(`FEM`) | RFFE / UL Tx |
+| **RF MCU** | RF Dedicated Microcontroller | 6G `8Rx/4Tx` 다중 RFFE(`PA·SM·FEM·Switch`)의 MIPI/제어 트랜잭션을 시간 태그(Time-Triggered) 기반으로 전담 처리해 PHY 지연을 은폐하는 보조 코어 | PHY ↔ RF |
+| **IRAT HO** | Inter-RAT Handover | `4G · 5G · 6G · NTN` 등 서로 다른 무선 접속 기술(시간축·프레임 구조 상이) 간 끊김 없이 연결을 전환하는 핸드오버 시나리오 | Multi-RAT L1/L3 |
+| **RAT-Agnostic HAL** | Radio Access Technology Agnostic Hardware Abstraction Layer | 4G/5G/6G/NTN 공통 하드웨어 제어 인터페이스를 추상화해 사일로별 코드 복제(DRAM 고갈)와 하위 레지스터 종속성을 제거하는 계층 | Multi-RAT SW Reuse |
+| **ARB** | Architecture Review Board | 분리된 조직(`L1·L2·L3·RF·PHY·Framework`) 사이의 책임 공백(Gray 영역) 경계 계약과 HW-SW 분할을 최종 의결하는 상위 아키텍처 위원회 | 엔지니어링 거버넌스 |
 
 ---
 

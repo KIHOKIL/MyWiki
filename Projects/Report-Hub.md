@@ -20,7 +20,7 @@ sources:
   - scripts/sync_report_opic_to_wiki.py
   - scripts/sync_glossary_to_report.py
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-13
 summary: "PHY SW 그룹 173건 1-on-1 조직문화 진단 대시보드, 모바일 YouTube IssueOps 기반 OPIc AL 6대 강화 쉐도잉 랩, 그리고 차세대 모뎀 CPU & Pre-6G MIMO 5대 기술 리포트(인라인 용어 툴팁·서랍 내장)를 Light Editorial 테마로 통합 호스팅하는 GitHub Pages 포털."
 ---
 
@@ -83,6 +83,7 @@ KIHOKIL/Report/
 ---
 
 ## 연관 개념 및 프로젝트
+- [[synthesis/6g-cross-layer-modem-architecture-strategy|6G Cross-Layer 모뎀 아키텍처 전환 종합 합성 (Synthesis)]]
 - [[Projects/Modem-CPU-Optimization|모뎀 전체 SW & CPU 최적화 프로젝트 (Report #B1~#B4)]]
 - [[Projects/Pre6G-8Rx4Tx-Demo|Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 DEMO 프로젝트 (Report #A1)]]
 - [[concepts/modem-deterministic-memory-and-decoupling|모뎀 결정론적 메모리 계층화(TIM/TCM) 및 Cross-Layer 하드웨어 디커플링]]

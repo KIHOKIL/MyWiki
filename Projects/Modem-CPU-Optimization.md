@@ -11,7 +11,7 @@ sources:
   - _sources/Study/Modem-CPU-Architecture/README.md
   - _sources/Projects/Modem-CPU-Optimization/00_Project_Roadmap_and_Checklist.md
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-13
 summary: "L1(PHY 제어)·L2(데이터 플레인)·L3(프로토콜)·RTOS 전체 모뎀 SW 및 CPU/메모리 서브시스템을 정량 진단하고, 글로벌 경쟁사(Qualcomm·MediaTek·Exynos·Apple) 벤치마킹을 통해 단·중·장기 최적화를 수행하는 프로젝트 허브."
 ---
 
@@ -45,6 +45,7 @@ summary: "L1(PHY 제어)·L2(데이터 플레인)·L3(프로토콜)·RTOS 전체
 - **Report #B4 (선행 과제 셋업 바이블):** [[_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal|6G 모뎀 Cross-Layer 선행 과제 셋업 방법론 · Confluence 원고 · 계획서 & 12대 기능과제]]
 
 ## 연관 개념 및 프로젝트
+- [[synthesis/6g-cross-layer-modem-architecture-strategy|6G Cross-Layer 모뎀 아키텍처 전환 종합 합성 (Synthesis)]]
 - [[Projects/Pre6G-8Rx4Tx-Demo|연계 워크로드: Pre-6G 8Rx DL Rank 8 & 4Tx UL Rank 4 DEMO]]
 - [[concepts/modem-deterministic-memory-and-decoupling|모뎀 결정론적 메모리 계층화(TIM/TCM) 및 Cross-Layer 하드웨어 디커플링]]
 - [[entities/qualcomm-hexagon-mdsp|Qualcomm Hexagon mDSP]]

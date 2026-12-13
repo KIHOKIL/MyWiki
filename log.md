@@ -4,6 +4,11 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-13 16:23] ORGANIZE: Consolidate Full Research Synthesis, Sync Tech Study Report Hub & Glossary, and Run `wiki-organize`
+  - **Step 1 (`wiki-ingest` & Synthesis):** Created [[synthesis/6g-cross-layer-modem-architecture-strategy]] uniting Track A (`Report #A1`) and Track B (`Reports #B1~#B4`), deduplicated and expanded `references/modem-phy-glossary.md` (`DFE`, `LMAC`, `MIF`, `SM/FEM`, `RF MCU`, `IRAT HO`, `RAT-Agnostic HAL`, `Stage Manager`, `MSP/MVP`, `ARB`), and registered all new Study & OPIc (`2026-12-12`, `2026-12-13`) sources in `.manifest.json`.
+  - **Step 2 (`generate-index` & Report Sync):** Added Executive Synthesis overview banner to `KIHOKIL/Report/tech-research/index.html`, synced `glossary.json` & `glossary_data.js`, and rebuilt all `_sources/` indexes (118 source files total: Study 70, News 27, Projects 14, Books 4, Clippings 3).
+  - **Step 3 (`wiki-lint & run_maintenance_loop.py`):** Verified 130 knowledge pages (`broken_links=0`) and 5/5 maintenance suites ALL GREEN, then pushed `MyWiki` & `KIHOKIL/Report` to GitHub.
+
 - [2026-12-13 16:18] ENHANCE: Update Report #B4 & Concept Graph with Multi-RAT Risks, 6 Hidden Landmines & 6-Group Gray-Zone ARB Governance (`F-01~F-15`)
   - **Report #B4 (`MyWiki` & `KIHOKIL/Report`):** Expanded Confluence Master Page, Setup Methodology (6 Principles), and Executive Proposal with Multi-RAT (`4G+5G+6G+NTN` Cache Locality, `IRAT HO` time-domain race conditions, SW Reuse/DRAM exhaustion), 6 Hidden Architectural Landmines (Thermal-DVFS Governor, HW Resource Arbiter, Unified Wall-Clock Time-Tag, AI-Native memory isolation, MPU fault isolation, non-intrusive DMA logging), Conway's Law Gray-Zone `Cross-Layer ARB` governance, and Functional Tasks `F-13~F-15` (15 tasks total).
   - **Concept & Index Sync:** Updated [[concepts/modem-deterministic-memory-and-decoupling]], `_sources/Study/_index.md`, `hot.md`, and verified link integrity + EDD suite.

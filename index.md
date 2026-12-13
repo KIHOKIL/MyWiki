@@ -4,7 +4,7 @@ title: Wiki Index
 
 # Wiki Index
 
-*This index is automatically maintained. Last updated: 2026-12-09*
+*This index is automatically maintained. Last updated: 2026-12-13*
 
 ## Concepts
 
@@ -132,6 +132,7 @@ title: Wiki Index
 
 ## Synthesis
 
+- [[6g-cross-layer-modem-architecture-strategy]]
 - [[ai-trends-2026-09-05]]
 - [[consolidation-2026-08-17]]
 - [[llm-wiki-tools-comparison]]
