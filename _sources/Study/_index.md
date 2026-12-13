@@ -30,6 +30,7 @@
 - [[20261209_8xA55_4_Quantitative_Audits_Playbook.md]] — 🧪 8×Cortex-A55 실리콘 동결 전 4대 정량 Audit 실무 실행 체크시트 (Phase 0: M1~M3)
 - [[20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap.md]] — 🖥️ Report #B3 — 8×Cortex-A55 (`PHY 5 + Non-PHY 3 · L3 Partitioning`) 심층 진단 · `MSP/MVP` 전환 전략 & TF 로드맵
 - [[20261213_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa.md]] — 🧠 ARM Cortex-A55 ➔ A510/A520/C1-Nano · Cortex-R82 비교, Custom vs ARM 판단 및 핵심 CPU/HW 용어 6대 Q&A
+- [[20261213_scu-and-noc-modem-architecture.md]] — 🧠 SCU(Snoop Control Unit)와 Interconnect(NoC)의 하드웨어 구조 및 모뎀 서브시스템 동작 원리
 - [[AGENTS.md]] — AGENTS.md — PHY Embedded SW Group Code Review Harness Rules
 - [[AI_시대_새로운_패러다임_Spec_Driven_Development_실밸개발자.md]] — AI 시대의 새로운 패러다임 | Spec-Driven Development (스펙 주도 개발과 하네스 프레임워크)
 - [[AI_시대에_상위_1퍼센트가_되는_법.md]] — AI 시대에 상위 1%가 되는 법 — 메타 개발자의 커리어 팁 12가지

@@ -151,6 +151,7 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC·Cross-Layer(L
 | **I/O Coherency** | Input/Output Cache Coherency | DMA 또는 베이스밴드 가속기가 CPU 캐시 플러시 없이도 최신 CPU 캐시 데이터를 직접 스누핑하여 읽고 쓰는 구조 | HW-SW Co-design |
 | **QoS** | Quality of Service | NoC 상에서 대역폭 점유율과 전송 지연 시간을 트래픽 클래스별로 차등 보장하여 모뎀 실시간 데드라인을 유지하는 기법 | Bus Architecture |
 
+| **SVE2** | Scalable Vector Extension 2 | 벡터 길이 비종속(VLA) ARMv9 차세대 벡터 확장(A510부터 도입) | ARMv9 |
 ---
 
 ## 🔗 연관 문서
