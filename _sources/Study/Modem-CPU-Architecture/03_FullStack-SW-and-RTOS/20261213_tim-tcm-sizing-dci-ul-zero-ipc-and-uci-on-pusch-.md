@@ -44,6 +44,23 @@ summary: "수 MB 규모의 현행 A55 PHY 코드를 소용량 TIM/TCM 기반 MSP
 ## 2. DCI 수신 후 DL/UL HARQ · CSI · SRS를 Zero-IPC로 내리는 3단 구조
 120kHz SCS(FR2)에서 1슬롯은 `250µs`, 1심볼은 `8.3µs`이다. `PDCCH(DCI)` 수신 이후 `K1`(DL HARQ-ACK), `K2`(UL Grant PUSCH), Aperiodic `CSI`/`SRS` 트리거마다 상위 L1 CPU와 IPC 메시지를 왕복(Ping-Pong)시키면 지연·순서 꼬임·Cold Miss가 필연적이다. 경쟁사는 **`RRC 사전 컴파일 LUT` + `DCI Fast-Path` + `Slot Timeline Board(공유 캘린더)`** 3단 구조로 매 슬롯 IPC를 제거한다.
 
+```mermaid
+flowchart LR
+    subgraph SLOW["Slow-Path (A55 / L1 Control CPU - RRC 변경 시 1회만 IPC)"]
+        RRC["RRC Reconfig: PUCCH · CSI-Report · SRS · K1/K2"] --> COMP["사전 컴파일 (Pre-Compile) -> 초경량 Compact LUT"]
+    end
+    subgraph FAST["Fast-Path (MSP / mDSP 내부 - 매 슬롯 Zero-IPC 직결)"]
+        DCI["PDCCH Polar HW (DCI 수신)"] --> PARSE["MSP DCI Fast-Path (비트필드 즉시 파싱)"]
+        COMP -.->|"DTCM / 공유 SRAM 적재"| LUT["Pre-Compiled LUT (O(1) 인덱싱)"]
+        LUT --> PARSE
+        PARSE -->|"K1 (DL HARQ-ACK)"| BOARD["Slot Timeline Board (공유 SRAM [Slot % N])"]
+        PARSE -->|"Aperiodic CSI/SRS 비트"| BOARD
+        PARSE -->|"K2 (UL Grant) 초경량 링버퍼"| MAC["L2 / HW LMAC Offload (과제 2: TB 조립 직결)"]
+        MAC --> BOARD
+        BOARD -->|"Slot n+K 직전 일괄 발사"| UL["UL Tx Dispatcher / HW Sequencer (UCI · PUSCH · PUCCH · SRS · RF MCU)"]
+    end
+```
+
 | 단계 | 동작 시점 / 주기 | 처리 주체 | 핵심 메커니즘 (Zero-IPC 설계) |
 | :--- | :--- | :--- | :--- |
 | **① Slow-Path 사전 컴파일** | RRC Reconfiguration (수십 ms~수초, 1회) | 상위 L1 Control CPU (A55/A520) | `PUCCH-Config` · `CSI-ReportConfig` · `SRS-ResourceSet` · `K1/K2` 테이블을 미리 계산·압축해 **`MSP` DTCM Compact LUT**에 적재 |
@@ -55,6 +72,26 @@ summary: "수 MB 규모의 현행 A55 PHY 코드를 소용량 TIM/TCM 기반 MSP
 `3GPP TS 38.212` Section 6.2.7의 **`UCI-on-PUSCH`**는 모뎀 HW-SW Co-design의 가장 까다로운 병목이다. **① MAC TB(`UL-SCH`)**, **② `PDSCH` CRC 직후 확정되는 `HARQ-ACK`**, **③ `Part 1`의 RI 값에 따라 길이가 동적 변동·Drop되는 `CSI Part 1/2`**의 도착 시점이 모두 다르며, `O_ACK > 2bit` 또는 `CSI` 포함 시 UCI RE 수(`Q'_ACK`, `Q'_CSI1`, `Q'_CSI2`)만큼 **UL-SCH Rate-Matching**이 결합되기 때문이다.
 
 선도 모뎀의 해법은 **'비트의 값(Value)을 기다리지 않고 크기(RE 예약량)만 먼저 분리(Decouple)해 MAC/LDPC를 병렬 선행시키고, 실제 비트 결합과 RE 인터리빙은 100% HW에 위임하는 4단 Late-Binding 파이프라인'**이다.
+
+```mermaid
+flowchart LR
+    subgraph S1["1. MSP: 크기·예약 선계산 (값 대기 X)"]
+        DCI["DCI + Slot Board"] --> SIZE["O_ACK / O_CSI1·2 길이 조회 -> Q_ACK · Q_CSI · G_ULSCH 산출"]
+    end
+    subgraph S2["2. MAC + UL LDPC HW: 병렬 선행 (Zero-Copy)"]
+        SIZE -->|"UL Grant + G_ULSCH"| MAC["MAC HW Offload (과제 2): TB 조립 -> LDPC Enc -> SRAM 대기"]
+    end
+    subgraph S3["3. Late-Binding UCI 입력 (마지막 순간 직결)"]
+        DL["PDSCH CRC 결과 (DL HW -> UL 직결)"] --> UCIBUF["UL UCI Buffer (ACK + CSI-1/2)"]
+        MVP["MVP 벡터 엔진 (CSI-1/2 계산 + Drop 판정)"] --> UCIBUF
+    end
+    subgraph S4["4. UL UCI/PUSCH Multiplexer HW (100% HW 결합)"]
+        MAC --> MUX["HW UCI 인코더 (Polar/RM) + UL-SCH Rate-Match/Puncturing + TS 38.212 RE 인터리빙"]
+        UCIBUF --> MUX
+        SIZE -.->|"RE 배치 디스크립터"| MUX
+        MUX --> TX["Scrambling -> Mod -> IFFT -> RF"]
+    end
+```
 
 | 단계 | 담당 주체 | 구체적 역할 (What it does) | 핵심 Co-Design 포인트 |
 | :--- | :--- | :--- | :--- |
