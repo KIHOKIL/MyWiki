@@ -4,6 +4,8 @@ updated: 2026-12-13
 ---
 
 ## Recent Activity
+- **2027년 1~11월 공식 선행 과제 제안서 완성본(`4대 하위 기능과제 · 35명 154~161 PM · 6대 Evaluation/ROI · 개선·사업화 효과`) 전면 반영 (2026-12-13):**
+  - `_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md` (Part 3), `synthesis/6g-cross-layer-modem-architecture-strategy.md`, 및 `KIHOKIL/Report/tech-research/modem-cpu-opt/prestudy-setup-guide.html` (기본 첫 탭 + 원클릭 복사 버튼) · `tech-research/index.html` · `Report/README.md`에 **4대 실행 기능과제**(`① 1CC MSP 포팅·PPA`, `② MAC DRAM 저감 Encoding·Scheduler HW Offload`, `③ RF MCU RFFE 독립·Dynamic 제어`, `④ L1·PHY·RF Rx/Tx Path On/Off HW Sequencer Zero-Wait 프레임워크`)와 **35명(`PHY 11·L1 6·L2 6·RF 6·Framework 6`) PM 표** 및 **개선·사업화 효과** 전면 동기화 완료.
 - **Tech Study 누적 아카이브 1호 노트 발행 & CPU/HW 핵심 용어 103종 확장 (`ARM A55~C1-Nano/R82 + Custom vs ARM + 6대 Q&A`, 2026-12-13):**
   - `_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261213_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa.md` 및 `KIHOKIL/Report/tech-research/studies/2026-12-13_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa/index.html` 발행 + [[references/modem-phy-glossary]] 103종(`MTE`, `PAC`, `MPU/MMU`, `SVE2`, `SME2`, `NEON`, `SIMD`, `Thumb`, `LLVM`, `LTO/PGO`, `AArch64/32`) 동기화 완료.
 - **`[TechStudy]` Report 웹 질문/스터디 입력 폼 & MyWiki/Report 자동 동기화 IssueOps 구축 완료 (2026-12-13):**

@@ -57,7 +57,7 @@ flowchart TD
 - **숨은 6대 지뢰 선제 방어:** ① 통합 **Power/Thermal-DVFS Governor**(MIF 강등 전 Rank 선조정), ② 중앙 **HW Resource Arbiter**(Multi-RAT RF/가속기 선점 테이블), ③ `L1(DFE)-PHY-RF MCU` **단일 Wall-Clock Time-Tag**, ④ **6G AI-Native(`AI-CSI`/Beam)** 전용 버퍼 비동기 격리, ⑤ **MPU/MMU 장애 전파 차단**, ⑥ **비침습 HW Trace(`ETM/N-Trace`) + 전용 DMA 로깅**(Heisenbug 제거).
 - **6개 그룹(`Framework · PHY · L1 · L2 · L3 · RF`) Gray 영역 해소 거버넌스:**
   - [[concepts/psychological-safety-leadership|심리적 안전감과 경계 합의(TASC)]] 원리를 적용해 각 그룹 내부 구현은 불간섭하되, **5대 Gray 경계(`IF-1 ~ IF-5`)의 계약서(Interface Contract)**만 데이터(4대 정량 Audit)로 선동결한다.
-  - 수평 그룹 간 교착을 끝내기 위해 **실장/팀장 주재 월간 `Cross-Layer ARB` 의결권**과 **6개 그룹 대표 아키텍트(DRI 각 1인, 공식 공수 20~30%)**를 선행 과제 필수 전제로 운영하며, **Stage-Gate 3단계(`Phase 1 진단/스터디` ➔ `Phase 2 아키텍처 동결` ➔ `Phase 3 고-ROI PoC 집중 개발`)** 및 **15대 기능과제(`F-01 ~ F-15`)**로 실행한다.
+  - 수평 그룹 간 교착을 끝내기 위해 **실장/팀장 주재 월간 `Cross-Layer ARB` 의결권**과 **6개 그룹 대표 아키텍트(DRI 각 1인, 공식 공수 20~30%)**를 선행 과제 필수 전제로 운영하며, **2027년 1~11월(11개월 · 35명[PHY 11·L1 6·L2 6·RF 6·Framework 6] · 154~161 PM)** 일정으로 **4대 핵심 하위 기능과제**(`① 1CC MSP 포팅·HW-SW Co-design & PPA 평가`, `② MAC DRAM 저감 Encoding·Scheduler HW Offloading`, `③ RF MCU RFFE 독립 제어 & Dynamic Serial I/F`, `④ L1·PHY·RF Rx/Tx Path On/Off 통합 HW Sequencer Zero-Wait·저전력 프레임워크`)와 **6대 정량 Evaluation/ROI 검증**을 실행한다.
 
 ---
 

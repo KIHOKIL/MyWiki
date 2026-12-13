@@ -4,6 +4,10 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-13 23:12] FEAT: Finalize 2027 Official Pre-Study Proposal (4 Sub-Projects, 35-Person Jan–Nov PM Plan, 6-Axis Evaluation/ROI & Business Impact) across MyWiki & Report
+  - Added Part 3 (`2027 Official Proposal`) to Report #B4 Markdown (`20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal.md`) and added default Tab `🏆 2027 공식 과제 제안서` with 1-click copy to `KIHOKIL/Report/tech-research/modem-cpu-opt/prestudy-setup-guide.html`.
+  - Synced `synthesis/6g-cross-layer-modem-architecture-strategy.md`, `Report/tech-research/index.html`, `Report/README.md`, `hot.md`, and `_sources/_index.md`.
+
 - [2026-12-13 22:22] STUDY: Publish Tech Study Archive #1 (`ARM A55~C1-Nano/R82 + Custom vs ARM + 6 Core Q&A`) & Expand Glossary to 103 Terms
   - Generated `KIHOKIL/Report/tech-research/studies/2026-12-13_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa/index.html` and mirrored to `MyWiki/_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261213_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa.md`.
   - Expanded `references/modem-phy-glossary.md` to 103 unique entries (`MTE`, `PAC`, `MPU/MMU`, `SVE2`, `SME2`, `NEON`, `SIMD`, `Thumb/Thumb-2`, `LLVM`, `LTO/PGO`, `AArch64/32`) and synced to `Report/tech-research/assets/glossary.json` & `glossary_data.js`.

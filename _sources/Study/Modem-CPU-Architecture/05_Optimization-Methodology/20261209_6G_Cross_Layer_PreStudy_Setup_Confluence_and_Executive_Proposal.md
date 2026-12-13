@@ -212,4 +212,45 @@ summary: "회사 사내 양식 및 Confluence에 즉시 옮겨 적을 수 있는
 
 ### 💡 내일 회사에서 작성하실 때의 실전 팁 (Quick Checklist)
 1. **실장님·팀장님 보고서 첫 문장:** *"현행 `PHY 5코어(FR2 8DL+4UL 고정) + L3 75%` vs `L1·L2·RF·L3 3코어 + L3 25%` 비대칭 구조가 MIF/DSU 저클럭 Crash와 Max TP UL MAC 밀림의 공통 원인이며, 6G(8Rx/4Tx) 진입 전 이를 근본 해소하기 위한 전 계층 선행 과제입니다."* ➔ 이 한 문장이면 왜 지금 이 과제를 해야 하는지 10초 만에 설득됩니다.
-2. **기능과제 개수 조절 요령:** 만약 회사 양식상 기능과제를 **4~5개로 굵직하게** 묶어야 한다면 위 표의 **`P0` 항목을 WP1(`F-01~03` Framework/코어/메모리) · WP2(`F-04~05` L1-PHY & 자율 HW 체인) · WP3(`F-06, F-08` PHY-LMAC-MAC 고속화) · WP4(`F-07, F-09, F-10` 8Rx/4Tx RF MCU & Multi-RAT)** 4개로 합쳐서 기입하시면 되고, **세부 항목을 많이 나열**해야 유리하다면 **F-01 ~ F-12 12개 전체**를 그대로 쓰시면 됩니다.
+2. **기능과제 개수 조절 요령:** 굵직한 4대 실행 기능과제가 필요한 경우 아래 **Part 3 (2027년 1~11월 공식 과제 제안서 — 4대 하위 기능과제 · 35명 PM 구성)**을 그대로 사용하시고, 세부 WBS 단위 등록이 필요하면 위 **F-01 ~ F-15**를 하위 태스크로 연결하시면 됩니다.
+
+---
+
+## 🏆 Part 3. [2027년 1~11월 공식 과제 제안서 완성본] 4대 하위 기능과제 · 35명 PM 구성 · Evaluation/ROI · 개선 및 사업화 효과
+
+### 3.1 대표 과제명 및 4대 하위 기능과제 구성
+- **대표 과제명:** **「Pre-6G/6G 대응 차세대 모뎀 서브시스템(`MSP/MVP`) · HW 오프로딩 및 Cross-Layer Zero-Wait 아키텍처 선행 연구」**
+
+| 코드 | 하위 기능과제명 | 주관 / 협업 | 핵심 연구 내용 및 산출물 (Deliverables) |
+| :---: | :--- | :--- | :--- |
+| **과제 1** | **차세대 PHY 서브시스템(`MSP/MVP`) 도입을 위한 `1CC MSP` 포팅 · HW-SW Co-design 및 `PPA` 정량 평가** | **PHY** / Framework · SoC | • `1CC` PHY 핵심 경로의 `MSP` 포팅 및 `TIM/TCM` 배치, HW-SW Co-design<br>• **산출물:** `1CC MSP 포팅 프로토타입(VP/FPGA)`, `HW-SW Co-design 스펙서`, **`8×A55 vs MSP/MVP PPA·ROI 최종 평가서`** |
+| **과제 2** | **MAC Layer Data Plane `DRAM Access` 부하 저감을 위한 Encoding · Scheduler `HW Offloading` 확대 연구** | **L2(MAC)** / PHY · HW | • Max TP / 2-CW / 4Tx 시 MAC DRAM 접근 프로파일링 및 Encoding·Scheduler HW 오프로딩 확장<br>• **산출물:** `MAC DRAM 병목 실측서`, **`MAC Encoding·Scheduler HW Offload HRS`**, `UL N2 마진 개선 시뮬레이션` |
+| **과제 3** | **RF 전용 `MCU` 기반 RFFE 독립 제어 확대 및 Dynamic 시나리오 저지연 직렬 인터페이스(`RFIC-BB-RFFE`) 운영 연구** | **RF** / PHY · L1 | • `RF-PHY-L1` IPC 및 `RFIC-BB-RFFE` Serial I/F(MIPI 등) 대기 지연 개선, `RF MCU` RFFE 독립 처리 확대<br>• **산출물:** `RF-PHY-L1 제어 지연 분석서`, **`RF MCU RFFE 독립 제어 PoC`**, `Dynamic 8Rx/4Tx 타이밍 검증서` |
+| **과제 4** | **L1·PHY·RF `Rx/Tx Path On/Off` 통합 제어를 위한 `HW Sequencer` 기반 `Zero-Wait` · 저전력 프레임워크 연구** | **Framework** / L1 · PHY · RF | • `Rx/Tx Path On/Off` 다계층 IPC 통신을 **`HW Sequencer` 통합 프레임워크**로 전환해 `Zero-Wait` & 저전력 달성<br>• **산출물:** `Path On/Off 통합 시퀀스 규격`, **`Zero-Wait HW Sequencer 프레임워크 PoC`**, `전환 지연·전력 절감 리포트` |
+
+### 3.2 현행 `8×A55` 장단점 · 차세대 후보 3안 및 6대 Evaluation & ROI 프레임워크
+- **현행 `8×A55` 전 계층 수용 구조 장단점:** [장점] 단일 Armv8.2-A ISA·표준 툴체인·초기 TCO 최소 / [단점] `TIM/TCM` 부재로 인한 `5:3 코어 & 75:25 L3` 비대칭 기아, `MIF/DSU` 저클럭 Crash, Max TP UL MAC 밀림, `HW MTE` 미지원, Multi-RAT Locality·DRAM 고갈, 6G `8Rx/4Tx` 확장 불가.
+- **정량 Evaluation 대상 3안 + 공통 HW 오프로드:**
+  - `Option 0 (Baseline + SW Opt)`: 현행 `8×A55` SW 최적화 기준선
+  - `Option 1 (ARM 진화형 하이브리드)`: `PHY: Cortex-R82(1MB 0-wait TCM)` + `L2/L3: Cortex-A520/C1-Nano(MTE Asymmetric)`
+  - `Option 2 (RISC-V 전략형 하이브리드)`: `PHY: Customized RISC-V(MSP+MVP)` + `L2/L3: ARM A520/C1-Nano`
+  - `공통 필수 축`: 과제 2(`MAC HW Offload`) · 과제 3(`RF MCU` 독립화) · 과제 4(`HW Sequencer`)
+- **6대 정량 Evaluation & ROI 평가 기준:** ① 실시간성 & 6G 수용력(25%: `WCET`·`UL N2`·`8Rx/4Tx`), ② 면적·전력·메모리 효율(20%: `PPA`·L3 75%➔20%↓·DRAM 절감), ③ 개발 비용 & Hidden TCO(20%: SW 재사용률·LLVM/VP/디버거 비용), ④ 품질·보안·디버깅(15%: `MTE`/`MPU` 격리), ⑤ 상용화 일정 적기성(10%), ⑥ Cross-Layer 확장성(10%: Gray 영역 해소).
+
+### 3.3 2027년 1월 ~ 11월 (11개월) 인력 및 PM(Person-Month) 투입 계획 (`총 35명`)
+- **일정 3단계:** `Phase 1 (1~3월, 3M)`: 정량 진단·스터디·Interface Contract 동결 ➔ `Phase 2 (4~8월, 5M)`: `1CC MSP` 포팅·HW Offload·`RF MCU`·`HW Sequencer` 핵심 구현 ➔ `Phase 3 (9~11월, 3M)`: 통합 Evaluation·`PPA`/ROI 최종 보고·본 과제 HRS/SRS 이관.
+
+| 참여 그룹 | 인원 | 주요 담당 과제 | Phase 1 (`1~3월`, 3M) | Phase 2 (`4~8월`, 5M) | Phase 3 (`9~11월`, 3M) | **합계 PM (40% 병행)** | *(참고: 100% 전담)* |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **PHY** | **11명** | **과제 1 주관** (`1CC MSP`), 과제 3·4 협업 | 13.2 PM | 22.0 PM | 13.2 PM | **48.4 PM** | *(121.0 PM)* |
+| **L1** | **6명** | **과제 4 공동 주관** (`Path On/Off`), 과제 3 협업 | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
+| **L2 (MAC)** | **6명** | **과제 2 주관** (`MAC HW Offloading`) | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
+| **RF** | **6명** | **과제 3 주관** (`RF MCU` RFFE 독립), 과제 4 협업 | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
+| **Framework** | **6명** | **과제 4 주관** (`HW Sequencer`), 과제 1·PMU/VP | 7.2 PM | 12.0 PM | 7.2 PM | **26.4 PM** | *(66.0 PM)* |
+| **합계** | **35명** | **4대 기능과제 + 월간 `Cross-Layer ARB`** | **42.0 PM** | **70.0 PM** | **42.0 PM** | **154.0 PM** | *(385.0 PM)* |
+
+> *(※ 탄력 투입안: `Phase 1 30%(31.5 PM)` ➔ `Phase 2 50%(87.5 PM)` ➔ `Phase 3 40%(42.0 PM)` = **총 161.0 PM** 적용 가능)*
+
+### 3.4 기술적 개선 효과 & 사업화 효과
+- **기술적 개선 효과:** ① `1CC MSP` + `TIM/TCM`으로 PHY의 L3 75% 독점 해소 및 비-PHY 가용 캐시 **3배+ 회복** · MIF/DSU 저클럭 무결성 확보, ② MAC HW 오프로딩으로 Data Plane **DRAM Access 대폭 절감** 및 Max TP UL `N2` 마진 확보, ③ `RF MCU` 독립화 + `HW Sequencer` 통합으로 `Rx/Tx Path On/Off` 및 `RFIC-BB-RFFE` 직렬 지연 **`Zero-Wait` 달성** 및 동적/대기 소비전력 절감.
+- **사업화 효과:** ① Qualcomm(`X85`)·Apple(`C2`)·MediaTek(`M90`)과 정면 경쟁 가능한 **차기 플래그십 5G-A/Pre-6G 저전력·고안정성 모뎀 아키텍처 확보**, ② DRAM/SRAM 대역폭·실리콘 면적(PPA) 최적화에 따른 **BOM 원가 및 8Rx/4Tx 발열 경쟁력 제고**, ③ 2027년 11월 말 HRS/SRS 조기 동결로 **차기 6G 양산 테이프아웃 일정 단축 및 재작업 리스크 제거**, ④ 5개 그룹 간 Gray 영역(IPC 꼬임·타이밍 분쟁) 해소로 **상용 디버깅 공수 획기적 절감**.
