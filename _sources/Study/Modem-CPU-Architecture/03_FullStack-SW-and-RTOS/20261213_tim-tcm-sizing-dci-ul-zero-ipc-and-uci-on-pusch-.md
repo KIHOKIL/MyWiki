@@ -75,20 +75,20 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    subgraph S1["1. MSP: 크기·예약 선계산 (값 대기 X)"]
-        DCI["DCI + Slot Board"] --> SIZE["O_ACK / O_CSI1·2 길이 조회 -> Q_ACK · Q_CSI · G_ULSCH 산출"]
+    subgraph S1["1. MSP: TBS·예약 선계산 (값 대기 X)"]
+        DCI["DCI + Slot Board"] --> SIZE["TBS·CB 분할 확정 + O_ACK / O_CSI1 조회 -> 초기 RE 예산 산출"]
     end
-    subgraph S2["2. MAC + UL LDPC HW: 병렬 선행 (Zero-Copy)"]
-        SIZE -->|"UL Grant + G_ULSCH"| MAC["MAC HW Offload (과제 2): TB 조립 -> LDPC Enc -> SRAM 대기"]
+    subgraph S2["2. MAC + UL LDPC HW: Mother Codeword 병렬 선행 (Zero-Copy)"]
+        SIZE -->|"UL Grant (TBS · MCS)"| MAC["MAC HW Offload (과제 2): TB 조립 -> LDPC Mother Codeword -> Circular Buffer 대기"]
     end
-    subgraph S3["3. Late-Binding UCI 입력 (마지막 순간 직결)"]
-        DL["PDSCH CRC 결과 (DL HW -> UL 직결)"] --> UCIBUF["UL UCI Buffer (ACK + CSI-1/2)"]
-        MVP["MVP 벡터 엔진 (CSI-1/2 계산 + Drop 판정)"] --> UCIBUF
+    subgraph S3["3. Late-Binding UCI 입력 (마지막 순간 확정)"]
+        DL["PDSCH CRC 결과 (HW 직결 또는 초저지연 스레드)"] --> UCIBUF["UL UCI Buffer (ACK + CSI-1/2)"]
+        MVP["MVP 벡터 엔진 (CSI-1 RI 확정 -> O_CSI2 길이·Drop 판정)"] --> UCIBUF
     end
-    subgraph S4["4. UL UCI/PUSCH Multiplexer HW (100% HW 결합)"]
-        MAC --> MUX["HW UCI 인코더 (Polar/RM) + UL-SCH Rate-Match/Puncturing + TS 38.212 RE 인터리빙"]
+    subgraph S4["4. UL UCI/PUSCH Multiplexer HW (최종 E_r · 100% HW 결합)"]
+        MAC --> MUX["최종 Q_ACK/Q_CSI 확정 -> Circular Buffer에서 Rate-Match(E_r) / Puncturing + TS 38.212 RE 인터리빙"]
         UCIBUF --> MUX
-        SIZE -.->|"RE 배치 디스크립터"| MUX
+        SIZE -.->|"최종 Multiplexer Descriptor"| MUX
         MUX --> TX["Scrambling -> Mod -> IFFT -> RF"]
     end
 ```
@@ -102,8 +102,8 @@ flowchart LR
 
 - **2027 선행 과제(`과제 1` + `과제 2`) Killer Benchmark 적용:** `UCI-on-PUSCH`를 `과제 1(MSP HW-SW Co-design)`과 `과제 2(MAC HW Offload)`의 대표 합동 검증 시나리오로 지정하면, 가장 어려운 결합 케이스에서 `MSP ↔ MAC HW ↔ UL Multiplexer HW` 경계를 실증할 수 있다.
 
-## 4. 선도 기업 설계 방향 도식: 3GPP UCI 결합 · Payload Size 결정 · 타이밍 End-to-End 시퀀스
-Qualcomm(`Hexagon L1FW`)·MediaTek·Apple 등 선도 모뎀의 핵심 설계 방향은 **'순차 대기(Sequential Wait)를 없애고, 3GPP 표준의 크기·결합 판단과 실제 비트 생성을 시간축(`K0/K1/K2`, `N1/N2`) 위에서 3갈래 병렬 파이프라인으로 쪼개어 전송 직전 HW에서 단일 결합'**하는 것이다.
+## 4. 선도 기업 설계 방향 도식 (Reference Model): 3GPP UCI 결합 · Payload Size 결정 · 타이밍 End-to-End 시퀀스
+Qualcomm(`Hexagon L1FW`)·MediaTek·Apple 등 선도 모뎀의 내부 RTL은 비공개이나, 공개된 3GPP 규격(`TS 38.212/213/214`)과 특허·학회 자료에서 도출되는 공통 설계 방향은 **'순차 대기(Sequential Wait)를 없애고, DCI 시점 확정 정보(TBS)로 LDPC Mother Codeword(Circular Buffer)를 병렬 선행시킨 뒤, 최종 O_ACK·O_CSI2 확정 직후 UL Multiplexer HW에서 Rate-Matching(E_r) 및 RE 인터리빙을 일괄 결합'**하는 것이다.
 
 아래 시퀀스 다이어그램은 **RRC 사전 적재(Phase 0) ➔ DCI 수신 및 UCI 충돌·크기·RE 예약 판정(Phase 1) ➔ MAC/LDPC · DL HARQ · CSI 3중 병렬 실행 ➔ `O_ACK <= 2bit` Puncturing vs `> 2bit` Rate-Matching 분기 및 100% HW 발사(Phase 2)**의 전체 흐름을 시간 순서대로 보여준다.
 
@@ -120,33 +120,33 @@ sequenceDiagram
     Note over L1Host,MSP: Phase 0 — RRC Reconfig 시점 (수십 ms 전, 1회만 IPC)
     L1Host->>MSP: Pre-Compiled Compact LUT 적재 (beta_offset, K1/K2, HARQ Codebook, CSI Config)
 
-    Note over PDCCH,ULMUX: Phase 1 — Slot n: DCI 수신 & 크기·결합 즉시 판정 (실제 값 대기 X)
-    PDCCH->>MSP: DCI 0_1 (UL Grant, K2, CSI Req) + DCI 1_1 (DL, K1)
+    Note over PDCCH,ULMUX: Phase 1 — Slot n: DCI 수신 & TBS·충돌 즉시 판정 (실제 UCI 값 대기 X)
+    PDCCH->>MSP: DCI 0_1 (UL Grant, TBS, K2, CSI Req) + DCI 1_1 (DL, K1)
     MSP->>MSP: ① 충돌 판정 (TS 38.213 9.2.5): PUCCH vs PUSCH 중첩 -> UCI-on-PUSCH 결정
-    MSP->>MSP: ② Size & RE 예약 (TS 38.212 6.3.2): O_ACK, O_CSI1 -> Q_ACK, Q_CSI1, G_ULSCH 선계산
+    MSP->>MSP: ② TBS·CB 분할 확정 + O_ACK/O_CSI1 초기 RE 예약 산출
 
-    par 3중 병렬 파이프라인 동시 착수 (선도 기업 핵심: 순차 대기 제거)
-        Note over MSP,LMAC: [경로 A] UL-SCH MAC Data 선행 (N2 예산)
-        MSP->>LMAC: Lock-Free UL Grant (TB Size, MCS, G_ULSCH, Deadline n+K2)
-        LMAC->>LMAC: HW LMAC TB 조립 + CRC + CB 분할 + LDPC Enc -> SRAM 대기 (Zero-Copy)
+    par 3중 병렬 파이프라인 동시 착수 (업계 Reference 패턴: 순차 대기 제거)
+        Note over MSP,LMAC: [경로 A] UL-SCH Mother Codeword 선행 (UCI 크기와 무관, N2 예산)
+        MSP->>LMAC: Lock-Free UL Grant (TBS, MCS, Deadline n+K2)
+        LMAC->>LMAC: HW LMAC TB 조립 + CRC + CB 분할 + LDPC Enc -> Circular Buffer 대기 (Zero-Copy)
     and
         Note over PDCCH,ULMUX: [경로 B] DL PDSCH -> HARQ-ACK Late-Binding (N1/K1 예산)
         PDCCH->>PDCCH: PDSCH LDPC 디코딩 + CRC 판정
-        PDCCH->>ULMUX: HARQ-ACK 비트 (O_ACK) HW 직결 -> UL UCI Buffer
+        PDCCH->>ULMUX: HARQ-ACK 비트 (O_ACK) 주입 (HW 직결 또는 초저지연 HW 스레드)
     and
-        Note over MSP,MVP: [경로 C] Aperiodic CSI Part 1/2 계산 & 동적 Drop
+        Note over MSP,MVP: [경로 C] Aperiodic CSI Part 1/2 계산 & 동적 길이·Drop 확정
         MSP->>MVP: CSI-RS LUT 인덱스 O(1) 트리거
         MVP->>MSP: CSI Part 1 (RI 확정) -> O_CSI2 실제 길이 통보
         MSP->>MSP: ③ 용량 초과 시 TS 38.214 우선순위로 CSI Part 2 Drop/Truncate 판정
         MVP->>ULMUX: 확정된 CSI Part 1 + Part 2 비트 -> UL UCI Buffer
     end
 
-    Note over MSP,ULMUX: Phase 2 — Slot n+K2 직전: 단일 Descriptor 발사 & 100% HW 결합
-    MSP->>ULMUX: Single Multiplexer Descriptor (Q_ACK, Q_CSI1/2, Puncturing vs RM Flag)
+    Note over MSP,ULMUX: Phase 2 — Slot n+K2 직전: 최종 Q_ACK/Q_CSI 확정 & 100% HW 결합
+    MSP->>ULMUX: Single Multiplexer Descriptor (최종 Q_ACK, Q_CSI1/2, E_r, Puncturing vs RM Flag)
     alt O_ACK <= 2 bits (HW Puncturing)
-        ULMUX->>ULMUX: UL-SCH Rate-Match 유지 + 예약 RE에 HARQ-ACK 덮어쓰기 (Puncturing)
+        ULMUX->>ULMUX: Circular Buffer Rate-Match 유지 + 예약 RE에 HARQ-ACK 덮어쓰기 (Puncturing)
     else O_ACK > 2 bits 또는 CSI 포함 (HW Rate-Matching)
-        ULMUX->>ULMUX: UCI Polar/RM Enc + UL-SCH Rate-Match around UCI + DMRS 회피 RE 인터리빙
+        ULMUX->>ULMUX: UCI Polar/RM Enc + Circular Buffer 최종 Rate-Match(E_r) around UCI + DMRS 회피 RE 인터리빙
     end
     ULMUX->>ULMUX: Scrambling -> Modulation -> IFFT -> RF MCU Time-Tag 발사
 ```
@@ -159,6 +159,19 @@ sequenceDiagram
 | **④ HARQ-ACK Late-Binding 주입** | `TS 38.213` `N1/K1` | **`DL HW` ➔ `UL Buffer`** | `PDSCH` CRC 완료 직후 SW IPC를 거치지 않고 `UL UCI Buffer`로 직결해 `N1`·`N2` 동시 마진 극대화 |
 | **⑤ Puncturing vs Rate-Matching & RE 매핑** | `TS 38.212` 6.2.7 | **`UL Multiplexer HW`** | `O_ACK <= 2bit` 덮어쓰기(Puncturing)와 `> 2bit` 우회(Rate-Matching)·DMRS 회피 RE 인터리빙은 비트 단위 연산이므로 100% HW 전담 |
 
+
+## 5. 🔍 팩트체크 및 공개·비공개 경계 검증 ([공개 확인] vs [업계 공학 패턴])
+Qualcomm·MediaTek·Apple 그 어떤 벤더도 `UCI-on-PUSCH` 내부 RTL 블록도와 `mDSP ↔ UL Multiplexer` 간 상세 내부 시퀀스(MSC)를 외부에 공개하지 않는다. 따라서 본 노트의 도식은 **1차 출처로 검증된 3GPP 표준·공개 문서/특허 팩트**와 **5G NR `N1/N2` 물리적 타이밍을 충족하기 위한 업계 공학 설계 패턴(Reference Model)**을 명확히 구분해 활용해야 한다.
+
+| 검증 항목 | 검증 판정 | 1차 출처 근거 및 솔직한 한계 |
+| :--- | :--- | :--- |
+| **1. `3GPP TS 38.212/213/214` UCI-on-PUSCH 규격**<br>(`O_ACK ≤ 2bit` Puncturing vs `> 2bit` Rate-Matching, `beta_offset`·`α`, `CSI Part 2` Drop, DMRS 직후 매핑) | **✅ 100% 공개 확인**<br>(표준 팩트) | `TS 38.212` 6.2.7/6.3.2.4, `TS 38.213` 9.2.5, `TS 38.214` 5.2.3 및 Qualcomm 특허(`US8634345B2` 등)와 정확히 일치. |
+| **2. Qualcomm Hexagon `L2TCM/VTCM` + `QuRT`의 `Dynamic Overlay` & `Demand Paging`** | **✅ 공개 확인**<br>(1차 문서) | Qualcomm 공식 Hexagon SDK / `QuRT` 문서에서 TCM 고정 상주 + 상호 배타 모듈 Overlay + DDR Demand Paging 구조 공식 확인. |
+| **3. Slow-Path(RRC) vs Fast-Path(실시간 DSP/HW) 분리 & `UL Multiplexer` HW 오프로딩** | **✅ 공개 확인**<br>(특허·학회) | Qualcomm Hexagon 멀티스레딩+HW 가속기, MediaTek `MIPS+Coresonic+DPMAIF`, Apple `C1`의 L1/L2 가속기 분리는 ISSCC·특허·다이샷으로 확인. |
+| **4. `Slot Timeline Board` · `DL HW ➔ UL Buffer` 직접 배선 · `3중 병렬 Late-Binding MSC`** | **⚠️ 비공개 / 공학 패턴**<br>(업계 추정 모델) | 벤더 내부 구현은 비공개이며, 코어 성능(고성능 VLIW 멀티스레드 vs 경량 RISC-V `MSP`)에 따라 HW 직결 vs 초저지연 SW 스레드 비중이 달라질 수 있음. |
+
+- **벤더별 구현 차이:** Qualcomm처럼 고성능 Hexagon VLIW 멀티스레드 + 대용량 공유 `L2TCM`을 쓰는 구조는 `DL HW ➔ UL Buffer` 물리 배선 대신 **초저지연 HW 스레드**로 `PDSCH CRC`를 수십 사이클 만에 전달할 수도 있다. 반면 경량 `RISC-V MSP` 구조에서는 HW 직결(또는 전용 레지스터 링) 비중을 높이는 편이 안전하다.
+- **`TS 38.212` 정밀 보완 (`LDPC Circular Buffer` vs `Rate-Matching E_r`):** `O_ACK > 2bit`(동적 Type-2 Codebook)나 `CSI Part 2`(RI 의존)가 포함되면 최종 `G_ULSCH`(`E_r`)는 `Part 1(RI)`·`O_ACK` 확정 뒤에 고정된다. 단, **`TBS`와 `CB 분할`은 `DCI 0_1` 시점에 100% 확정**되므로 **MAC TB 조립 + `LDPC Mother Codeword` 인코딩(Circular Buffer 생성)까지는 UCI 크기와 무관하게 100% 병렬 선행**하고, 최종 `Rate-Matching(E_r)`만 전송 직전 `UL Multiplexer HW`에서 수행하는 것이 표준에 완벽히 부합한다.
 
 ---
 ## 🔗 연관 문서
