@@ -4,6 +4,8 @@ updated: 2026-12-13
 ---
 
 ## Recent Activity
+- **`[TechStudy]` Report 웹 질문/스터디 입력 폼 & MyWiki/Report 자동 동기화 IssueOps 구축 완료 (2026-12-13):**
+  - `KIHOKIL/Report`(`tech-research/index.html#ask-study` & `index.html`)에 **질문·스터디 주제 입력 폼 + 카테고리 필터 누적 아카이브(`studies/catalog.json`)** 탑재, `agent_tech_study.yml` + `scripts/tech_study_agent.py` + `tests/test_tech_study_edd.py`(**5/5 PASS**, 12개 워크플로우 YAML 무간섭 감사 PASS) 배포 완료 — 제출 시 자동으로 Report HTML 노트 + `MyWiki/_sources/Study/<카테고리>/` 마크다운 + 용어집 툴팁 동시 반영.
 - **전체 조사 종합 합성(`synthesis/6g-cross-layer-modem-architecture-strategy`) · GitHub Pages 허브 업그레이드 · `wiki-organize` 완결 (2026-12-13):**
   - **종합 합성 문서 생성:** [[synthesis/6g-cross-layer-modem-architecture-strategy|6G Cross-Layer 모뎀 아키텍처 전환 종합 합성]]으로 Track A(`Pre-6G 8Rx/4Tx`) + Track B(`글로벌 4사 벤치마킹 #B1` · `RISC-V #B2` · `8×A55 5:3/75:25 진단 & 4대 Audit #B3` · `Multi-RAT/6대 지뢰/ARB 거버넌스 & 15대 기능과제 #B4`) 전 과정을 단일 인과 사슬로 통합하고, `KIHOKIL/Report/tech-research/index.html` 상단에 **Executive Synthesis 배너**를 추가 배포.
   - **용어 사전 중복 완전 제거 및 확장:** [[references/modem-phy-glossary]] 내 잔여 중복 행 제거 + 신규 Cross-Layer/Multi-RAT 약어(`DFE`, `LMAC`, `MIF`, `SM/FEM`, `RF MCU`, `IRAT HO`, `RAT-Agnostic HAL`, `Stage Manager`, `MSP/MVP`, `ARB`) 반영 후 `sync_glossary_to_report.py` 동기화 완료.

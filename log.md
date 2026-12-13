@@ -4,6 +4,9 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-13 18:40] FEAT: Document & Sync `[TechStudy]` Interactive Report Q&A/Study IssueOps Pipeline (`KIHOKIL/Report` ↔ `MyWiki`)
+  - Updated [[Projects/Report-Hub]], `hot.md`, and `log.md` to record `agent_tech_study.yml`, `scripts/tech_study_agent.py`, `tests/test_tech_study_edd.py` (5/5 PASS), and the interactive intake form + dynamic archive on `tech-research/index.html`.
+
 - [2026-12-13 16:23] ORGANIZE: Consolidate Full Research Synthesis, Sync Tech Study Report Hub & Glossary, and Run `wiki-organize`
   - **Step 1 (`wiki-ingest` & Synthesis):** Created [[synthesis/6g-cross-layer-modem-architecture-strategy]] uniting Track A (`Report #A1`) and Track B (`Reports #B1~#B4`), deduplicated and expanded `references/modem-phy-glossary.md` (`DFE`, `LMAC`, `MIF`, `SM/FEM`, `RF MCU`, `IRAT HO`, `RAT-Agnostic HAL`, `Stage Manager`, `MSP/MVP`, `ARB`), and registered all new Study & OPIc (`2026-12-12`, `2026-12-13`) sources in `.manifest.json`.
   - **Step 2 (`generate-index` & Report Sync):** Added Executive Synthesis overview banner to `KIHOKIL/Report/tech-research/index.html`, synced `glossary.json` & `glossary_data.js`, and rebuilt all `_sources/` indexes (118 source files total: Study 70, News 27, Projects 14, Books 4, Clippings 3).

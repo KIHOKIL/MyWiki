@@ -77,8 +77,9 @@ KIHOKIL/Report/
 - **타 이슈 무간섭 격리:** `[OPIc]` 이슈와 `MyWiki`의 `[독서]`, `[주제추가]`, `[🚨` / `ci-failure` 이슈가 절대 상호 오작동하지 않도록 양 레포 워크플로우에 상호 배제 조건을 정적 감사(`scripts/run_maintenance_loop.py`)로 강제.
 - **Obsidian MyWiki 자동 미러링:** `MYWIKI_PAT` 시크릿을 통해 생성된 `notes.md`가 자동으로 `MyWiki/_sources/Study/Opic/<강사>/<YYYYMMDD>/오픽_<slug>.md`로 커밋·푸시되며, 로컬에서는 `scripts/sync_report_opic_to_wiki.py`로 역동기화 가능.
 
-### ④ 15-TC EDD & 통합 유지보수 루프 연동
-- `tests/test_opic_study_edd.py`(**15/15 PASS, 100/100 Rubric**)가 매 푸시/PR 및 매주 일요일 09:00 KST(`sys_opic_study_ci.yml`)에 자동 실행되며, `MyWiki/scripts/run_maintenance_loop.py` 5대 통합 검증 루프의 Suite 5로 편입되어 두 레포지토리의 품질을 단일 명령으로 보증합니다.
+### ④ 15-TC EDD & `[TechStudy]` Q&A/스터디 IssueOps 자동 동기화
+- **OPIc 15-TC EDD:** `tests/test_opic_study_edd.py`(**15/15 PASS, 100/100 Rubric**)가 매 푸시/PR 및 매주 일요일 09:00 KST(`sys_opic_study_ci.yml`)에 자동 실행되며, `MyWiki/scripts/run_maintenance_loop.py` 5대 통합 검증 루프의 Suite 5로 편입되어 두 레포지토리의 품질을 단일 명령으로 보증합니다.
+- **Tech Study & Q&A IssueOps (`agent_tech_study.yml` + `scripts/tech_study_agent.py`):** Report 웹페이지(`tech-research/index.html#ask-study`)에서 CPU 아키텍처·HW·6G 질문이나 스터디 주제(유튜브/논문 URL 포함)를 입력·제출하면 Owner-Only 가드 하에 Gemini가 심층 노트를 생성해 **Report 누적 아카이브(`tech-research/studies/catalog.json`)**, **Obsidian `MyWiki/_sources/Study/<카테고리>/`**, 및 **용어집(`modem-phy-glossary.md` / `glossary_data.js`)**에 동시 반영합니다 (`tests/test_tech_study_edd.py` 5/5 PASS).
 
 ---
 
