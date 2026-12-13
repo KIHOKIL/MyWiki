@@ -48,6 +48,14 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC·Cross-Layer(L
 | **ACE** | Andes Custom Extension | 표준 RISC-V ISA 위에 3GPP 채널 추정·비트 조작 등 도메인 전용 커스텀 명령어를 추가하는 확장 프레임워크 | Andes / RISC-V |
 | **Zcb / Zcmp / Zcmt** | RISC-V Code-Size Reduction Extensions (`Zce`) | 16-bit 빈번 연산(`Zcb`), 다중 레지스터 Push/Pop(`Zcmp`), 점프 테이블(`Zcmt`)로 ARM Thumb-2급 코드 밀도를 구현하는 비준 확장 | RISC-V |
 | **MSP / MVP** | Modem Scalar Processor / Modem Vector Processor | 차세대 모뎀에서 스칼라 실시간 제어(`MSP`)와 모듈형 베이스밴드 벡터 연산(`MVP`)을 분리·스케일링하는 이원화 서브시스템 | 차세대 모뎀 / RISC-V |
+| **SIMD** | Single Instruction, Multiple Data | 명령어 1개로 여러 데이터를 동시에 연산하는 범용 병렬 처리 개념 (ARM `NEON`/`SVE2`, x86 `AVX`, RISC-V `RVV`, 퀄컴 `HVX` 모두 SIMD 계열) | 공통 CPU/DSP |
+| **NEON** | ARM Advanced SIMD Engine | ARM CPU에 내장된 128-bit 고정폭 SIMD 벡터 연산 엔진의 브랜드명 (A55는 64-bit Load 폭 한계) | ARM |
+| **SVE / SVE2** | Scalable Vector Extension (v1/v2) | 벡터 길이에 독립적(VLA)으로 동작하는 ARMv9 차세대 벡터 확장 (`Cortex-A510`부터 도입, 128~2048-bit) | ARMv9 |
+| **SME2** | Scalable Matrix Extension 2 | 2D 행렬 곱셈·외적 연산을 CPU 파이프라인에서 직접 가속하는 ARMv9.3+ AI/신호처리 확장 (`Arm C1-Nano` 탑재) | ARMv9.3 / AI |
+| **Thumb / Thumb-2** | ARM 16/32-bit Compressed Instruction Mode | 32-bit ARM(`AArch32`)에서 빈번한 명령어를 16-bit로 압축해 코드 크기를 25~30% 줄이는 모드 (`AArch64`에서는 제거됨) | ARM 32-bit |
+| **AArch64 / AArch32** | ARM 64-bit / 32-bit Execution State | 64-bit 실행 상태(`AArch64`: 31개 64b 레지스터, `MTE`/`SVE2` 지원)와 레거시 32-bit 상태(`AArch32`: A520/C1-Nano부터 제거) | ARM |
+| **LLVM** | Low Level Virtual Machine (Compiler Infrastructure) | C/C++(`Clang`)·Rust 등을 공통 중간언어(`LLVM IR`)로 최적화(`LTO/PGO`)해 ARM·RISC-V·Hexagon 기계어로 번역하는 현대 표준 컴파일러 플랫폼 | 컴파일러 공통 |
+| **LTO / PGO** | Link-Time Optimization / Profile-Guided Optimization | 전체 바이너리 링크 단계에서 불필요 코드를 줄이고(`LTO`), 실제 실행 빈도 데이터를 반영해 핫 경로를 밀집 배치(`PGO`)하는 컴파일러 최적화 | 컴파일러 최적화 |
 | **Stage Manager** | Autonomous PHY Hardware Chain Sequencer | CPU 개입 없이 하위 가속기 체인(`FFT➔CE➔TI➔SD➔Dec` 및 UL Tx)을 자율 연속 구동하고 완료 인터럽트만 발생시키는 HW 시퀀서 | 모뎀 HW-SW 디커플링 |
 
 ---
@@ -71,6 +79,9 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC·Cross-Layer(L
 | **TIM** | Tightly Integrated Memory | RISC-V 실시간 코어(SiFive 등)에서 ARM의 `ITCM/DTCM`에 해당하는 0-wait 결정론적 온칩 로컬 메모리 | RISC-V |
 | **BEOL** | Back-End of Line | 반도체 공정에서 트랜지스터 위를 다층 금속 배선(예: Apple C1 16-layer Cu/Al)으로 연결하는 배선 층 구조 | 반도체 공정 / Apple C1 |
 | **MIF** | Memory Interface (LPDDR Controller Domain) | 외부 LPDDR DRAM과 SoC 내부 버스를 연결하는 메모리 인터페이스 클럭 도메인. 저전력 DVFS 하향 시 캐시 미스 지연이 급증함 | 모뎀 DVFS / 메모리 |
+| **MMU / MPU** | Memory Management Unit / Memory Protection Unit | `MMU`는 가상주소 변환+보호(Linux용, TLB 지연 존재), `MPU`는 물리주소 그대로 영역별 R/W/X 권한만 0-wait으로 차단(RTOS/PHY 결정론 격리) | ARM / RISC-V 메모리 |
+| **MTE** | Memory Tagging Extension (`Armv8.5-A` / `Armv9`) | 포인터와 메모리에 4-bit 태그(열쇠·자물쇠)를 붙여 Buffer Overflow/Use-After-Free를 HW가 실시간 탐지 (`Asymmetric` 모드는 저오버헤드 상용 적용 가능) | ARMv9 메모리 안전 |
+| **PAC** | Pointer Authentication Code | 함수 복귀 주소·포인터 상위 비트에 암호 서명을 삽입해 스택/포인터 변조 공격을 차단하는 하드웨어 보안 기능 (`QARMA3` <1% 오버헤드) | ARMv8.3+/v9 보안 |
 
 ---
 
@@ -137,6 +148,7 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC·Cross-Layer(L
 | **RAT-Agnostic HAL** | Radio Access Technology Agnostic Hardware Abstraction Layer | 4G/5G/6G/NTN 공통 하드웨어 제어 인터페이스를 추상화해 사일로별 코드 복제(DRAM 고갈)와 하위 레지스터 종속성을 제거하는 계층 | Multi-RAT SW Reuse |
 | **ARB** | Architecture Review Board | 분리된 조직(`L1·L2·L3·RF·PHY·Framework`) 사이의 책임 공백(Gray 영역) 경계 계약과 HW-SW 분할을 최종 의결하는 상위 아키텍처 위원회 | 엔지니어링 거버넌스 |
 
+| **SVE2** | Scalable Vector Extension 2 | 벡터 길이 비종속(VLA) ARMv9 차세대 벡터 확장(A510부터 도입) | ARMv9 |
 ---
 
 ## 🔗 연관 문서
