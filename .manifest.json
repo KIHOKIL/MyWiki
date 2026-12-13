@@ -574,7 +574,8 @@
       "synthesis/6g-cross-layer-modem-architecture-strategy.md",
       "Projects/Modem-CPU-Optimization.md",
       "Projects/Report-Hub.md"
-    ]
+    ],
+    "updated": "2026-12-13"
   },
   "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap.md": {
     "path": "_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap.md",
@@ -618,5 +619,21 @@
       "concepts/opic-al-shadowing-strategy.md",
       "Projects/Report-Hub.md"
     ]
+  },
+  "_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261213_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa.md": {
+    "ingested": "2026-12-13",
+    "pages": [
+      "Projects/Modem-CPU-Optimization.md",
+      "references/modem-phy-glossary.md"
+    ],
+    "summary": "ARM A55 vs A510/A520/C1-Nano/R82, MTE Asymmetric, Custom vs ARM hybrid decision & 6 core Q&A"
+  },
+  "_sources/Study/Modem-CPU-Architecture/02_Memory-Bus-and-DMA/20261213_scu-and-noc-modem-architecture.md": {
+    "ingested": "2026-12-13",
+    "pages": [
+      "Projects/Modem-CPU-Optimization.md",
+      "references/modem-phy-glossary.md"
+    ],
+    "summary": "SCU (Snoop Control Unit) & NoC (Network-on-Chip) modem architecture deep dive"
   }
 }

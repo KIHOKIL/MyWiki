@@ -4,6 +4,11 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-13 23:42] ORGANIZE: Execute Full 3-Step `wiki-organize` Pipeline (Manifest Sync · Cross-Link · Index · 5/5 Maintenance Loop)
+  - **Step 1 (`wiki-ingest`):** Verified `_raw/` (0 pending drafts), registered 2 new TechStudy archive notes (`20261213_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa.md`, `20261213_scu-and-noc-modem-architecture.md`) in `.manifest.json` (56 entries total), and linked them in [[Projects/Modem-CPU-Optimization]].
+  - **Step 2 (`generate-index`):** Rebuilt all 6 `_sources/` subfolder indexes and master `_sources/_index.md` (120 source files: Study 72, News 27, Projects 14, Books 4, Clippings 3).
+  - **Step 3 (`wiki-lint & Maintenance Loop`):** Audited 130 knowledge pages (`broken_links=0`, `missing_frontmatter=0`, `orphans=0`) and verified 5/5 suites ALL GREEN (`run_maintenance_loop.py`).
+
 - [2026-12-13 23:35] UPDATE: Finalize Option A Titles (`1+4`, Remove `1CC` from Task 1) & 41-Person + Tech TL Governance Roster (`Power KPI 3` · `Direct PMO 3` · `5 Groups 35`)
   - Updated Report #B4 (`MyWiki` & `KIHOKIL/Report`), `synthesis/6g-cross-layer-modem-architecture-strategy.md`, `Report/tech-research/index.html`, `Report/README.md`, and `hot.md` with anonymized public-safe roles (`기술 TL(간사)`, `직속(PMO·아키텍처 3명)`, `Power KPI(3명)`), `180.4~188.6 PM` schedule, and Multi-RAT SW Reuse / Power KPI DVFS scope inside `과제 0`.
 

@@ -42,7 +42,10 @@ summary: "L1(PHY 제어)·L2(데이터 플레인)·L3(프로토콜)·RTOS 전체
 - **Report #B1 (글로벌 4대 벤더 벤치마킹):** [[_sources/Study/Modem-CPU-Architecture/04_Competitor-Benchmarking/20261206_Global_Modem_CPU_Benchmarking_Qualcomm_MediaTek_AppleC1_ARM|Qualcomm · MediaTek · Apple C1/C2 · ARM/Exynos 5410 벤치마킹 (99/100)]]
 - **Report #B2 (RISC-V 서브시스템):** [[_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261206_RISCV_Modem_Scalar_Vector_Subsystem_Deep_Research|차세대 모뎀용 RISC-V 스칼라·벡터 서브시스템 Deep Research (98/100)]]
 - **Report #B3 (8×A55 `5+3` 진단 & 4대 Audit):** [[_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_Transition_Strategy_MSP_MVP_and_TF_Roadmap|8×Cortex-A55 심층 진단 · MSP/MVP 전환 전략 & TF 로드맵]] · [[_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_8xA55_4_Quantitative_Audits_Playbook|실리콘 동결 전 4대 정량 Audit 실행 체크시트]]
-- **Report #B4 (선행 과제 셋업 바이블):** [[_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal|6G 모뎀 Cross-Layer 선행 과제 셋업 방법론 · Confluence 원고 · 계획서 & 12대 기능과제]]
+- **Report #B4 (2027 공식 제안서 & 셋업 바이블):** [[_sources/Study/Modem-CPU-Architecture/05_Optimization-Methodology/20261209_6G_Cross_Layer_PreStudy_Setup_Confluence_and_Executive_Proposal|2027 6G 모뎀 선행 과제 제안서(1+4 과제 · 41명+기술TL · Phase 1 첫 단추 가이드) · Confluence 원고 & 15대 기능과제]]
+- **Tech Study 누적 아카이브 (`IssueOps` 미러링):**
+  - [[_sources/Study/Modem-CPU-Architecture/01_CPU-Core-and-ISA/20261213_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa|ARM A55~C1-Nano/R82 · MTE · Custom vs ARM 판단 & 핵심 6대 Q&A]]
+  - [[_sources/Study/Modem-CPU-Architecture/02_Memory-Bus-and-DMA/20261213_scu-and-noc-modem-architecture|SCU & NoC Modem Architecture 스터디 노트]]
 
 ## 연관 개념 및 프로젝트
 - [[synthesis/6g-cross-layer-modem-architecture-strategy|6G Cross-Layer 모뎀 아키텍처 전환 종합 합성 (Synthesis)]]
