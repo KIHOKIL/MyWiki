@@ -102,6 +102,64 @@ flowchart LR
 
 - **2027 선행 과제(`과제 1` + `과제 2`) Killer Benchmark 적용:** `UCI-on-PUSCH`를 `과제 1(MSP HW-SW Co-design)`과 `과제 2(MAC HW Offload)`의 대표 합동 검증 시나리오로 지정하면, 가장 어려운 결합 케이스에서 `MSP ↔ MAC HW ↔ UL Multiplexer HW` 경계를 실증할 수 있다.
 
+## 4. 선도 기업 설계 방향 도식: 3GPP UCI 결합 · Payload Size 결정 · 타이밍 End-to-End 시퀀스
+Qualcomm(`Hexagon L1FW`)·MediaTek·Apple 등 선도 모뎀의 핵심 설계 방향은 **'순차 대기(Sequential Wait)를 없애고, 3GPP 표준의 크기·결합 판단과 실제 비트 생성을 시간축(`K0/K1/K2`, `N1/N2`) 위에서 3갈래 병렬 파이프라인으로 쪼개어 전송 직전 HW에서 단일 결합'**하는 것이다.
+
+아래 시퀀스 다이어그램은 **RRC 사전 적재(Phase 0) ➔ DCI 수신 및 UCI 충돌·크기·RE 예약 판정(Phase 1) ➔ MAC/LDPC · DL HARQ · CSI 3중 병렬 실행 ➔ `O_ACK <= 2bit` Puncturing vs `> 2bit` Rate-Matching 분기 및 100% HW 발사(Phase 2)**의 전체 흐름을 시간 순서대로 보여준다.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L1Host as Host L1/RRC (Slow-Path)
+    participant PDCCH as PDCCH/DL HW (Polar·LDPC)
+    participant MSP as MSP / mDSP (Control·Sizing)
+    participant LMAC as L2 HW LMAC + UL LDPC
+    participant MVP as MVP / Vector DSP (CSI)
+    participant ULMUX as UL UCI/PUSCH Mux HW + RF
+
+    Note over L1Host,MSP: Phase 0 — RRC Reconfig 시점 (수십 ms 전, 1회만 IPC)
+    L1Host->>MSP: Pre-Compiled Compact LUT 적재 (beta_offset, K1/K2, HARQ Codebook, CSI Config)
+
+    Note over PDCCH,ULMUX: Phase 1 — Slot n: DCI 수신 & 크기·결합 즉시 판정 (실제 값 대기 X)
+    PDCCH->>MSP: DCI 0_1 (UL Grant, K2, CSI Req) + DCI 1_1 (DL, K1)
+    MSP->>MSP: ① 충돌 판정 (TS 38.213 9.2.5): PUCCH vs PUSCH 중첩 -> UCI-on-PUSCH 결정
+    MSP->>MSP: ② Size & RE 예약 (TS 38.212 6.3.2): O_ACK, O_CSI1 -> Q_ACK, Q_CSI1, G_ULSCH 선계산
+
+    par 3중 병렬 파이프라인 동시 착수 (선도 기업 핵심: 순차 대기 제거)
+        Note over MSP,LMAC: [경로 A] UL-SCH MAC Data 선행 (N2 예산)
+        MSP->>LMAC: Lock-Free UL Grant (TB Size, MCS, G_ULSCH, Deadline n+K2)
+        LMAC->>LMAC: HW LMAC TB 조립 + CRC + CB 분할 + LDPC Enc -> SRAM 대기 (Zero-Copy)
+    and
+        Note over PDCCH,ULMUX: [경로 B] DL PDSCH -> HARQ-ACK Late-Binding (N1/K1 예산)
+        PDCCH->>PDCCH: PDSCH LDPC 디코딩 + CRC 판정
+        PDCCH->>ULMUX: HARQ-ACK 비트 (O_ACK) HW 직결 -> UL UCI Buffer
+    and
+        Note over MSP,MVP: [경로 C] Aperiodic CSI Part 1/2 계산 & 동적 Drop
+        MSP->>MVP: CSI-RS LUT 인덱스 O(1) 트리거
+        MVP->>MSP: CSI Part 1 (RI 확정) -> O_CSI2 실제 길이 통보
+        MSP->>MSP: ③ 용량 초과 시 TS 38.214 우선순위로 CSI Part 2 Drop/Truncate 판정
+        MVP->>ULMUX: 확정된 CSI Part 1 + Part 2 비트 -> UL UCI Buffer
+    end
+
+    Note over MSP,ULMUX: Phase 2 — Slot n+K2 직전: 단일 Descriptor 발사 & 100% HW 결합
+    MSP->>ULMUX: Single Multiplexer Descriptor (Q_ACK, Q_CSI1/2, Puncturing vs RM Flag)
+    alt O_ACK <= 2 bits (HW Puncturing)
+        ULMUX->>ULMUX: UL-SCH Rate-Match 유지 + 예약 RE에 HARQ-ACK 덮어쓰기 (Puncturing)
+    else O_ACK > 2 bits 또는 CSI 포함 (HW Rate-Matching)
+        ULMUX->>ULMUX: UCI Polar/RM Enc + UL-SCH Rate-Match around UCI + DMRS 회피 RE 인터리빙
+    end
+    ULMUX->>ULMUX: Scrambling -> Modulation -> IFFT -> RF MCU Time-Tag 발사
+```
+
+| 판단 / 실행 단계 | 3GPP 표준 근거 | 수행 주체 | 선도 기업 설계 핵심 (왜 이 주체가 맡는가?) |
+| :--- | :--- | :--- | :--- |
+| **① PUCCH vs PUSCH 충돌 판정** | `TS 38.213` 9.2.5 | **`MSP`** (Slot Board 조회) | 시간축 캘린더(`[Slot % N]`)에서 동일 슬롯 중첩 여부를 O(1) 비트마스크로 즉시 판정해 `UCI-on-PUSCH` 피기백(Piggyback) 결정 |
+| **② Payload Size & RE 예약량 산출** | `TS 38.212` 6.3.2.4 | **`MSP`** (LUT 조회) | `beta_offset`과 `O_ACK`/`O_CSI1`으로 `Q'_ACK`, `Q'_CSI1`, `G_ULSCH`를 먼저 확정해야 **MAC/LDPC가 HARQ-ACK 도착 전 즉시 출발** 가능 |
+| **③ CSI Part 2 동적 길이 & Drop** | `TS 38.214` 5.2.3 | **`MVP` ➔ `MSP`** | `Part 1`의 RI 값에 따라 `Part 2` 길이가 바뀜. `MVP`가 RI를 뽑는 즉시 `MSP`가 3GPP 우선순위 테이블로 초과분 Drop 비트마스크 확정 |
+| **④ HARQ-ACK Late-Binding 주입** | `TS 38.213` `N1/K1` | **`DL HW` ➔ `UL Buffer`** | `PDSCH` CRC 완료 직후 SW IPC를 거치지 않고 `UL UCI Buffer`로 직결해 `N1`·`N2` 동시 마진 극대화 |
+| **⑤ Puncturing vs Rate-Matching & RE 매핑** | `TS 38.212` 6.2.7 | **`UL Multiplexer HW`** | `O_ACK <= 2bit` 덮어쓰기(Puncturing)와 `> 2bit` 우회(Rate-Matching)·DMRS 회피 RE 인터리빙은 비트 단위 연산이므로 100% HW 전담 |
+
+
 ---
 ## 🔗 연관 문서
 - [[Projects/Modem-CPU-Optimization|모뎀 전체 SW & CPU 최적화 프로젝트]]
