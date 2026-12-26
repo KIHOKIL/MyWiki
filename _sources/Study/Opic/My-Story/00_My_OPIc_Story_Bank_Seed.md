@@ -8,7 +8,7 @@ tags:
   - visibility/public
 sources:
   - "오픽노잼 (1).pptx (134 slides, 1차 IH 대본 정제)"
-  - "https://kihokil.github.io/Report/study/opic-my-story/"
+  - "https://kihokil.github.io/Report/study/opic/my-story/"
 created: 2026-12-26
 updated: 2026-12-26
 summary: "1차 IH 달성 대본(오픽노잼 134슬라이드)과 Survey 10대 선택 항목을 문법 교정·익명화하여 구축한 나의 OPIc AL 진화형 스토리북 Seed."
