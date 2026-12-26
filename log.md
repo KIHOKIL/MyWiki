@@ -4,6 +4,11 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-26 21:50] FEAT: Merge Priority-1 ChatGPT AL + YouTube AL Expressions into My OPIc Story Bank (11 Themes · 89 Questions)
+  - Applied strict 2-tier merge policy across `KIHOKIL/Report/study/opic/my-story/` (`stories.json`, `stories_data.js`, `index.html`) and mirrored to `MyWiki/_sources/Study/Opic/My-Story/00_My_OPIc_Story_Bank_Seed.md`:
+    - **Priority 1 (`🥇 ChatGPT + YT AL`, 67 Qs):** `intro-kai` (2 Qs, ChatGPT AL primary), `survey-music` (20 Qs · 7 Combos), `survey-movie` (15 Qs · 5 Categories), `survey-park` (15 Qs · 5 Categories), `survey-beach` (15 Qs · 5 Categories) — all grammar-checked & 0% PII verified.
+    - **Priority 2 (`🥈 오픽노잼 PPT + YT AL`, 22 Qs):** `survey-house-staycation` (4), `survey-overseas-travel` (3), `survey-cafe-cooking` (2), `unexpected-pack` (6), `roleplay-master` (4), `toolkit-fillers-escape` (3) retained cleanly as fallback until ChatGPT packs arrive.
+
 - [2026-12-26 21:35] CI + MAINTENANCE: Wire 7-Gate OPIc v3.0 EDD & 5-Gate TechStudy EDD into GitHub Actions CI & Unified Maintenance Loop (7/7 ALL GREEN)
   - Upgraded `KIHOKIL/Report/.github/workflows/sys_opic_study_ci.yml` (`Report EDD & Maintenance CI Gatekeeper`) to trigger on all OPIc/MyStory/TechStudy/PWA paths and run all 3 suites (`test_opic_study_edd.py`, `test_opic_upgrade_edd.py`, `test_tech_study_edd.py`).
   - Upgraded `MyWiki/scripts/run_maintenance_loop.py` from 5/5 to **7/7 Suites ALL GREEN** (added Check #6 `7-Gate OPIc v3.0 Upgrade EDD`, Check #7 `5-Gate TechStudy EDD`, and `agent_opic_mystory.yml` Owner-Only/`[MyStory]` static guard).

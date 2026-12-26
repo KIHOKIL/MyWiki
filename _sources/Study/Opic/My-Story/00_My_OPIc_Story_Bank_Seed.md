@@ -25,17 +25,7 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 ## 🎯 Survey 핵심 자기소개 (Self-Introduction)
 - **테마 뼈대:** Kai 소개 · 퇴근 후 클래식 음악 · 가족과 영화/여행 · 3-bedroom 아파트 거주.
 
-### Q1 자기소개 (`v1.0 AL` · 오픽노잼 `S005·S011`)
-> **Q:** Let's start the interview now. Tell me something about yourself.
-- **결합 AL 표현:** `suit my mood` · `wrap it all up`
-1. **[오프닝 · 이름 소개]** Hi Eva, [nice to meet you]! / You can just call me [Kai], / since it's short and [super easy to pronounce].  
-   - *안녕 Eva, 만나서 반가워요! 짧고 발음하기 쉬우니까 그냥 Kai라고 불러주세요.*
-2. **[취미 · 일상 루틴]** When it comes to [unwinding after a long day], / I usually put on classical music that [suits my mood], / which really helps me [clear my head].  
-   - *긴 하루를 마치고 휴식할 때면 기분에 맞는 클래식 음악을 틀어놓는데, 머리를 식히는 데 정말 도움이 돼요.*
-3. **[가족 · 마무리]** To [wrap it all up], I live with my family in a cozy apartment, / and honestly, watching movies or traveling with my sons / are the moments I [truly treasure].  
-   - *정리하자면 가족들과 아늑한 아파트에 살고 있고, 아들들과 영화를 보거나 여행을 가는 게 제가 정말 소중히 여기는 순간들이에요.*
-
-### 💬 ChatGPT · AL 자기소개 (`v1.0 ChatGPT AL` · 오픽노잼 `ChatGPT AL`)
+### Q1 · 💬 ChatGPT AL 자기소개★ (`v1.0 ChatGPT AL` · 오픽노잼 `ChatGPT AL`)
 > **Q:** Hi, how are you? Can you tell me a little bit about yourself?
 - **결합 AL 표현:** `I'm really into ~` · `talented people from different backgrounds` · `family-oriented` · `unwind (태엽을 풀다)` · `clear my mind` · `take a break from ~`
 1. **[오프닝 · 직업 & 팀 리딩]** Hi, nice to meet you! / Well, my name is [Kai], / and I'm a software engineer working for a [global IT company]. / I currently lead a team that develops mobile communication software. / It's a pretty challenging job, / but I enjoy solving problems and working with [talented people from different backgrounds].  
@@ -47,117 +37,511 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 4. **[세련된 마무리]** So, that's a little bit about me. / I guess I'm someone who enjoys both / a [challenging career] and a [relaxing personal life]!  
    - *여기까지가 제 소개입니다. 저는 도전적인 커리어와 여유로운 개인 생활을 모두 즐기는 사람인 것 같아요!*
 
-
-## 🎯 Survey 핵심 영화보기 (Movie — 4대 예상 질문)
-- **테마 뼈대:** 백화점 영화관(집 바로 옆) · 연 2~3회 아들들과 방문 · 어벤져스 엔드게임 · 크리스마스 추첨 피규어 당첨 · OTT(넷플릭스/디즈니+) 변화.
-
-### Q1 습관·장소 (`v1.0 AL` · 오픽노잼 `S030·S031`)
-> **Q:** Do you like watching movies? Who do you usually go with, and where do you watch them?
-- **결합 AL 표현:** `I'd have to say` · `What makes it special is`
-1. **[솔직한 빈도 오프닝]** To be honest, [I'd have to say] I don't hit the theater all that often / — maybe [two or three times a year].  
-   - *솔직히 말씀드리면 영화관에 그렇게 자주 가지는 않아요. 일 년에 두세 번 정도죠.*
-2. **[동행 · 집 옆 백화점 극장]** Whenever I do go, though, I always go with [my sons]. / We live [right next to a department store] with a theater inside, / so it's [super convenient] to walk right over.  
-   - *그래도 갈 때마다 항상 아들들과 같이 가요. 집 바로 옆 백화점 안에 극장이 있어서 걸어가기 엄청 편하거든요.*
-3. **[의미 마무리]** [What makes it special is] not just the big screen, / it's the quality time with my kids that I [really treasure].  
-   - *그걸 특별하게 만드는 건 단순히 큰 화면이 아니라, 아이들과 보내는 정말 소중한 시간이에요.*
-
-### Q2 최근 본 영화 (`v1.0 AL` · 오픽노잼 `S032`)
-> **Q:** Tell me about the last movie you watched. What was it about and how did you feel?
-- **결합 AL 표현:** `The first thing that comes to mind` · `beyond words / mind-blowing`
-1. **[도입 · 어벤져스 엔드게임]** [The first thing that comes to mind] / is watching [Avengers: Endgame] at the theater with my sons.  
-   - *가장 먼저 떠오르는 건 아들들과 극장에서 어벤져스: 엔드게임을 본 거예요.*
-2. **[장면 묘사 · 몰입감]** The action scenes and visual effects were literally [mind-blowing], / and the emotional ending was [beyond words].  
-   - *액션 장면과 시각 효과가 말 그대로 입이 떡 벌어질 정도였고, 감동적인 결말은 말로 다 표현하기 어려웠어요.*
-3. **[감상 마무리]** We couldn't stop talking about our favorite heroes on the way home. / It was [an unforgettable family outing].  
-   - *집에 오는 내내 좋아하는 히어로 얘기를 멈출 수가 없었죠. 정말 잊지 못할 가족 나들이였어요.*
-
-### Q3 기억에 남는 경험 (`v1.0 AL` · 오픽노잼 `S033`)
-> **Q:** Tell me about a memorable experience you have had at a movie theater. What happened?
-- **결합 AL 표현:** `What made the event more special was` · `I felt really touched and happy`
-1. **[도입 · 크리스마스 극장 이벤트]** Oh, I definitely have a fun story! / A while back, I joined a [Christmas event] at our neighborhood theater.  
-   - *아, 정말 재미있는 에피소드가 하나 있어요! 예전에 동네 영화관에서 크리스마스 이벤트에 참여했거든요.*
-2. **[반전 · 추첨 피규어 당첨]** [What made the event more special was] a surprise raffle right after the credits. / Believe it or not, I [actually won a miniature hero figure]!  
-   - *그 이벤트를 더 특별하게 만든 건 엔딩 크레딧 직후 깜짝 추첨이었어요. 믿거나 말거나 제가 미니어처 히어로 피규어에 당첨된 거예요!*
-3. **[감정 마무리]** When I handed it to my sons, they were [over the moon], / and honestly, [I felt really touched and happy] seeing their big smiles.  
-   - *아들들에게 건네줬더니 날아갈 듯이 기뻐했고, 솔직히 활짝 웃는 얼굴을 보니 저도 정말 뭉클하고 행복했어요.*
-
-### Q4 비교·OTT 트렌드 (`v1.0 AL` · 오픽노잼 `S034·S035`)
-> **Q:** Do you prefer watching movies at home or in the theater? How have movie habits changed compared to the past?
-- **결합 AL 표현:** `back in the day` · `thanks to advances in technology` · `has become much more popular`
-1. **[과거 시제 비교]** [Back in the day], my options were [super limited]. / If I wanted to catch a new release, I [had to line up at the theater].  
-   - *예전에는 선택지가 정말 제한적이었어요. 신작을 보려면 무조건 극장에 가서 줄을 서야 했죠.*
-2. **[현재 OTT 트렌드]** Nowadays, [thanks to advances in technology], / streaming platforms like Netflix and Disney+ [have become much more popular].  
-   - *요즘에는 기술 발전 덕분에 넷플릭스나 디즈니+ 같은 스트리밍 플랫폼이 훨씬 더 대중화되었어요.*
-3. **[결론 · 균형 의견]** I still love the theater for big blockbusters, / but for everyday convenience, [streaming at home on the couch] is hard to beat.  
-   - *대작 블록버스터는 여전히 극장이 좋지만, 일상적인 편리함 면에서는 집 소파에서 스트리밍으로 보는 걸 따라올 게 없네요.*
+### Q2 · 📜 오픽노잼 PPT 원본 AL (`v1.0 AL` · 오픽노잼 `S005·S011`)
+> **Q:** Let's start the interview now. Tell me something about yourself.
+- **결합 AL 표현:** `suit my mood` · `wrap it all up`
+1. **[오프닝 · 이름 소개]** Hi Eva, [nice to meet you]! / You can just call me [Kai], / since it's short and [super easy to pronounce].  
+   - *안녕 Eva, 만나서 반가워요! 짧고 발음하기 쉬우니까 그냥 Kai라고 불러주세요.*
+2. **[취미 · 일상 루틴]** When it comes to [unwinding after a long day], / I usually put on classical music that [suits my mood], / which really helps me [clear my head].  
+   - *긴 하루를 마치고 휴식할 때면 기분에 맞는 클래식 음악을 틀어놓는데, 머리를 식히는 데 정말 도움이 돼요.*
+3. **[가족 · 마무리]** To [wrap it all up], I live with my family in a cozy apartment, / and honestly, watching movies or traveling with my sons / are the moments I [truly treasure].  
+   - *정리하자면 가족들과 아늑한 아파트에 살고 있고, 아들들과 영화를 보거나 여행을 가는 게 제가 정말 소중히 여기는 순간들이에요.*
 
 
-## 🎯 Survey 핵심 공원 · 조깅/걷기 (Park & Walking — 4대 예상 질문)
-- **테마 뼈대:** 집에서 도보 10분 공원 · 조깅/걷기로 머리 식히기 · 아이들과 스케이트/자전거/배드민턴/캐치볼 · 과거 단순 공원 ➔ 현재 반려견/시설 확대.
+## 🎯 Survey 핵심 영화보기 (Movie — 15대 AL 질문 · 5 Categories)
+- **테마 뼈대:** 연 2~3회 두 아들과 집 근처 백화점 영화관 · 슈퍼히어로/액션 선호 · 어벤져스: 엔드게임 · 크리스마스 추첨 미니어처 피규어 당첨★ · 중학교 다이하드 ➔ 현재 OTT(넷플릭스/디즈니+) 변화.
 
-### Q1 공원 묘사·선호 (`v1.0 AL` · 오픽노잼 `S038·S041`)
-> **Q:** Do you like going to parks? Describe the park you usually go to and why you like it.
-- **결합 AL 표현:** `What I also love is that` · `clear my head`
-1. **[위치 · 접근성]** Oh, absolutely! Luckily, there's a gorgeous park / located [just a ten-minute walk from my home], / so I can [save tons of time] whenever I want to head out.  
-   - *그럼요, 정말 좋아해요! 다행히 집에서 걸어서 딱 10분 거리에 멋진 공원이 있어서 나가고 싶을 때마다 시간을 엄청 아낄 수 있어요.*
-2. **[조깅·걷기 & 아이들과 활동]** When I [go for a brisk walk or light jog] there, / I feel like I can [clear my head and forget all my stress]. / [What I also love is that] I can ride bikes, play badminton, or play catch with my kids.  
-   - *거기서 빠르게 걷거나 가볍게 조깅을 하면 스트레스를 다 잊고 머리를 식힐 수 있어요. 또 좋은 점은 아이들과 자전거를 타거나 배드민턴, 캐치볼을 할 수 있다는 거예요.*
-3. **[마무리]** Having a green space like that nearby / really [improves my quality of life].  
-   - *집 근처에 그런 녹지 공간이 있다는 게 삶의 질을 정말 높여주더라고요.*
+### 1·Q1 취향·장르 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you like watching movies? What kind of movies do you usually watch?
+- **결합 AL 표현:** `not a huge movie fan` · `go for (YT)` · `the pace is fast` · `courage, sacrifice, and justice`
+1. **[도입 · 핵심 답변]** Well, to be honest, I'm [not a huge movie fan], and I don't watch movies that often. Maybe two or three times a year.  
+   - *솔직히 엄청난 영화광은 아니라 연 2~3회 정도 보지만, 볼 때는 주로 슈퍼히어로 액션 영화를 고릅니다.*
+2. **[구체적 상황 · 전개]** But whenever I do watch a movie, I usually go for action movies, especially superhero movies. I enjoy them because the stories are easy to follow, [the pace is fast], and the special effects are absolutely amazing.  
+   - *전개가 빠르고 특수효과가 놀라울 뿐 아니라 용기·희생·정의 같은 의미 있는 메시지가 담겨 있어 정말 좋아해요.*
+3. **[디테일 · 감정 확장]** You know, I find it really exciting to watch heroes fight against villains and save the world. What I like even more is that these movies often have meaningful messages about [courage, sacrifice, and justice].  
+   - **
+4. **[AL 마무리 · 정리]** So, even though I don't watch movies very often, action movies are definitely my favorite.  
+   - **
 
-### Q2 한국인 공원 활동 (`v1.0 AL` · 오픽노잼 `S039·S042`)
-> **Q:** What do people in your country usually do when they go to parks?
-- **결합 AL 표현:** `It really depends on` · `on the go`
-1. **[도입 · 다양한 풍경]** In Korea, parks are [always full of life], / and what people do [really depends on their age and mood].  
-   - *한국 공원은 항상 활기가 넘치는데, 사람들이 하는 일은 나이와 기분에 따라 정말 다양해요.*
-2. **[휴식 vs 활동 묘사]** Some folks just sit on the grass or benches, / sipping coffee and [catching up with friends]. / Meanwhile, others use the [outdoor exercise equipment] or jog along the river.  
-   - *어떤 사람들은 그냥 잔디나 벤치에 앉아 커피를 마시며 친구들과 수다를 떨고, 또 다른 사람들은 야외 운동기구를 쓰거나 강변을 따라 조깅을 해요.*
-3. **[마무리]** Even people who are constantly [on the go] / stop by parks to [take a breather].  
-   - *늘 바쁘게 움직이는 사람들도 잠깐 숨을 돌리러 공원에 들르곤 하죠.*
+### 1·Q2 동반·장소 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Who do you usually watch movies with, and where do you watch them?
+- **결합 AL 표현:** `spend quality time (YT)` · `large bucket of popcorn` · `make happy memories`
+1. **[도입 · 핵심 답변]** I usually watch movies with my two sons. Actually, it's one of the activities we really enjoy doing together as a family.  
+   - *주로 두 아들과 함께 아파트 근처 백화점 안 영화관에 가요. 가까워서 이동이 아주 편합니다.*
+2. **[구체적 상황 · 전개]** Luckily, there's a movie theater inside a department store near our apartment, so it's very convenient for us to go there. We don't have to drive very far or spend much time getting there.  
+   - *항상 라지 팝콘을 사고 끝나면 외식을 하기도 하는데, 단순한 관람을 넘어 아이들과 의미 있는 시간(spend quality time)을 보내는 소중한 기회예요.*
+3. **[디테일 · 감정 확장]** Whenever we go to the theater, we always buy a [large bucket of popcorn] because we all love it. Sometimes, after the movie, we go out for dinner together.  
+   - **
+4. **[AL 마무리 · 정리]** For me, it's not just about watching a movie. It's also a great opportunity to [spend quality time] with my kids and [make happy memories].  
+   - **
 
-### Q3 공원의 과거·현재 변화 (`v1.0 AL` · 오픽노잼 `S043`)
-> **Q:** How have parks in your country changed compared to the past?
-- **결합 AL 표현:** `back then` · `has become much more common`
-1. **[과거 공원 회상]** [Back then], neighborhood parks were [pretty basic] / — mostly just a few trees, benches, and a small playground.  
-   - *예전에는 동네 공원이 꽤 단순했어요. 대부분 나무 몇 그루에 벤치, 작은 놀이터 정도가 다였죠.*
-2. **[현재 변화 (반려견·시설)]** These days, though, walking dogs in the park [has become much more common], / and there are even [dedicated pet zones] and clean jogging tracks.  
-   - *하지만 요즘에는 공원에서 반려견을 산책시키는 게 훨씬 흔해졌고, 심지어 반려견 전용 구역이나 깔끔한 조깅 트랙까지 생겼어요.*
-3. **[느낌 마무리]** Overall, parks have evolved into [true community hubs] / for everyone — including pets!  
-   - *전반적으로 공원이 반려동물까지 포함한 모두를 위한 진정한 커뮤니티 공간으로 발전했어요!*
+### 1·Q3 빈도 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How often do you go to the movie theater?
+- **결합 AL 표현:** `I'd say (YT)` · `take a break from` · `daily routine` · `on the big screen`
+1. **[도입 · 핵심 답변]** Well, I don't go to the movie theater very often. I'd say maybe two or three times a year.  
+   - *업무로 바빠서 연 2~3회 정도만 극장에 가지만, 시간이 날 때 아들들과 근처 영화관에서 액션 영화를 봅니다.*
+2. **[구체적 상황 · 전개]** Since I'm usually pretty busy with work, I don't have much free time to watch movies. But when I do have some time, I sometimes take my sons to a nearby theater.  
+   - *거창한 계획 없이도 일상에서 잠시 벗어나(take a break from) 가족과 즐거운 시간을 보내기 좋아요.*
+3. **[디테일 · 감정 확장]** We usually choose an action movie, buy some popcorn, and enjoy the movie [on the big screen].  
+   - **
+4. **[AL 마무리 · 정리]** I think going to the theater is a nice way to [take a break from] our [daily routine]. It's also a simple way to spend time together without having to plan anything special.  
+   - **
+
+### 1·Q4 선호 배우 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Who is your favorite actor or actress? Why do you like them?
+- **결합 AL 표현:** `tend to like (YT)` · `make their characters believable` · `bring a lot of energy`
+1. **[도입 · 핵심 답변]** Actually, I don't really follow a particular actor or actress. I'm more interested in the story and the overall quality of a movie than in who stars in it.  
+   - *특정 배우 팬이라기보다 스토리와 작품 완성도를 더 중요하게 봐요.*
+2. **[구체적 상황 · 전개]** Since I enjoy action and superhero movies, I tend to like actors who can [make their characters believable] and [bring a lot of energy] to the screen.  
+   - *캐릭터에 생동감과 에너지를 불어넣고 용기와 희생을 보여주는 영웅 서사를 특히 좋아합니다.*
+3. **[디테일 · 감정 확장]** I especially enjoy watching characters who show courage, protect others, and make sacrifices for the people they care about.  
+   - **
+4. **[AL 마무리 · 정리]** I guess that's why I enjoy superhero movies so much. For me, a good character and a meaningful story are much more important than having a famous actor.  
+   - **
+
+### 2·Q5 최근 영화★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about the last movie you watched. What was it about?
+- **결합 AL 표현:** `spectacular action scenes` · `touching storyline` · `sacrifice themselves` · `great family experience`
+1. **[도입 · 핵심 답변]** One movie that I remember watching with my sons was Avengers: Endgame. / We went to a movie theater near our home, and it was a fantastic experience. The movie had [spectacular action scenes], impressive special effects, and a really [touching storyline].  
+   - *아들들과 집 근처 극장에서 본 '어벤져스: 엔드게임'이 기억에 남아요. 화려한 액션과 감동적인 스토리가 정말 훌륭했습니다.*
+2. **[구체적 디테일 · 이유]** What impressed me most was how the superheroes worked together and were willing to [sacrifice themselves] to protect others. / I thought that was a really powerful message. It reminded me that teamwork, courage, and responsibility are important in real life, too.  
+   - *영웅들이 팀워크로 뭉쳐 타인을 위해 희생하는 모습이 현실의 책임감과 용기를 떠올리게 했고, 영화 후 아들들과 최애 장면을 얘기하며 멋진 가족 추억을 만들었어요.*
+3. **[감정 · AL 마무리]** My sons and I really enjoyed the movie, and we talked about our favorite scenes afterward. It was definitely more than just an entertaining movie. It was a [great family experience].  
+   - **
+
+### 2·Q6 크리스마스 추첨★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about a memorable movie experience you have had. Why was it special?
+- **결합 AL 표현:** `win a raffle` · `my number was called` · `absolutely thrilled` · `turned into a special family memory`
+1. **[도입 · 핵심 답변]** Oh, I have a really fun memory related to a movie theater. / A while ago, I went to a special Christmas event at a movie theater. After the movie, they held a raffle for the audience.  
+   - *크리스마스 특별 영화관 이벤트에서 관람 후 관객 추첨(raffle)이 있었는데, 평소 뽑기 운이 없는데도 제 번호가 불려 미니어처 슈퍼히어로 피규어에 당첨됐어요!*
+2. **[구체적 디테일 · 이유]** I didn't really expect anything because I'm usually not lucky when it comes to these kinds of events. But surprisingly, [my number was called], and I won a miniature superhero figure! / I was so excited, and I decided to give it to my sons as a little gift. They were [absolutely thrilled] when I gave it to them.  
+   - *아들들에게 선물했더니 너무 기뻐했고, 당첨 그 자체보다 아이들의 환한 표정이 훨씬 더 행복했습니다.*
+3. **[감정 · AL 마무리]** You know, seeing their happy faces made me feel even better than winning the prize itself. / That's why I still remember that day. It wasn't just about watching a movie. It [turned into a special family memory].  
+   - *단순한 영화 관람이 특별한 가족 추억으로 바뀐 잊지 못할 날이에요.*
+
+### 3·Q7 집 vs 극장 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you prefer watching movies at home or in a movie theater? Why?
+- **결합 AL 표현:** `from time to time` · `when it comes to` · `make a huge difference` · `nothing beats`
+1. **[도입 · 핵심 답변]** Well, these days, a lot of people prefer watching movies at home through streaming services like Netflix or Disney+. I use those services [from time to time], too. / They're really convenient because I can watch a movie whenever I want, even on my smartphone.  
+   - *넷플릭스·디즈니+ 같은 스트리밍도 가끔 이용하지만, 특히 액션 영화는 여전히 극장을 선호해요.*
+2. **[구체적 디테일 · 이유]** But personally, I still prefer going to a movie theater, especially [when it comes to] action movies. / The big screen, powerful sound, and exciting atmosphere [make a huge difference]. I also enjoy watching movies with my sons because we can share the excitement and talk about the scenes afterward.  
+   - *큰 화면과 강렬한 사운드, 그리고 아들들과 현장감을 공유하고 감상을 나누는 경험은 집에서 따라올 수 없거든요(nothing beats).*
+3. **[감정 · AL 마무리]** So, although watching movies at home is more convenient, I think [nothing beats] the experience of watching a great action movie on the big screen.  
+   - **
+
+### 3·Q8 관람 전후 루틴 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What do you usually do before or after watching a movie?
+- **결합 AL 표현:** `almost a must` · `sit back and relax` · `favorite scenes` · `simple but meaningful way`
+1. **[도입 · 핵심 답변]** Well, whenever I go to the movies with my sons, buying popcorn is [almost a must]. / We usually arrive a little early, get our tickets, and buy a large bucket of popcorn and some drinks before going into the theater.  
+   - *아들들과 영화관에 가면 조금 일찍 도착해 티켓과 라지 팝콘·음료를 사는 게 필수 루틴이에요.*
+2. **[구체적 디테일 · 이유]** During the movie, we just sit back, relax, and enjoy the show. / Afterward, we sometimes talk about our [favorite scenes] or the most exciting parts of the movie. If we're not in a hurry, we usually go out for dinner together.  
+   - *편하게 앉아(sit back and relax) 영화를 즐긴 뒤엔 최애 장면을 이야기하고 여유가 있으면 함께 저녁 식사를 합니다.*
+3. **[감정 · AL 마무리]** I really enjoy this little routine because it makes the whole movie experience more enjoyable. It's a [simple but meaningful way] to spend time with my family.  
+   - *소박하지만 가족과 함께하는 의미 있는 루틴이에요.*
+
+### 3·Q9 관람 감정 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How do you feel when you watch your favorite type of movie?
+- **결합 AL 표현:** `keep me on the edge of my seat` · `fast-paced scenes` · `recharge my energy`
+1. **[도입 · 핵심 답변]** I usually feel excited and energized when I watch action movies. / I love the [fast-paced scenes], dramatic music, and amazing special effects. They really [keep me on the edge of my seat].  
+   - *빠른 전개와 극적인 음악, 특수효과가 손에 땀을 쥐게(on the edge of my seat) 해서 신나고 활력이 생겨요.*
+2. **[구체적 디테일 · 이유]** But there's another reason I enjoy them. A lot of action movies have inspiring stories about heroes who overcome difficult situations and protect the people they love. / Sometimes, those stories make me think about real life, especially the importance of courage and sacrifice.  
+   - *역경을 이겨내고 사랑하는 사람을 지키는 영웅 이야기를 보며 현실의 용기와 희생을 떠올리고, 업무 스트레스를 잊으며 재충전합니다.*
+3. **[감정 · AL 마무리]** So, watching an action movie is a great way for me to forget about work for a while, have fun, and [recharge my energy].  
+   - **
+
+### 4·Q10 과거·현재 변화 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How have your movie-watching habits changed over the years?
+- **결합 AL 표현:** `got me interested in` · `thanks to advances in technology (YT)` · `back in the day (YT)` · `changed quite a bit`
+1. **[도입 · 핵심 답변]** Well, my movie-watching habits have [changed quite a bit] over the years. / When I was younger, I had very limited options. If I wanted to watch a newly released movie, I had to go to a movie theater.  
+   - *중학생 때 친구와 극장에서 '다이하드'를 보고 액션 영화에 빠졌던 예전엔 극장에 가야만 신작을 볼 수 있었어요.*
+2. **[구체적 디테일 · 이유]** I still remember watching Die Hard with a friend when I was in middle school. That movie really [got me interested in] action films. / But nowadays, [thanks to] advances in technology and streaming services like Netflix and Disney+, we can watch movies anytime and almost anywhere, even on our smartphones.  
+   - *요즘은 기술 발전과 OTT 덕분에(thanks to advances in technology) 언제 어디서나 보지만, 여전히 액션 영화는 큰 화면의 극장을 즐깁니다.*
+3. **[감정 · AL 마무리]** Even though streaming is much more convenient, I still enjoy going to the theater near my home. The big screen and powerful sound make action movies much more exciting. / So, technology has changed the way I watch movies, but my love for action films hasn't really changed.  
+   - *보는 방식은 달라졌어도 액션 영화에 대한 애정은 변함없어요.*
+
+### 4·Q11 혼자 vs 함께 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you prefer watching movies alone or with other people?
+- **결합 AL 표현:** `share the experience` · `much more meaningful` · `whenever we have time`
+1. **[도입 · 핵심 답변]** I definitely prefer watching movies with other people, especially with my sons.  
+   - *혼자 조용히 보는 것도 편하지만, 웃긴 장면과 액션 장면의 감동을 함께 나누고 이야기할 수 있어서 두 아들과 같이 보는 걸 훨씬 선호합니다.*
+2. **[구체적 상황 · 전개]** For me, watching a movie is more enjoyable when I can [share the experience] with someone. We can laugh at funny scenes, get excited during action scenes, and talk about the story afterward.  
+   - **
+3. **[디테일 · 감정 확장]** Of course, watching a movie alone can be relaxing, especially when I want some quiet time.  
+   - **
+4. **[AL 마무리 · 정리]** But I think sharing those moments with my family makes the experience [much more meaningful]. That's why I usually choose to go to the theater with my sons [whenever we have time].  
+   - **
+
+### 5·Q12 한국 인기 영화 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What kind of movies are popular in your country these days?
+- **결합 AL 표현:** `wide variety of` · `become much more popular (YT)` · `unique cultural elements`
+1. **[도입 · 핵심 답변]** I think people in Korea enjoy a [wide variety of] movies, but action movies, superhero movies, thrillers, and dramas are quite popular.  
+   - *한국에서는 액션·슈퍼히어로·스릴러·드라마가 고루 인기고, 최근 한국 영화 자체도 독특한 스토리와 문화 요소로 전 세계에서 큰 인기를 얻고 있어요.*
+2. **[구체적 상황 · 전개]** One reason is that people have different tastes, so there's always something for everyone.  
+   - *개인적으로는 가족과 함께 즐기기 좋은 액션 영화를 제일 좋아합니다.*
+3. **[디테일 · 감정 확장]** Also, Korean movies have become much more popular around the world. Many people are interested in Korean stories, actors, and [unique cultural elements].  
+   - **
+4. **[AL 마무리 · 정리]** Personally, I enjoy action movies the most because they're exciting and easy to enjoy with my family. I think the movie industry will continue to offer more diverse stories and experiences in the future.  
+   - **
+
+### 5·Q13 영화 출연 가정 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** If you could appear in any movie, what kind of role would you want to play?
+- **결합 AL 표현:** `sounds a little childish` · `never gives up` · `intelligence and teamwork`
+1. **[도입 · 핵심 답변]** Oh, that's an interesting question! / If I could appear in a movie, I'd love to play a superhero. I know it [sounds a little childish], but I've always enjoyed action and superhero movies.  
+   - *조금 유치하게 들릴 수도 있지만 슈퍼히어로 역할을 해보고 싶어요.*
+2. **[구체적 디테일 · 이유]** I'd like to play a character who protects his family and friends and [never gives up], even when things get really difficult. / I don't necessarily have to be the strongest character. I'd rather be someone who uses his [intelligence and teamwork] to solve problems.  
+   - *힘만 가장 센 캐릭터보다는 지혜와 팀워크로 문제를 해결하며 가족과 친구를 끝까지 지키는 영웅이 되고 싶고, 아마 아들들이 저보다 더 신나할 거예요!*
+3. **[감정 · AL 마무리]** I think that would be a really fun experience. And honestly, my sons would probably be more excited about it than I would!  
+   - **
+
+### 5·Q14 타문화 이해 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you think watching movies is a good way to learn about other cultures?
+- **결합 AL 표현:** `most enjoyable ways` · `show the full picture` · `broaden our perspective`
+1. **[도입 · 핵심 답변]** Absolutely. I think movies are one of the easiest and [most enjoyable ways] to learn about other cultures. / When we watch a movie from another country, we can naturally learn about its lifestyle, traditions, food, and social values.  
+   - *외국 영화를 보면 생활 방식·전통·음식·가족 문화를 자연스럽게 접할 수 있어 타문화를 배우는 가장 즐거운 방법이라고 생각해요.*
+2. **[구체적 디테일 · 이유]** For example, movies often show how people communicate with each other, how families spend time together, and how people deal with everyday problems. / Of course, movies don't always [show the full picture] of a culture, but they can definitely give us a starting point.  
+   - *전부를 다 보여주진 못해도 좋은 출발점이 되고, 시야를 넓히는(broaden our perspective) 데 큰 도움이 됩니다.*
+3. **[감정 · AL 마무리]** So, I think watching movies is not only entertaining but also a great way to [broaden our perspective].  
+   - **
+
+### 5·Q15 집 관람 장점 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What are the advantages of watching movies at home compared to going to the theater?
+- **결합 AL 표현:** `in advance` · `depends on the situation` · `pause the movie whenever`
+1. **[도입 · 핵심 답변]** I think the biggest advantage of watching movies at home is convenience. / You don't have to worry about traffic, parking, or buying tickets [in advance]. You can simply sit on your sofa, choose a movie, and start watching whenever you want.  
+   - *집에서 보는 가장 큰 장점은 교통·주차·예매 걱정 없이 소파에서 원할 때 보고 일시정지할 수 있는 편리함이에요.*
+2. **[구체적 디테일 · 이유]** Another advantage is that you can [pause the movie whenever] you need to. That's especially useful when you're watching with your family. / On the other hand, movie theaters offer a much bigger screen and better sound, which makes action movies more exciting.  
+   - *반면 극장은 큰 화면과 사운드가 압도적이라, 편리함이 필요할 땐 집, 아들들과 특별한 경험을 원할 땐 극장을 선택합니다.*
+3. **[감정 · AL 마무리]** So, I think it really [depends on the situation]. If I want convenience, I'd watch a movie at home. But if I want a special movie experience with my sons, I'd definitely choose the theater.  
+   - **
 
 
-## 🎯 Survey 핵심 해변가기 (Beach — 3대 예상 질문 + 차키 분실 썰)
-- **테마 뼈대:** 부산 해운대 해수욕장(황금 모래·활기) · 과거 학생(무계획 수영/술) vs 현재 가족(5곳 명소·하루 10km) · 해운대 차키 분실 사건(경찰 도움).
+## 🎯 Survey 핵심 공원 · 조깅/걷기 (Parks — 15대 AL 질문 · 5 Categories)
+- **테마 뼈대:** 집 10분 거리 동네 공원 · 주말 가족 자전거/배드민턴/캐치볼/간식 · 클래식 피아노 음악 분수 쇼★(마법 같은 야경) · 봄 벚꽃/가을 단풍 · 도시 공원의 가치와 워라밸 재충전.
 
-### Q1 선호 해변 묘사 (`v1.0 AL` · 오픽노잼 `S046·S049`)
-> **Q:** Do you like going to the beach? Describe your favorite beach and what makes it special.
-- **결합 AL 표현:** `What makes it special is` · `gorgeous / beyond words`
-1. **[해운대 소개]** Oh, absolutely! My favorite beach is [Haeundae Beach] down in Busan / — easily [one of the most famous beaches] in Korea.  
-   - *그럼요! 제가 제일 좋아하는 해변은 부산 해운대 해수욕장이에요. 한국에서 손꼽히는 유명한 해변이죠.*
-2. **[시각적·분위기 묘사]** In the summer, it's packed with families and tourists, / and the energy is just [electric]. / The wide golden sand and clear blue water are honestly [gorgeous].  
-   - *여름이면 가족들과 관광객들로 북적이고 활기가 넘쳐요. 넓은 황금빛 모래사장과 맑은 바다는 정말 눈부시게 멋져요.*
-3. **[마무리]** [What makes it special is] that you get both a [breathtaking ocean view] / and amazing city restaurants right behind you.  
-   - *해운대가 특별한 이유는 숨 막히는 바다 전망과 바로 뒤편의 멋진 도시 맛집들을 동시에 즐길 수 있다는 점이에요.*
+### 1·Q1 선호·이유 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you like going to parks? Why or why not?
+- **결합 AL 표현:** `go for a walk` · `run around and have fun` · `recharge both physically and mentally` · `feel fully recharged (YT)`
+1. **[도입 · 핵심 답변]** Yes, absolutely! I really enjoy spending time in parks, especially when I need a break from my busy [daily routine]. / Luckily, there's a beautiful park about ten minutes from my home, so it's really convenient to get there.  
+   - *집에서 10분 거리에 예쁜 공원이 있어 바쁜 일상에서 잠시 쉬고 싶을 때 자주 가요.*
+2. **[구체적 디테일 · 이유]** I usually [go for a walk] or do some light exercise. Sometimes I take my kids with me, and we ride bikes, play badminton, or just [run around and have fun]. / One thing I really love about parks is the atmosphere. I can see beautiful trees, colorful flowers, and even cute dogs and cats. It just makes me feel relaxed and refreshed.  
+   - *산책이나 가벼운 운동을 하거나 아이들과 자전거·배드민턴을 즐기며 나무와 꽃, 귀여운 반려동물을 보면 몸과 마음이 동시에 재충전됩니다.*
+3. **[감정 · AL 마무리]** So, for me, going to a park is one of the easiest ways to [recharge both physically and mentally].  
+   - **
 
-### Q2 과거 vs 현재 해변 비교 (`v1.0 AL` · 오픽노잼 `S057·S130`)
+### 1·Q2 한국인 활동 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What do people usually do at parks in your country?
+- **결합 AL 표현:** `get some fresh air` · `become really popular lately (YT)` · `something for everyone`
+1. **[도입 · 핵심 답변]** Well, people in Korea enjoy doing all kinds of activities in parks. / Some people simply sit on the grass or on a bench, enjoy the fresh air, and chat with their friends or family.  
+   - *한국 사람들은 공원에서 잔디밭이나 벤치에 앉아 쉬기도 하고, 산책·조깅·자전거·야외 운동기구로 활기차게 운동해요.*
+2. **[구체적 디테일 · 이유]** Others go there to stay active. They take walks, go jogging, ride bikes, or use outdoor exercise equipment. / Actually, I've noticed that running groups have become really popular lately. It's quite common to see groups of people jogging together, especially in the evenings.  
+   - *특히 요즘 저녁엔 러닝 크루가 많이 보이고, 봄·가을엔 풍경과 사진을 즐기는 가족들로 가득해 남녀노소 모두에게 사랑받는 공간입니다.*
+3. **[감정 · AL 마무리]** Also, while spring and fall, many families visit parks to enjoy the beautiful scenery and take pictures. I think parks are popular because they offer [something for everyone], whether you want to exercise, relax, or spend time with your loved ones.  
+   - **
+
+### 1·Q3 동네 공원 묘사 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Is there a park near your house? Can you describe it?
+- **결합 AL 표현:** `a little escape from city life` · `in full bloom` · `peaceful atmosphere`
+1. **[도입 · 핵심 답변]** Yes, there's a lovely park in my neighborhood, and it's only about ten minutes away from my apartment. / It's a pretty spacious park with walking paths, green areas, and plenty of trees and flowers.  
+   - *아파트에서 10분 거리에 산책로와 녹지가 넉넉한 평화로운 동네 공원이 있어요. 도심 주거지 안에서도 작은 도피처(escape from city life) 같은 느낌을 줍니다.*
+2. **[구체적 디테일 · 이유]** One of the things I like most is that it has a really [peaceful atmosphere]. Even though it's located in a busy residential area, it feels like [a little escape from city life]. / There are also many people walking their dogs, jogging, or spending time with their families.  
+   - *봄에 벚꽃이 만개할 때(in full bloom) 가족들과 사진을 찍곤 하는데, 집 가까이에 이런 공원이 있어 행운이라고 느껴요.*
+3. **[감정 · AL 마무리]** In spring, the cherry blossoms make the park especially beautiful. My family sometimes takes pictures together when the flowers are [in full bloom]. I feel lucky to have such a nice park so close to home.  
+   - **
+
+### 2·Q4 최근 방문 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about the last time you went to a park. What did you do there?
+- **결합 AL 표현:** `get some fresh air` · `nothing too fancy` · `make a big difference`
+1. **[도입 · 핵심 답변]** Well, the last time I went to a park was on a weekend with my family. / We wanted to [get some fresh air] and spend some time outdoors because we'd been staying indoors quite a lot during the week.  
+   - *최근 주말에 실내 생활이 많았던 가족들과 바람을 쐬러 동네 공원에 갔어요.*
+2. **[구체적 디테일 · 이유]** When we got there, my kids started riding their bikes and playing around. I took a relaxing walk along the walking trail and enjoyed the fresh air. / After a while, we found a nice spot to sit down and have some snacks that we had brought from home.  
+   - *아이들은 자전거를 타고 저는 산책로를 걸은 뒤, 집에서 챙겨온 간식을 나눠 먹었습니다.*
+3. **[감정 · AL 마무리]** It wasn't anything fancy, but we had a really nice time together. You know, sometimes you don't need to go on an expensive trip to have a good weekend. Just spending a few hours at a nearby park can [make a big difference].  
+   - *거창하거나 비싼 여행이 아니어도(nothing too fancy) 가까운 공원에서 보낸 몇 시간이 주말을 훨씬 풍요롭게 만들어 줬어요.*
+
+### 2·Q5 음악분수쇼★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about a memorable experience you had at a park.
+- **결합 AL 표현:** `move along with the rhythm` · `colorful lights illuminated the fountain` · `almost magical` · `What made the experience even more special was (YT)`
+1. **[도입 · 핵심 답변]** Oh, I remember one particularly beautiful evening at a park. / There was a musical fountain show, and classical piano music was playing while the water moved along with the rhythm.  
+   - *공원에서 클래식 피아노 음악 리듬에 맞춰 물줄기가 춤추던 음악 분수 쇼가 가장 기억에 남아요.*
+2. **[구체적 디테일 · 이유]** As it got darker, [colorful lights illuminated the fountain], and the whole place started to look almost magical. / What [made the experience even more special] was the atmosphere. People around me were smiling, taking pictures, and enjoying the show.  
+   - *어두워지며 화려한 조명이 분수를 비추자 공간 전체가 마법처럼(almost magical) 변했고, 주변 사람들의 미소가 분위기를 더욱 특별하게 만들었습니다.*
+3. **[감정 · AL 마무리]** As someone who really loves classical music, I was especially impressed by how beautifully the music and the water went together. / After the show, we stopped by a nearby café and enjoyed some food and drinks. It was such a peaceful and memorable evening. I still remember how beautiful the whole scene was.  
+   - *클래식 애호가로서 음악과 물의 조화에 깊이 감동했고, 공연 후 근처 카페에서 여운을 즐긴 평화로운 저녁이었어요.*
+
+### 2·Q6 가족·친구 방문 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Have you ever gone to a park with your family or friends? What was it like?
+- **결합 AL 표현:** `spend quality time (YT)` · `mean a lot to me` · `what family time is all about`
+1. **[도입 · 핵심 답변]** Of course! Actually, going to a park with my family is something we enjoy doing quite often. / Since my wife and I both have busy schedules during the week, weekends are a great opportunity to [spend quality time] together.  
+   - *평일에 부부 모두 바빠서 주말에 가족과 공원에 가는 게 소중한 시간(spend quality time)이에요.*
+2. **[구체적 디테일 · 이유]** When we visit a park, my kids usually ride their bikes or play badminton. Sometimes we play catch or just walk around and explore the area. / They also love bringing small lunch boxes and eating snacks outdoors. It's nothing special, but they seem to enjoy it so much.  
+   - *아이들이 스마트폰에서 벗어나 자전거·배드민턴·캐치볼을 하고 야외에서 도시락 간식을 먹는 소소한 순간들이 가족 시간의 진정한 의미라고 느낍니다.*
+3. **[감정 · AL 마무리]** I also like watching them play freely instead of spending all their time indoors with their smartphones or computers. Those little moments [mean a lot to me]. I think that's [what family time is all about].  
+   - **
+
+### 3·Q7 공원 감정 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How do you usually feel when you spend time in a park?
+- **결합 AL 표현:** `leave my work behind` · `incredibly relaxing (YT)` · `much lighter and more energetic`
+1. **[도입 · 핵심 답변]** I usually feel relaxed and refreshed. / You know, my job can be quite stressful because I have to deal with a lot of technical issues and manage different projects and people.  
+   - *기술 이슈와 프로젝트·조직을 관리하는 업무 스트레스가 큰 편이라, 공원에 가면 일을 잠시 내려놓고(leave my work behind) 휴대폰도 보지 않은 채 자연을 즐깁니다.*
+2. **[구체적 디테일 · 이유]** So, whenever I get a chance to visit a park, I try to [leave my work behind] and enjoy the moment. / I love walking along the trails, looking at the trees, and breathing in the fresh air. Sometimes I don't even listen to music or check my phone. I just enjoy the peaceful surroundings.  
+   - *잠시 걷고 나면 몸과 마음이 훨씬 가벼워지고 활력이 돌아 공원의 소중함을 실감해요.*
+3. **[감정 · AL 마무리]** After spending some time there, I usually feel [much lighter and more energetic]. I guess that's why I think parks are so important in our daily lives.  
+   - **
+
+### 3·Q8 선호 공원 유형 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What kind of park do you like the most — a quiet park, a big park, or one with lots of facilities?
+- **결합 AL 표현:** `plenty of green space` · `definitely a plus` · `nothing too fancy`
+1. **[도입 · 핵심 답변]** Personally, I prefer a large park with [plenty of green space] and walking trails. / I like having enough room to walk around without feeling crowded.  
+   - *붐비지 않게 걸을 수 있는 넓은 녹지와 산책로가 있으면서도 자전거 도로·운동기구 같은 기본 시설이 갖춰진 공원을 선호해요.*
+2. **[구체적 디테일 · 이유]** At the same time, I think it's great when a park has some basic facilities, such as bike paths, outdoor exercise equipment, and places to sit and relax. / Since I sometimes visit parks with my kids, having different activities available is [definitely a plus].  
+   - *화려할 필요는 없고(nothing too fancy), 가족과 쾌적하고 평화롭게 시간을 보낼 수 있는 환경이 가장 중요합니다.*
+3. **[감정 · AL 마무리]** But I don't need anything too fancy. What matters most to me is having a clean, peaceful environment where my family can enjoy spending time together.  
+   - **
+
+### 3·Q9 선호 계절 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What time of year do you enjoy going to parks the most? Why?
+- **결합 AL 표현:** `in full bloom` · `freezing cold (YT)` · `shades of red and yellow`
+1. **[도입 · 핵심 답변]** I'd say spring and fall are my favorite seasons for visiting parks. / In spring, the cherry blossoms and colorful flowers make everything look so beautiful. I especially enjoy taking pictures with my family when the flowers are [in full bloom].  
+   - *벚꽃과 꽃이 만개하는(in full bloom) 봄과, 선선한 날씨에 단풍이 물드는 가을이 공원 가기에 가장 좋아요.*
+2. **[구체적 디테일 · 이유]** Fall is also wonderful because the weather is cool and comfortable, and the leaves turn beautiful [shades of red and yellow]. / Unlike summer, it's not too hot, and unlike winter, it's not freezing cold. So, we can walk around for quite a long time without getting tired.  
+   - *여름처럼 덥거나 겨울처럼 몹시 춥지(freezing cold) 않아 지치지 않고 오래 산책할 수 있습니다.*
+3. **[감정 · AL 마무리]** I think spring and fall are perfect seasons to enjoy the outdoors, and that's when I visit parks most often.  
+   - **
+
+### 4·Q10 습관 변화 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Has your habit of going to parks changed over the years? How?
+- **결합 AL 표현:** `maintain a good work-life balance` · `stay healthy` · `meaningful part of my lifestyle`
+1. **[도입 · 핵심 답변]** Yes, definitely. My habits have changed quite a bit over the years. / When I was younger, I didn't really think much about visiting parks. I usually preferred staying indoors or meeting friends at cafés and restaurants.  
+   - *어릴 땐 실내나 카페를 선호했지만, 요즘은 건강과 워라밸(work-life balance)을 중시하게 되어 야외 산책이 꼭 필요하다고 느껴요.*
+2. **[구체적 디테일 · 이유]** But these days, I care more about staying healthy and maintaining a good [work-life balance]. / Since I spend most of my working hours indoors, I feel that getting outside and walking around is really important.  
+   - *두 아들과 시간을 보내는 좋은 방법이기도 해서, 가끔 하던 활동이 이제는 제 라이프스타일의 중요한 일부가 되었습니다.*
+3. **[감정 · AL 마무리]** Also, now that I have two sons, going to parks has become a great way to spend time with my family. So, what used to be just an occasional activity has become a [meaningful part of my lifestyle].  
+   - **
+
+### 4·Q11 과거·현재 공원 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How are parks today different from those in the past?
+- **결합 AL 표현:** `much more convenient and diverse` · `be pet-friendly` · `important social spaces`
+1. **[도입 · 핵심 답변]** I think parks have become [much more convenient and diverse] than they used to be. / In the past, parks were mostly places where people could take a walk, sit on a bench, or enjoy some fresh air.  
+   - *과거엔 단순 산책과 휴식 위주였지만, 요즘 공원은 자전거길·놀이터·야외 공연장까지 시설이 훨씬 다양해지고 반려동물 친화적(pet-friendly)으로 변했어요.*
+2. **[구체적 디테일 · 이유]** But these days, many parks have much better facilities, including bike paths, exercise equipment, playgrounds, and even outdoor performance spaces. / Another thing I've noticed is that parks have become more [pet-friendly]. It's very common to see people walking their dogs.  
+   - *주변에 카페와 식당도 많아져 운동 후 식사까지 즐기는 중요한 커뮤니티·소셜 공간으로 진화했습니다.*
+3. **[감정 · AL 마무리]** Also, cafés and restaurants have opened around many popular parks, so people can enjoy a meal or a cup of coffee after exercising. I think parks are no longer just places for relaxation. They've become [important social spaces] where people can enjoy different activities.  
+   - **
+
+### 4·Q12 한국 인기 공원 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What kinds of parks are popular in your country these days?
+- **결합 AL 표현:** `riverside parks` · `easy to access` · `without leaving the city`
+1. **[도입 · 핵심 답변]** I think [riverside parks] and large urban parks are especially popular in Korea.  
+   - *한국에서는 주말에 자전거·피크닉을 즐기는 한강공원 같은 수변 공원과, 멀리 가지 않아도 되는 동네 공원이 특히 인기예요.*
+2. **[구체적 상황 · 전개]** For example, parks along the Han River in Seoul attract a lot of people, especially on weekends. People go there to ride bikes, jog, have picnics, or simply enjoy the river view.  
+   - *도시를 벗어나지 않고도 자연을 누릴 수 있고 접근성이 좋은 공원을 개인적으로 가장 좋아합니다.*
+3. **[디테일 · 감정 확장]** Another popular type is a neighborhood park. These parks are smaller, but they're very convenient because people can visit them without traveling far.  
+   - **
+4. **[AL 마무리 · 정리]** Personally, I prefer parks that are [easy to access] and have enough space for walking and cycling. It's great to have a place where you can enjoy nature [without leaving the city].  
+   - **
+
+### 5·Q13 꿈의 공원 설계 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** If you could design your own park, what would it look like?
+- **결합 AL 표현:** `family-friendly green space` · `separate bike path` · `people of all ages`
+1. **[도입 · 핵심 답변]** That's an interesting question! If I could design my own park, I'd make it a large, [family-friendly green space] with a combination of nature and modern facilities.  
+   - *자연과 현대 시설이 조화된 가족 친화적 대형 녹지 공원을 만들고 싶어요. 안전한 보행로·자전거길 분리와 놀이터·작은 도서관을 두고 싶습니다.*
+2. **[구체적 상황 · 전개]** First, I'd include a beautiful walking trail and a [separate bike path] so people could exercise safely. I'd also add a large playground for children, a small library, and plenty of benches where people could sit and relax.  
+   - *특히 클래식 애호가로서 저녁마다 클래식 음악이 흐르는 음악 분수를 꼭 넣고 싶고, 모든 세대가 함께 쉬고 운동하는 공간으로 꾸미고 싶어요.*
+3. **[디테일 · 감정 확장]** One thing I'd really love to include is a musical fountain that plays classical music in the evening. Since I'm a big fan of classical music, I think it would be wonderful to enjoy beautiful music while watching colorful lights and water.  
+   - **
+4. **[AL 마무리 · 정리]** Most importantly, I'd make sure the park had lots of trees and green areas. I want it to be a place where [people of all ages] can relax, exercise, and enjoy spending time together.  
+   - **
+
+### 5·Q14 도시 공원 중요성 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you think parks are important in cities? Why or why not?
+- **결합 AL 표현:** `On top of that (YT)` · `get some fresh air` · `an essential part of a healthy city`
+1. **[도입 · 핵심 답변]** Absolutely. I think parks are essential in modern cities.  
+   - *실내 생활이 길고 도시가 점점 붐비고 스트레스가 커지는(On top of that) 현대 도시에서 녹지 공간은 필수예요.*
+2. **[구체적 상황 · 전개]** These days, people spend so much time indoors, either working in offices or studying at school. [On top of that], cities are getting more crowded and stressful. That's why having green spaces is so important.  
+   - *신선한 공기와 운동·휴식을 제공할 뿐 아니라 도시 환경까지 개선해 주는 건강한 도시의 핵심 요소입니다.*
+3. **[디테일 · 감정 확장]** Parks give people a chance to [get some fresh air], exercise, and [take a break from] their busy lives. They also provide a safe and comfortable place for families, children, and older people to spend time outdoors.  
+   - **
+4. **[AL 마무리 · 정리]** Another important benefit is that trees and plants help improve the urban environment. So, I believe parks are not just nice places to have. They're an essential part of a healthy and livable city.  
+   - **
+
+### 5·Q15 공원의 장점 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What are the advantages of spending time in a park compared to other places?
+- **결합 AL 표현:** `end up spending money (YT)` · `for free` · `much more refreshing`
+1. **[도입 · 핵심 답변]** I think the biggest advantage is that parks allow people to relax and enjoy nature without spending much money.  
+   - *쇼핑몰이나 카페는 결국 돈을 쓰게 되지만(end up spending money), 공원은 무료로 자연과 휴식을 누릴 수 있다는 게 가장 큰 장점이에요.*
+2. **[구체적 상황 · 전개]** For example, if you go to a shopping mall or a café, you usually end up spending money on food, drinks, or shopping. But at a park, you can simply take a walk, sit on the grass, or enjoy the scenery [for free].  
+   - *야외 활동 공간이 넓고 실내보다 훨씬 상쾌해서, 부담 없이 재충전하고 싶을 때 최고의 선택지입니다.*
+3. **[디테일 · 감정 확장]** Another advantage is that parks offer plenty of space for physical activities. You can walk, jog, ride a bike, or play sports with your family.  
+   - **
+4. **[AL 마무리 · 정리]** Personally, I also find parks [much more refreshing] than indoor places because I can enjoy fresh air and natural surroundings. So, if I want to relax and recharge without spending too much money, a park is definitely one of my favorite choices.  
+   - **
+
+
+## 🎯 Survey 핵심 해변가기 (Beach — 15대 AL 질문 · 5 Categories)
+- **테마 뼈대:** 연 1회 여름휴가 부산 해운대 · 가족 바비큐 & 불꽃놀이★ · 학생 시절 즉흥 여행 vs 현재 가족 계획 여행 · 해운대 자동차 키 분실 ➔ 해산물 식당 연락으로 극적 해결★.
+
+### 1·Q1 선호·빈도 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you like going to the beach? How often do you go there?
+- **결합 AL 표현:** `unwind and clear my head` · `cool sea breeze` · `pretty demanding (YT)` · `helps me recharge`
+1. **[도입 · 핵심 답변]** Oh, absolutely! I love going to the beach. It's one of my favorite places to [unwind and clear my head].  
+   - *해변은 긴장을 풀고 머리를 식히기에(unwind and clear my head) 가장 좋아하는 곳이라 여름휴가 때 연 1회 정도 부산 해운대에 갑니다.*
+2. **[구체적 상황 · 전개]** I usually visit Haeundae Beach in Busan, which is probably one of the most famous beaches in Korea. I try to go there about once a year, usually during summer vacation.  
+   - *파도 소리와 시원한 바닷바람을 느끼며 바쁜 업무를 잠시 잊고 재충전하는 소박하지만 큰 즐거움이에요.*
+3. **[디테일 · 감정 확장]** What I love most is the sound of the waves and the [cool sea breeze]. Just looking at the ocean and breathing in the fresh air makes me feel relaxed.  
+   - **
+4. **[AL 마무리 · 정리]** You know, my work can be pretty demanding, so going to the beach gives me a chance to forget about my daily responsibilities for a while. It's a simple pleasure, but it really [helps me recharge].  
+   - **
+
+### 1·Q2 해변 활동 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What do you usually do when you go to the beach?
+- **결합 AL 표현:** `kick back and do nothing (YT)` · `check out nearby seafood restaurants` · `take my time`
+1. **[도입 · 핵심 답변]** Well, I enjoy a mix of outdoor activities and relaxing.  
+   - *해변 산책과 비치체어에서 아무것도 안 하며 쉬기(do absolutely nothing), 가족사진 촬영과 신선한 해산물 맛집 탐방을 고루 즐겨요.*
+2. **[구체적 상황 · 전개]** First, I like taking a walk along the beach and enjoying the ocean view. Sometimes I just sit on the sand or a beach chair, listen to the waves, and do absolutely nothing.  
+   - *빡빡한 일정 없이 서두르지 않고(take my time) 순간을 누릴 수 있다는 게 가장 좋습니다.*
+3. **[디테일 · 감정 확장]** When I visit with my family, we take lots of pictures and enjoy some snacks together. I also love checking out nearby seafood restaurants because the seafood is usually really fresh.  
+   - **
+4. **[AL 마무리 · 정리]** If the weather is nice, swimming or trying other water activities can be fun, too. For me, the best part is that I don't have to follow a tight schedule. I can just [take my time] and enjoy the moment.  
+   - **
+
+### 1·Q3 해운대 묘사 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Is there a beach near your hometown or where you live? Can you describe it?
+- **결합 AL 표현:** `wide stretch of golden sand` · `What makes Haeundae special (YT)` · `definitely worth visiting`
+1. **[도입 · 핵심 답변]** Well, I don't live near the coast, but one of my favorite beaches in Korea is Haeundae Beach in Busan. / It's a very famous beach, and it's especially popular during the summer vacation season.  
+   - *바닷가에 살진 않지만 넓게 펼쳐진 황금빛 모래사장(wide stretch of golden sand)과 멋진 바다 풍경을 지닌 부산 해운대를 가장 좋아해요.*
+2. **[구체적 디테일 · 이유]** The beach has a [wide stretch of golden sand] and beautiful ocean views. It's usually full of families, tourists, and people enjoying their summer vacation. / Another thing I like is the area around the beach. There are lots of cozy cafés, seafood restaurants, and modern hotels. You can also enjoy street performances and take a relaxing walk along the waterfront.  
+   - *아늑한 카페·해산물 식당·호텔·거리 공연까지 자연과 즐길 거리가 모두 어우러져 꼭 가볼 만한 곳입니다.*
+3. **[감정 · AL 마무리]** What makes Haeundae special to me is that it offers both beautiful natural scenery and plenty of things to do nearby. It's [definitely worth visiting].  
+   - **
+
+### 2·Q4 해변 감정 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How do you usually feel when you spend time at the beach?
+- **결합 AL 표현:** `stretching out in front of me` · `gets a fresh start` · `incredibly relaxing (YT)`
+1. **[도입 · 핵심 답변]** I usually feel peaceful and refreshed. / You know, when I'm at work, I spend most of my time indoors, looking at computer screens and dealing with all kinds of problems.  
+   - *평소 실내에서 모니터만 보며 일하다가 눈앞에 넓게 펼쳐진(stretching out in front of me) 바다와 파도 소리를 마주하면 머리가 새로 시작되는(fresh start) 기분이에요.*
+2. **[구체적 디테일 · 이유]** But when I get to the beach, everything feels different. I can hear the waves, feel the sea breeze, and watch the ocean [stretching out in front of me]. It's almost like my mind [gets a fresh start]. / Sometimes I just sit there without doing anything. I don't even check my phone. I simply enjoy the moment.  
+   - *휴대폰도 보지 않고 그저 앉아 있으면 스트레스가 씻겨 내려가 훨씬 가벼워집니다.*
+3. **[감정 · AL 마무리]** After spending some time by the ocean, I feel much lighter and less stressed. I think that's the real beauty of going to the beach.  
+   - **
+
+### 2·Q5 조용 vs 활기 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What kind of beach do you like the most — a quiet one or a lively one? Why?
+- **결합 AL 표현:** `nice balance between` · `something interesting going on` · `sit back`
+1. **[도입 · 핵심 답변]** Personally, I prefer a beach that has a [nice balance between] a peaceful atmosphere and convenient facilities.  
+   - *해운대처럼 활기차고 즐길 거리가 많은 것도 좋지만, 너무 붐비지 않고 편히 앉아 파도 소리를 들을 수 있는 균형 잡힌 해변을 선호해요.*
+2. **[구체적 상황 · 전개]** I don't mind a lively beach like Haeundae because there's always [something interesting going on]. You can enjoy street performances, visit cafés, and try different kinds of food.  
+   - *아름다운 풍경과 깨끗한 모래, 적당한 카페·식당이 있는 곳이 이상적입니다.*
+3. **[디테일 · 감정 확장]** But at the same time, I don't like places that are too crowded or noisy. I want to have enough space to [sit back], enjoy the ocean view, and listen to the waves.  
+   - **
+4. **[AL 마무리 · 정리]** So, my ideal beach would be somewhere with beautiful scenery, clean sand, and a few nice restaurants and cafés nearby, but not too many people.  
+   - **
+
+### 2·Q6 선호 계절 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What time of year do you enjoy visiting the beach the most?
+- **결합 AL 표현:** `full of energy` · `part of the atmosphere` · `go perfectly together`
+1. **[도입 · 핵심 답변]** Summer is definitely my favorite time to visit the beach. / The weather is warm, the days are long, and the whole area feels [full of energy].  
+   - *따뜻하고 낮이 길며 활기가 넘치는(full of energy) 여름이 해변 가기에 최고예요.*
+2. **[구체적 디테일 · 이유]** I especially enjoy visiting the beach during summer vacation with my family. We can walk along the shore, enjoy some outdoor activities, and have delicious seafood nearby. / I also love watching the sunset or enjoying the ocean view at night. Of course, summer beaches can get pretty crowded, but I think that's [part of the atmosphere].  
+   - *가족과 여름휴가를 보내며 해변 산책, 맛있는 해산물, 일몰과 야경을 즐기는 건 여름과 찰떡궁합입니다.*
+3. **[감정 · AL 마무리]** For me, summer and the beach just [go perfectly together].  
+   - **
+
+### 3·Q7 불꽃놀이 경험★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about a memorable experience you had at the beach. What made it special?
+- **결합 AL 표현:** `lit up the night sky` · `reflection on the ocean` · `absolutely magical` · `far away from everyday life` · `spend quality time (YT)`
+1. **[도입 · 핵심 답변]** Oh, I have a really special memory from Haeundae Beach in Busan. / I remember spending an evening there with my family. We were having a barbecue and enjoying some delicious food when a beautiful fireworks show started.  
+   - *부산 해운대에서 가족과 바비큐를 즐기던 저녁, 밤하늘을 수놓은 불꽃놀이가 바다에 비쳐(reflection on the ocean) 마법처럼 아름다웠던 기억이 있어요.*
+2. **[구체적 상황 · 전개]** The fireworks [lit up the night sky], and the [reflection on the ocean] made the whole scene look absolutely magical. / My kids were especially excited. They were running around, laughing, and enjoying every moment.  
+   - *아이들이 신나게 뛰어놀고 사진을 잔뜩 찍으며, 잠시나마 일상을 멀리 떠난 해외 리조트에 온 기분이었습니다.*
+3. **[디테일 · 감정 확장]** We took tons of pictures together, and honestly, I was just happy to see everyone having such a wonderful time. / For a moment, I felt like we were staying at a beautiful resort somewhere in Asia, far away from our busy everyday lives.  
+   - *속도를 늦추고 가족과 소중한 시간을 보내는 가치를 깨닫게 해준 최고의 휴가 추억이에요.*
+4. **[AL 마무리 · 정리]** That evening reminded me how important it is to slow down and [spend quality time] with family. It's still one of my favorite vacation memories.  
+   - **
+
+### 3·Q8 과거 해변 여행 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about a beach trip you took in the past. What did you do there?
+- **결합 AL 표현:** `didn't have to rush` · `take my time` · `feeling refreshed`
+1. **[도입 · 핵심 답변]** One beach trip I remember quite well was a visit to Haeundae Beach in Busan. / I went there with my family, and we spent most of our time enjoying the ocean and the surrounding area.  
+   - *가족과 해운대에 가서 해변 산책, 가족사진, 신선한 해산물 식사를 즐겼던 여행이 기억에 남아요.*
+2. **[구체적 디테일 · 이유]** We took a walk along the beach, enjoyed the beautiful scenery, and took plenty of family pictures. We also visited a seafood restaurant nearby and had some really fresh seafood. / What I liked most was that we [didn't have to rush] from one place to another. We just took our time and enjoyed whatever we felt like doing.  
+   - *이곳저곳 서두르지 않고 여유롭게(took our time) 원하는 대로 쉬고 돌아와 푹 재충전됐습니다.*
+3. **[감정 · AL 마무리]** It was a really relaxing trip, and I came back home [feeling refreshed].  
+   - **
+
+### 3·Q9 가장 아름다운 풍경 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What is the most beautiful thing you have seen at a beach?
+- **결합 AL 표현:** `completely different charm` · `breathtaking (YT)` · `shades of orange and red`
+1. **[도입 · 핵심 답변]** For me, it would be the night view of the ocean. / I remember looking out at the sea at night and seeing the moonlight and colorful lights reflected on the water. The waves were gently moving, and the whole atmosphere was so peaceful.  
+   - *달빛과 화려한 불빛이 잔잔한 파도 위에 비치는 밤바다 풍경과 주황·붉은빛으로 물드는 노을이 가장 아름다워요.*
+2. **[구체적 디테일 · 이유]** During the day, beaches can be full of people and activities, but at night, they have a [completely different charm]. / I also love watching the sunset because the sky changes into beautiful [shades of orange and red].  
+   - *낮과는 완전히 다른 매력(different charm)이 있고, 어떤 화면보다도 압도적인 자연의 감동을 줍니다.*
+3. **[감정 · AL 마무리]** I think these natural scenes are much more impressive than anything you can see on a screen. That's one of the reasons I enjoy visiting beaches so much.  
+   - **
+
+### 4·Q10 과거·현재 여행 비교 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
 > **Q:** How was your beach experience in the past? How is it different now?
-- **결합 AL 표현:** `looking back` · `travel companion`
-1. **[과거 학생 시절]** [Looking back], when I was a student, / I used to head to the beach with friends [without much planning at all]. / We'd mostly just swim and grab drinks.  
-   - *돌이켜보면 학생 시절에는 별 계획 없이 친구들과 해변에 가곤 했어요. 주로 수영하고 술 마시는 게 다였죠.*
-2. **[현재 가족 부산 여행]** Now that my family is my favorite [travel companion], it's [a whole different story]. / On our recent Busan trip, we visited [five different spots] / and walked nearly [10 kilometers a day]!  
-   - *이제 가족이 제 최고의 여행 메이트가 되면서 완전히 달라졌어요. 최근 부산 여행에서는 명소 5곳을 돌며 하루에 거의 10km씩 걸었거든요!*
-3. **[감정 마무리]** My legs were pretty sore, / but we had [an unbelievable time] making memories together.  
-   - *다리는 꽤 아팠지만 함께 추억을 쌓으며 믿을 수 없을 만큼 멋진 시간을 보냈어요.*
+- **결합 AL 표현:** `without much planning` · `back in the day (YT)` · `look up (YT)` · `organized traveler`
+1. **[도입 · 핵심 답변]** Actually, my beach trips have changed quite a bit over the years. / When I was a student, I usually went to the beach with my friends [without much planning]. We'd just decide to go, pack a few things, and head out.  
+   - *학생 시절엔 친구들과 별다른 계획 없이(without much planning) 즉흥적으로 떠나 수영하고 놀기만 했어요.*
+2. **[구체적 디테일 · 이유]** We mainly swam, hung out, and enjoyed ourselves. We didn't really care about visiting famous restaurants or tourist attractions nearby. / But these days, things are very different because I usually travel with my family. I plan things in advance, such as what to bring, where to eat, and which places to visit. I sometimes look up nearby markets, museums, and tourist attractions before the trip.  
+   - *지금은 가족 여행이라 준비물·맛집·주변 시장과 박물관까지 미리 조사하고(look up) 다양한 체험을 즐기는 체계적인 여행자가 됐습니다.*
+3. **[감정 · AL 마무리]** We also enjoy more activities, like taking pictures, sightseeing, walking along the beach, and trying local food. I guess I've become a more [organized traveler] as I've gotten older.  
+   - **
 
-### Q3 해변 문제 해결 (차키 분실) (`v1.0 AL` · 오픽노잼 `S058`)
-> **Q:** Have you ever had an unexpected problem at the beach? How did you handle it?
-- **결합 AL 표현:** `I was nervous and frustrated` · `ended up ~ing` · `It freaks me out`
-1. **[돌발 사건 발단 (차키 분실)]** Oh man, just thinking about it still [freaks me out]! / One time, I actually [lost my car keys] right on the sand at Haeundae Beach.  
-   - *어휴, 지금 생각해도 아찔해요! 한 번은 해운대 모래사장에서 진짜로 차키를 잃어버린 적이 있거든요.*
-2. **[위기 대응 · 감정]** At first, [I was super nervous and frustrated]. / We [ended up searching] the entire beach for over an hour / and even went to ask the local police for help.  
-   - *처음엔 너무 초조하고 막막했어요. 결국 한 시간 넘게 해변 전체를 뒤지고, 근처 경찰분들께 도움까지 요청했죠.*
-3. **[교훈 마무리]** Thankfully, we managed to get it sorted out, / and since that day, I [always keep my keys zipped up safely]!  
-   - *다행히 무사히 해결하긴 했는데, 그날 이후로는 항상 차키를 지퍼 주머니에 꽁꽁 챙겨 다녀요!*
+### 4·Q11 과거·현재 해변 변화 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How are beaches today different from those in the past?
+- **결합 AL 표현:** `tourist-friendly facilities` · `noticeable change` · `complete vacation experience`
+1. **[도입 · 핵심 답변]** I think beaches have become much more convenient and tourist-friendly than they used to be. / In the past, beaches were mainly places where people went swimming, sunbathing, or simply relaxing.  
+   - *예전엔 수영·일광욕 위주였지만, 요즘 해변은 호텔·카페·쇼핑·야외 공연과 계절 축제까지 갖춘 관광객 친화적(tourist-friendly) 공간으로 발전했어요.*
+2. **[구체적 디테일 · 이유]** But these days, many popular beaches have modern hotels, restaurants, cafés, and various recreational facilities nearby. For example, around Haeundae Beach, there are plenty of places where visitors can enjoy food, shopping, and entertainment. / Another [noticeable change] is that beaches offer more activities and events, such as outdoor performances and seasonal festivals.  
+   - *특히 가족 단위에게 수영 이상의 완성형 휴가 경험을 제공합니다.*
+3. **[감정 · AL 마무리]** I think these changes have made beach trips more enjoyable, especially for families. Nowadays, visiting a beach is not just about swimming. It's more like enjoying a [complete vacation experience].  
+   - **
+
+### 4·Q12 한국 인기 해변 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What kinds of beaches are popular among people in your country these days?
+- **결합 AL 표현:** `lively atmosphere` · `all in one place` · `attract so many visitors`
+1. **[도입 · 핵심 답변]** I think beaches that offer beautiful scenery and convenient facilities are especially popular in Korea.  
+   - *한국에서는 해운대처럼 아름다운 바다 풍경과 호텔·카페·맛집 같은 편리한 시설을 한곳에서 모두 누릴 수 있는 해변이 가장 인기예요.*
+2. **[구체적 상황 · 전개]** Haeundae Beach in Busan is a great example. It's famous for its beautiful ocean view, wide sandy beach, and [lively atmosphere]. Many people visit with their families or friends during summer vacation.  
+   - *휴식·미식·사진·다양한 체험을 한 번에 즐기려는 트렌드 때문이라고 생각합니다.*
+3. **[디테일 · 감정 확장]** Another reason people like these beaches is that there are plenty of hotels, cafés, and restaurants nearby. So, they can enjoy more than just swimming or sunbathing.  
+   - **
+4. **[AL 마무리 · 정리]** Personally, I think people today want a beach where they can relax, enjoy good food, take pictures, and have different experiences [all in one place]. That's probably why popular beach destinations [attract so many visitors].  
+   - **
+
+### 5·Q13 차키 분실 해결★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Have you ever had a problem at the beach? How did you solve it?
+- **결합 AL 표현:** `retrace our steps` · `about to give up` · `It turned out (YT)` · `I was so relieved` · `stay calm`
+1. **[도입 · 핵심 답변]** Oh, yes! I once had a pretty stressful experience at Haeundae Beach. I actually lost my car keys there. / At first, I thought I had simply left them somewhere nearby, so my family and I started looking around the places we'd visited.  
+   - *해운대에서 자동차 키를 잃어버려 해변을 뒤지고 경찰·안전요원에게 도움까지 청하며 왔던 길을 되짚어 봤지만(retrace our steps) 찾지 못해 막막했어요.*
+2. **[구체적 디테일 · 이유]** We searched the beach area and even asked the police and lifeguards for help. We also tried to [retrace our steps], but we couldn't find the keys anywhere. / I was getting more and more worried because I had no idea how we were going to get home. I was [about to give up], but something unexpected happened.  
+   - *포기하려던 찰나(about to give up) 저녁에 낮에 갔던 해산물 식당에서 전화가 왔는데, 열쇠고리에 적어둔 제 번호를 보고 연락해 주신 거였죠!*
+3. **[감정 · AL 마무리]** In the evening, a seafood restaurant we'd visited earlier called me. It [turned out] that I'd left my keys there, and luckily, I'd written my phone number on the keychain! / [I was so relieved]. I couldn't believe how lucky I was. That experience taught me to keep my important belongings in a safe place and, most importantly, to stay calm when something unexpected happens.  
+   - *정말 안도했고(so relieved), 귀중품 보관과 예상치 못한 상황에서 침착함을 유지하는 교훈을 얻었습니다.*
+
+### 5·Q14 꿈의 해변 설계 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** If you could design your perfect beach, what would it look like?
+- **결합 AL 표현:** `cozy cafés` · `separate area` · `there's nothing better than`
+1. **[도입 · 핵심 답변]** That's an interesting question! If I could design my perfect beach, I'd make it clean, peaceful, and not too crowded.  
+   - *깨끗하고 너무 붐비지 않으며 고운 백사장과 맑은 바다, 아늑한 카페, 가족용 안전한 바비큐 구역과 놀이터, 수상 스포츠 구역이 분리된 해변을 만들고 싶어요.*
+2. **[구체적 상황 · 전개]** First of all, I'd want soft white sand and clear blue water. I'd also add comfortable beach chairs and some [cozy cafés] where people could enjoy drinks and listen to relaxing music.  
+   - *무엇보다 파도 소리를 들으며 아름다운 노을을 감상할 수 있는 뷰만큼 좋은 건 없다(there's nothing better than)고 생각합니다.*
+3. **[디테일 · 감정 확장]** For families, I'd create a safe barbecue area and a playground for children. I'd also include a [separate area] for water activities like kayaking and swimming.  
+   - **
+4. **[AL 마무리 · 정리]** But there's one thing I'd really want to have: a beautiful sunset view. I think [there's nothing better than] sitting by the ocean, watching the sunset, and enjoying the sound of the waves. That would be my perfect beach.  
+   - **
+
+### 5·Q15 휴식 효과 의견 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you think going to the beach is a good way to relax? Why?
+- **결합 AL 표현:** `calming effect` · `forget about your daily stress` · `just being there is enough`
+1. **[도입 · 핵심 답변]** Absolutely! I think going to the beach is one of the best ways to relax.  
+   - *파도 소리와 바닷바람, 바다 풍경 자체가 마음을 진정시키는 효과가 있어 일상 스트레스를 잊기에 최고예요.*
+2. **[구체적 상황 · 전개]** First of all, the natural environment has a [calming effect] on people. The sound of the waves, the sea breeze, and the beautiful ocean view can help you [forget about your daily stress].  
+   - *활기차게 수영하거나 조용히 독서·산책하는 등 원하는 방식으로 즐길 수 있고, 복잡한 준비 없이 그곳에 있는 것만으로도 행복하고 상쾌해집니다.*
+3. **[디테일 · 감정 확장]** Another great thing is that you can enjoy the beach in different ways. If you're feeling energetic, you can go swimming or try some water activities. But if you just want to relax, you can sit on the sand, read a book, or simply enjoy the scenery.  
+   - **
+4. **[AL 마무리 · 정리]** Personally, I love taking a walk along the shore and listening to the waves. I think beaches are special because you don't need to do anything complicated to enjoy them. Sometimes, [just being there is enough] to make you feel happy and refreshed.  
+   - **
 
 
 ## 🎯 Survey 핵심 집 & 집에서 보내는 휴가 (House & Staycation — 4대 예상 질문)
@@ -204,206 +588,232 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
    - *젊은 가정들이 너무 부담을 느끼지 않도록 주택 정책이 좀 더 균형 있게 자리 잡았으면 좋겠어요.*
 
 
-## 🎯 Survey 핵심 음악감상 (Music — 3대 예상 질문)
-- **테마 뼈대:** 과거 K-pop 댄스/발라드 따라 부름 ➔ 현재 퇴근 후 클래식 음악으로 힐링 · 스트리밍 시대의 음악 감상 변화.
+## 🎯 Survey 핵심 음악감상 (Music — 20대 AL 질문 · 7 Combos)
+- **테마 뼈대:** 바흐 골드베르크 변주곡 선물 계기 · 베토벤(5번/황제)/바흐/말러/브루크너 · 평일 퇴근 후 1~2시간/주말 온종일 · 거실 TV 제거 + JBL 4312G + CD/LP 컬렉션 · 가족 공유 & 친구와 위스키+클래식 저녁.
 
-### Q1 음악 선호·습관 (`v1.0 AL` · 오픽노잼 `S005·S020·S022`)
-> **Q:** What kind of music do you usually listen to, and when do you listen to it?
-- **결합 AL 표현:** `suit my mood` · `on the go`
-1. **[선호 장르 · 루틴]** These days, I'm [really into classical music]. / After a hectic day, I put on calm piano melodies that [suit my mood].  
-   - *요즘 저는 클래식 음악에 푹 빠져 있어요. 정신없는 하루를 마치고 기분에 맞는 잔잔한 피아노 선율을 틀어놓죠.*
-2. **[감상 시점 · 효과]** I also listen to soft instrumentals [on the go] while commuting, / and it [instantly washes away my stress].  
-   - *출퇴근하며 이동할 때도 잔잔한 연주곡을 듣는데, 스트레스가 순식간에 씻겨 내려가요.*
+### C1·Q1 취향·장르★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What kind of music do you usually listen to? What is your favorite genre?
+- **결합 AL 표현:** `I'm really into` · `more than just a hobby` · `never get tired of` · `when it comes to` · `suit my mood (YT)` · `genuinely appreciate`
+1. **[도입 · 핵심 답변]** Well, I'm really into classical music. Actually, it's [more than just a hobby] for me. It's become a big part of my daily life. / I especially enjoy listening to composers like Bach, Beethoven, Mahler, and Bruckner. Each composer has a very different style, so I [never get tired of] exploring their music.  
+   - *클래식 음악에 푹 빠져 있고, 단순한 취미를 넘어 일상의 큰 부분을 차지해요.*
+2. **[구체적 디테일 · 이유]** For example, I love Bach's beautiful and well-organized melodies. On the other hand, I enjoy Beethoven's powerful and dramatic compositions. And [when it comes to] Mahler, his symphonies are incredibly emotional and grand. / I think what I love most about classical music is that it can completely suit my mood and change how I feel. Sometimes it helps me relax after a stressful day, and other times it gives me energy.  
+   - *바흐·베토벤·말러·브루크너처럼 각기 다른 스타일의 작곡가를 탐구해도 질리지 않아요.*
+3. **[감정 · AL 마무리]** So, I'd say classical music is not just something I listen to. It's something I [genuinely enjoy] and appreciate.  
+   - *바흐의 정교한 멜로디, 베토벤의 강렬함, 말러의 웅장하고 감정적인 교향곡이 기분에 딱 맞게(suit my mood) 분위기를 바꿔줘서 진심으로 좋아합니다.*
 
-### Q2 음악 취향 변화 (`v1.0 AL` · 오픽노잼 `S025`)
-> **Q:** What kinds of music did you first like, and how has your interest in music changed over time?
-- **결합 AL 표현:** `looking back` · `has shifted quite a bit`
-1. **[과거 K-pop 시절]** [Looking back], I used to be [totally hooked on K-pop]. / I'd sing along to catchy dance hits and ballads with my friends [all the time].  
-   - *돌이켜보면 예전에는 K-pop에 완전히 빠져 있었어요. 친구들과 중독성 있는 댄스곡과 발라드를 늘 따라 부르곤 했죠.*
-2. **[현재로의 변화]** However, my taste [has shifted quite a bit] as I got older. / Now I gravitate toward soothing classical music / that helps me [unwind and focus].  
-   - *하지만 나이가 들면서 취향이 꽤 바뀌었어요. 이제는 마음을 편하게 하고 집중하게 해주는 잔잔한 클래식 쪽으로 끌리더라고요.*
+### C1·Q2 시간·장소 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** When and where do you usually listen to music?
+- **결합 AL 표현:** `hectic (YT)` · `let the music fill the room` · `set up a listening space` · `focus on the music` · `unwind`
+1. **[도입 · 핵심 답변]** I usually listen to music in my living room, especially after work. / You know, my weekdays can be pretty [hectic] because I have a lot of responsibilities at work. So, when I get home, I like to sit comfortably on my sofa, put on a classical album, and just [let the music fill the room].  
+   - *주로 퇴근 후 거실에서 음악을 들어요. 평일 업무가 정신없이 바빠서(hectic) 집에 오면 소파에 앉아 클래식 음반을 틀어 방 안을 음악으로 채웁니다.*
+2. **[구체적 디테일 · 이유]** I usually listen to music for about one or two hours on weekdays. But on weekends, I can spend much more time enjoying it. / Actually, I've set up a small listening space in my living room. I have a nice audio system, a pair of JBL speakers, and a bookshelf where I display my classical music albums.  
+   - *평일엔 1~2시간, 주말엔 훨씬 오래 즐겨요. 거실에 JBL 스피커와 오디오 시스템, 클래식 음반 진열 책장으로 감상 공간을 마련해 두었어요.*
+3. **[감정 · AL 마무리]** I don't always do something special while listening. Sometimes I just close my eyes and [focus on the music]. Other times, I read a book or simply enjoy a quiet moment. / It's probably my favorite way to [unwind] after a long day.  
+   - *눈을 감고 집중하거나 책을 읽으며 긴 하루의 긴장을 푸는(unwind) 최고의 방법입니다.*
 
-### Q3 음악 듣는 방식 변화 (`v1.0 AL` · 오픽노잼 `S024`)
-> **Q:** Compare how people used to listen to music in the past and how they do now.
-- **결합 AL 표현:** `back in the day` · `thanks to advances in technology` · `deal with tangled wires`
-1. **[과거 CD/MP3 시절]** [Back in the day], we had to buy CDs or download MP3 files / and constantly [deal with tangled wires] on our earphones.  
-   - *예전에는 CD를 사거나 MP3 파일을 다운받아야 했고, 늘 꼬인 이어폰 줄과 씨름해야 했어요.*
-2. **[현재 스트리밍·무선]** Now, [thanks to advances in technology], / we have wireless earbuds and instant streaming apps / — literally [millions of songs at our fingertips]!  
-   - *지금은 기술 발전 덕분에 무선 이어폰과 즉시 스트리밍 앱으로 말 그대로 손끝에 수백만 곡이 있죠!*
+### C1·Q3 감상 시간 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How much time do you spend listening to music?
+- **결합 AL 표현:** `daily routine` · `completely different story` · `from beginning to end` · `recharge my batteries` · `feel fully recharged (YT)`
+1. **[도입 · 핵심 답변]** I listen to music quite a lot, actually. / On weekdays, I usually spend around one or two hours listening to classical music after work. It's almost like a [daily routine] for me.  
+   - *평일 퇴근 후 1~2시간은 거의 매일 루틴처럼 클래식을 듣고, 주말엔 훨씬 여유로워서 하루 종일 몇 시간씩 즐깁니다.*
+2. **[구체적 디테일 · 이유]** But on weekends, it's a [completely different story]. I have much more free time, so I can listen to music for several hours throughout the day. / Sometimes I play an entire symphony [from beginning to end]. I really enjoy following how the music develops, from a quiet opening to a powerful and emotional ending.  
+   - *가끔은 교향곡 전 악장을 처음부터 끝까지 감상하며 고요한 도입부에서 강렬한 피날레로 전개되는 흐름을 따라가요.*
+3. **[감정 · AL 마무리]** I think listening to a full piece is a very different experience from just playing random songs. / For me, it's a great way to slow down, forget about work for a while, and [recharge my batteries].  
+   - *잠시 속도를 늦추고 업무를 잊은 채 에너지를 재충전(recharge my batteries)하는 최고의 방법이에요.*
 
-### 여러 유형 포함 (`v1.0 Custom` · 오픽노잼 `ChatGPT`)
-> **Q:** 여러 질문 포함
-- **결합 AL 표현:** `ChatGPT`
-1. **[Part 1]** 35s 동안 처리함  
-   - *(직접 입력 영어 답변)*
-2. **[Part 2]** 좋아. 이번에는 네가 공유했던 「오픽노잼.pptx」의 음악 관련 원본 내용을 중심으로 AL 수준으로 다시 구성할게.  
-   - *(직접 입력 영어 답변)*
-3. **[Part 3]** 단순히 클래식 음악을 좋아한다는 설명에 그치지 않고, 네 실제 경험이 답변 속에서 자연스럽게 드러나도록 만들자.  
-   - *(직접 입력 영어 답변)*
-4. **[Part 4]** 네 음악 스토리에서 특히 좋은 소재는 네 가지야.  
-   - *(직접 입력 영어 답변)*
-5. **[Part 5]** * 친한 선배에게 받은 베토벤 피아노 소나타 CD를 계기로 클래식에 빠진 이야기  
-   - *(직접 입력 영어 답변)*
-6. **[Part 6]** * 베토벤을 가장 좋아하는 작곡가로 꼽는 이유  
-   - *(직접 입력 영어 답변)*
-7. **[Part 7]** * 사내 콘서트에서 바이올리니스트 아우구스틴 하델리히(Augustin Hadelich)의 연주를 본 경험  
-   - *(직접 입력 영어 답변)*
-8. **[Part 8]** * 거실 소파에서 위스키를 마시며 음악을 듣다가 아내가 시끄럽다고 하면 헤드폰으로 바꾸는 일상적인 에피소드  
-   - *(직접 입력 영어 답변)*
-9. **[Part 9]** 이 네 가지를 중심으로 여러 질문에 재활용할 수 있는 답변을 만들겠어. 원본 PPT의 경험과 표현을 바탕으로 하고, AL 수준의 자연스러운 영어로 확장할게.  
-   - *(직접 입력 영어 답변)*
-10. **[Part 10]** ### 1\. 음악 취향과 감상 습관  
-   - *(직접 입력 영어 답변)*
-11. **[Part 11]** Q1. What kind of music do you usually listen to, and why do you like it?  
-   - *(직접 입력 영어 답변)*
-12. **[Part 12]** AL Model Answer  
-   - *(직접 입력 영어 답변)*
-13. **[Part 13]** ### Q1. What kind of music do you usually listen to, and why do you like it?  
-   - *(직접 입력 영어 답변)*
-14. **[Part 14]** Well, these days, I'm really into classical music. I enjoy it because it gives me a sense of peace and inspiration, especially after a long and stressful day at work.  
-   - *(직접 입력 영어 답변)*
-15. **[Part 15]** You know, my job can be pretty demanding, so listening to classical music is one of my favorite ways to unwind. The melodies are beautiful, and depending on the piece, they can make me feel calm, emotional, or even energized.  
-   - *(직접 입력 영어 답변)*
-16. **[Part 16]** I usually listen to classical music for an hour or two after work. On weekends, I sometimes leave it playing in the background for hours.  
-   - *(직접 입력 영어 답변)*
-17. **[Part 17]** For me, classical music is more than just something to listen to. It's a great way to recharge and enjoy some quality time with myself.  
-   - *(직접 입력 영어 답변)*
-18. **[Part 18]** ### Q2. How did you become interested in classical music?  
-   - *(직접 입력 영어 답변)*
-19. **[Part 19]** Actually, my interest in classical music started with a small but memorable experience.  
-   - *(직접 입력 영어 답변)*
-20. **[Part 20]** A long time ago, I visited a senior colleague's house, and he gave me a CD as a gift. It was a Beethoven piano sonata. To be honest, I wasn't really into classical music at that time.  
-   - *(직접 입력 영어 답변)*
-21. **[Part 21]** But when I played the CD, I was blown away by the sound of the piano. It was so clear, beautiful, and emotional that I couldn't stop listening to it.  
-   - *(직접 입력 영어 답변)*
-22. **[Part 22]** That experience really opened my eyes to the world of classical music. Since then, I've gradually become more interested in different composers and performances.  
-   - *(직접 입력 영어 답변)*
-23. **[Part 23]** Looking back, it's amazing how one simple gift completely changed my taste in music.  
-   - *(직접 입력 영어 답변)*
-24. **[Part 24]** ### Q3. Who is your favorite composer, and what do you like about his music?  
-   - *(직접 입력 영어 답변)*
-25. **[Part 25]** My favorite composer is definitely Beethoven. I think his music is incredibly powerful and emotional.  
-   - *(직접 입력 영어 답변)*
-26. **[Part 26]** What I like most about his music is that it can express so many different feelings. Some parts are gentle and peaceful, while others are dramatic and full of energy.  
-   - *(직접 입력 영어 답변)*
-27. **[Part 27]** I especially enjoy his piano concertos and symphonies. And sometimes, I listen to different recordings of the same piece to compare how each pianist or orchestra interprets it.  
-   - *(직접 입력 영어 답변)*
-28. **[Part 28]** I find that really fascinating because the same piece of music can sound completely different depending on the performer.  
-   - *(직접 입력 영어 답변)*
-29. **[Part 29]** I also enjoy collecting classical music albums, so discovering a great new recording is always exciting for me.  
-   - *(직접 입력 영어 답변)*
-30. **[Part 30]** ### Q4. How often and where do you usually listen to music?  
-   - *(직접 입력 영어 답변)*
-31. **[Part 31]** I listen to music pretty much every day, mostly at home in my living room.  
-   - *(직접 입력 영어 답변)*
-32. **[Part 32]** On weekdays, I usually put on some classical music after work, especially when I've finished a big project or had a particularly stressful day. I just sit back on my sofa and let the music play.  
-   - *(직접 입력 영어 답변)*
-33. **[Part 33]** Sometimes, I pour myself a glass of my favorite whiskey and enjoy a symphony. It's one of my favorite ways to relax.  
-   - *(직접 입력 영어 답변)*
-34. **[Part 34]** There's just one little problem, though. My wife sometimes complains that I play the music too loudly, especially when I'm listening to a powerful orchestra. So, when that happens, I simply switch to my headphones.  
-   - *(직접 입력 영어 답변)*
-35. **[Part 35]** On weekends, I have more free time, so I can enjoy music for much longer. It's become a special part of my daily routine.  
-   - *(직접 입력 영어 답변)*
-36. **[Part 36]** ### Q5. Tell me about the last concert or live performance you attended. What was it like?  
-   - *(직접 입력 영어 답변)*
-37. **[Part 37]** One of the most memorable concerts I've attended was a special performance at my company's concert hall this spring.  
-   - *(직접 입력 영어 답변)*
-38. **[Part 38]** We had the opportunity to see Augustin Hadelich, a world-renowned violinist. I was really excited because I don't get many chances to see such an outstanding musician perform live.  
-   - *(직접 입력 영어 답변)*
-39. **[Part 39]** The performance was absolutely amazing. But something unexpected happened in the middle of the concert. One of the strings on his bow broke.  
-   - *(직접 입력 영어 답변)*
-40. **[Part 40]** I thought he might have to stop, but he stayed completely calm and managed to continue the performance beautifully. I was really impressed by his professionalism and passion.  
-   - *(직접 입력 영어 답변)*
-41. **[Part 41]** When the concert ended, the audience gave him a huge round of applause. You could really feel the excitement and energy in the room.  
-   - *(직접 입력 영어 답변)*
-42. **[Part 42]** I even had a chance to take a picture with him afterward. It's still one of my favorite memories, and whenever I see that photo, I remember how incredible the performance was.  
-   - *(직접 입력 영어 답변)*
-43. **[Part 43]** ### Q6. Do you prefer listening to recorded music or going to live concerts?  
-   - *(직접 입력 영어 답변)*
-44. **[Part 44]** Personally, I enjoy both, but if I had to choose, I'd say I prefer live concerts.  
-   - *(직접 입력 영어 답변)*
-45. **[Part 45]** Of course, listening to recorded music at home is much more convenient. I can play my favorite pieces whenever I want, sit comfortably on my sofa, and enjoy the music at my own pace.  
-   - *(직접 입력 영어 답변)*
-46. **[Part 46]** But live performances offer something that recordings simply can't capture. There's a special kind of energy in the concert hall. You can feel the atmosphere, watch the musicians perform right in front of you, and share that emotional experience with the audience.  
-   - *(직접 입력 영어 답변)*
-47. **[Part 47]** I still remember the concert by Augustin Hadelich. The audience's applause and the energy in the room made the whole experience unforgettable.  
-   - *(직접 입력 영어 답변)*
-48. **[Part 48]** So, although I listen to recorded music much more often, I think live concerts are something truly special.  
-   - *(직접 입력 영어 답변)*
-49. **[Part 49]** ### 2\. 과거와 현재의 음악 감상 방식 비교  
-   - *(직접 입력 영어 답변)*
-50. **[Part 50]** Q7. How has the way people listen to music changed over the years?  
-   - *(직접 입력 영어 답변)*
-51. **[Part 51]** Well, I think the biggest change is how easily we can access music these days.  
-   - *(직접 입력 영어 답변)*
-52. **[Part 52]** In the past, people used to listen to music through cassette tapes, CDs, or MP3 players. If you wanted to listen to a particular album, you usually had to buy it first. So, it took more time and effort to build your own music collection.  
-   - *(직접 입력 영어 답변)*
-53. **[Part 53]** But these days, things are completely different. Thanks to music streaming services, we can listen to almost any song we want with just a few taps on our smartphones.  
-   - *(직접 입력 영어 답변)*
-54. **[Part 54]** Another interesting change is that streaming platforms recommend music based on our listening habits and preferences. Sometimes, I discover really good pieces that I wouldn't have found on my own.  
-   - *(직접 입력 영어 답변)*
-55. **[Part 55]** Personally, I still enjoy collecting classical music albums because I like owning physical copies. But I also use digital services because they're so convenient.  
-   - *(직접 입력 영어 답변)*
-56. **[Part 56]** Overall, technology has made listening to music much easier and more personalized.  
-   - *(직접 입력 영어 답변)*
-57. **[Part 57]** ### 3\. 가정형·의견형 질문  
-   - *(직접 입력 영어 답변)*
-58. **[Part 58]** Q8. What do you think are the benefits of listening to music?  
-   - *(직접 입력 영어 답변)*
-59. **[Part 59]** I think music has several benefits, both mentally and emotionally.  
-   - *(직접 입력 영어 답변)*
-60. **[Part 60]** First of all, it helps people reduce stress and relax. For example, after a long day at work, I usually listen to classical music to clear my mind and forget about work for a while.  
-   - *(직접 입력 영어 답변)*
-61. **[Part 61]** Another benefit is that music can inspire us and bring out different emotions. Sometimes, a beautiful piece of music can move me deeply, even without a single word.  
-   - *(직접 입력 영어 답변)*
-62. **[Part 62]** I also think music can bring people together. When people attend a concert, they share the same experience and emotions, even if they don't know each other.  
-   - *(직접 입력 영어 답변)*
-63. **[Part 63]** So, to me, music isn't just entertainment. It's something that makes our everyday lives richer and more meaningful.  
-   - *(직접 입력 영어 답변)*
-64. **[Part 64]** Q9. If you could play a musical instrument, what would you choose and why?  
-   - *(직접 입력 영어 답변)*
-65. **[Part 65]** If I could learn to play an instrument, I'd definitely choose the piano.  
-   - *(직접 입력 영어 답변)*
-66. **[Part 66]** The main reason is that I'm a big fan of Beethoven and his piano sonatas and concertos. Whenever I listen to a beautiful piano performance, I find myself wondering what it would feel like to play those pieces myself.  
-   - *(직접 입력 영어 답변)*
-67. **[Part 67]** I know learning the piano takes a lot of time and practice, especially if you want to play classical music well. But I think it would be a very rewarding hobby.  
-   - *(직접 입력 영어 답변)*
-68. **[Part 68]** I'd love to be able to sit down at a piano after work and play a piece of music to relax.  
-   - *(직접 입력 영어 답변)*
-69. **[Part 69]** Who knows? Maybe I'll finally take piano lessons someday!  
-   - *(직접 입력 영어 답변)*
-70. **[Part 70]** ### 4\. AL을 위한 핵심 표현 10개  
-   - *(직접 입력 영어 답변)*
-71. **[Part 71]** 이 표현들은 음악 외에도 여행, 운동, 영화, 일상생활 주제에 재활용할 수 있어.  
-   - *(직접 입력 영어 답변)*
-72. **[Part 72]** | 표현 | 의미 | | ------------------------------------ | ---------------- | | I'm really into classical music. | 클래식 음악에 푹 빠져 있어. | | It gives me a sense of peace. | 마음에 평온함을 줘. | | I was blown away by the performance. | 그 연주에 완전히 감동했어. | | It opened my eyes to ~ | ~에 눈을 뜨게 해줬어. | | I couldn't stop listening to it. | 계속 듣지 않을 수 없었어. | | let the music play | 음악을 계속 틀어놓다 | | sit back and relax | 편하게 앉아 쉬다 | | stay completely calm | 침착함을 유지하다 | | a huge round of applause | 우레와 같은 박수 | | something truly special | 정말 특별한 것 |  
-   - *(직접 입력 영어 답변)*
-73. **[Part 73]** ### 5\. AL 답변을 만들 때 기억할 점  
-   - *(직접 입력 영어 답변)*
-74. **[Part 74]** 네 음악 답변은 다음과 같은 하나의 스토리 구조로 연결하면 좋아.  
-   - *(직접 입력 영어 답변)*
-75. **[Part 75]** * Background  
-   - *(직접 입력 영어 답변)*
-76. **[Part 76]** 클래식 음악을 좋아하게 된 계기: 선배가 선물한 베토벤 CD  
-   - *(직접 입력 영어 답변)*
-77. **[Part 77]** * Personal Preference  
-   - *(직접 입력 영어 답변)*
-78. **[Part 78]** 베토벤을 좋아하는 이유와 평소 음악 감상 습관  
-   - *(직접 입력 영어 답변)*
-79. **[Part 79]** * Personal Experience  
-   - *(직접 입력 영어 답변)*
-80. **[Part 80]** 아우구스틴 하델리히의 사내 콘서트와 예상치 못한 상황  
-   - *(직접 입력 영어 답변)*
-81. **[Part 81]** * Emotion and Reflection  
-   - *(직접 입력 영어 답변)*
-82. **[Part 82]** 음악이 주는 평온함, 감동, 영감  
-   - *(직접 입력 영어 답변)*
-83. **[Part 83]** 내가 특히 추천하는 전략은 Q2와 Q5를 완벽하게 연습하는 거야. 두 답변에는 개인적인 경험과 구체적인 사건, 감정이 들어 있어서 여러 돌발 질문에도 응용하기 좋거든.  
-   - *(직접 입력 영어 답변)*
-84. **[Part 84]** 한 가지 더. AL은 답변을 길게 외운다고 받을 수 있는 등급이 아니야. 질문에 맞게 이야기를 선택하고, 자연스럽게 확장하며, 예상하지 못한 질문에도 대응하는 능력이 중요해.  
-   - *(직접 입력 영어 답변)*
-85. **[Part 85]** 다음에는 이 음악 주제로 실제 OPIc처럼 질문을 하나씩 던지고, 네 답변을 AL 기준으로 교정하는 방식으로 연습하자.  
-   - *(직접 입력 영어 답변)*
+### C2·Q4 빠진 계기★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How did you become interested in music?
+- **결합 AL 표현:** `give it a try` · `open the door to a whole new world` · `looking back (YT)` · `musical taste`
+1. **[도입 · 핵심 답변]** Well, I didn't grow up as a serious classical music fan. / Actually, my interest in classical music started when I received a recording of Bach's Goldberg Variations as a gift.  
+   - *어릴 때부터 클래식 팬은 아니었는데, 바흐의 골드베르크 변주곡 음반을 선물받으면서 관심이 시작됐어요.*
+2. **[구체적 상황 · 전개]** At first, I didn't really know much about the piece or the composer. But I decided to [give it a try], and surprisingly, I found the music very fascinating. / The more I listened to it, the more I started noticing the details in the melodies and the way the music was structured.  
+   - *처음엔 잘 몰랐지만 한번 들어보니(give it a try) 들을수록 멜로디 디테일과 구조가 매혹적이었죠.*
+3. **[디테일 · 감정 확장]** That experience opened the door to a whole new world for me. / After that, I started exploring other composers, especially Beethoven, Mahler, and Bruckner.  
+   - *그 경험이 완전히 새로운 세계로 가는 문을 열어주었고, 베토벤·말러·브루크너로 확장됐어요.*
+4. **[AL 마무리 · 정리]** Now, classical music has become such an important part of my life. [Looking back], it's amazing how one simple gift completely changed my [musical taste].  
+   - *돌이켜 보면(looking back) 작은 선물 하나가 제 음악 취향을 완전히 바꾼 게 참 놀라워요.*
+
+### C2·Q5 취향 변화 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Has your taste in music changed over time?
+- **결합 AL 표현:** `changed quite a bit` · `tend to prefer (YT)` · `large-scale orchestral works` · `pay attention to every detail`
+1. **[도입 · 핵심 답변]** Definitely! My musical taste has [changed quite a bit] over the years. / When I was younger, I didn't pay much attention to classical music. I mostly listened to popular music because that's what people around me were listening to.  
+   - *예전엔 주변 사람들처럼 대중음악을 주로 들었지만, 바흐 골드베르크 변주곡을 계기로 클래식에 깊이 빠졌습니다.*
+2. **[구체적 디테일 · 이유]** But after I got interested in Bach's Goldberg Variations, I gradually started exploring more classical music. / These days, I tend to prefer [large-scale orchestral works], especially symphonies by Beethoven, Mahler, and Bruckner.  
+   - *요즘은 베토벤·말러·브루크너의 대규모 관현악 교향곡을 선호하고, 배경음악이 아닌 앉아서 디테일에 집중해 듣는 습관으로 바뀌었어요.*
+3. **[감정 · AL 마무리]** I think my listening habits have also changed. I used to listen to music casually in the background, but now I really enjoy sitting down and paying attention to every detail. / It's interesting how your taste can change as you get older. I guess I have become more patient and curious about music over time.  
+   - *나이가 들며 음악에 더 인내심과 호기심이 생긴 것 같아 흥미로워요.*
+
+### C3·Q6 작곡가★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Who is your favorite composer? Why do you like him?
+- **결합 AL 표현:** `grabs your attention right away` · `What makes him special (YT)` · `wide range of emotions` · `held a special place in my heart`
+1. **[도입 · 핵심 답변]** That's a tough question because I have several favorite composers. But if I had to choose one, I'd probably say Beethoven. / What I love about his music is its incredible power and emotional depth.  
+   - *좋아하는 작곡가가 많지만 한 명을 꼽자면 강렬한 힘과 감정적 깊이를 지닌 베토벤이에요.*
+2. **[구체적 상황 · 전개]** His Fifth Symphony is one of my all-time favorites. The opening is so dramatic and powerful that it [grabs your attention right away]. / I also love his Piano Concerto No. 5, which is often called the Emperor Concerto. It's grand, elegant, and full of energy.  
+   - *교향곡 5번의 도입부는 단번에 귀를 사로잡고, 피아노 협주곡 5번 '황제'는 웅장하고 우아하며 에너지가 넘칩니다.*
+3. **[디테일 · 감정 확장]** What makes Beethoven special to me is that his music feels very human. You can hear a [wide range of emotions], from struggle and frustration to hope and triumph. / Whenever I listen to his music, I feel inspired and energized.  
+   - *고뇌와 좌절에서 희망과 승리로 이어지는 인간적인 감정이 담겨 있어 들을 때마다 영감을 받아요.*
+4. **[AL 마무리 · 정리]** That's why Beethoven has always [held a special place in my heart].  
+   - *그래서 베토벤은 제 마음속에 늘 특별한 자리를 차지하고 있습니다.*
+
+### C3·Q7 좋아하는 곡 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about a piece of music that you particularly enjoy.
+- **결합 AL 표현:** `most recognizable musical themes` · `intense and dramatic (YT)` · `never get tired of` · `without using any words`
+1. **[도입 · 핵심 답변]** One piece I really enjoy is Beethoven's Fifth Symphony. / I'm sure many people recognize its famous opening. It's one of the [most recognizable musical themes] in the world.  
+   - *특히 좋아하는 곡은 베토벤 교향곡 5번이에요. 전 세계가 아는 짧은 도입부 모티브에서 교향곡 전체가 전개되는 방식이 매혹적입니다.*
+2. **[구체적 상황 · 전개]** But what I find fascinating is the way the entire symphony develops from that short opening idea. / The music goes through so many different moods. Some parts are intense and dramatic, while others are much softer and more hopeful.  
+   - *격렬하고 극적인 부분과 부드럽고 희망찬 분위기가 교차하고, 마지막 악장은 승리와 전율을 줘요.*
+3. **[디테일 · 감정 확장]** And the final movement is especially powerful. It gives me a strong feeling of victory and excitement. / I [never get tired of] listening to this piece because I notice something new every time.  
+   - *들을 때마다 새로운 디테일이 들려 질리지 않으며, 말 없이도 강렬한 이야기를 들려주는 완벽한 작품입니다.*
+4. **[AL 마무리 · 정리]** For me, it's a perfect example of how classical music can tell a powerful story [without using any words].  
+   - **
+
+### C3·Q8 음반 수집 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you have a favorite recording or album?
+- **결합 AL 표현:** `There's something special about` · `pay close attention to (YT)` · `comparing different interpretations` · `over and over again`
+1. **[도입 · 핵심 답변]** Yes, I do. Actually, I'm quite interested in classical music recordings, not just the music itself. / I enjoy collecting both CDs and LPs. [There's something special about] owning a physical album, looking at the cover, reading the notes, and carefully choosing what to listen to.  
+   - *음악 자체뿐 아니라 CD와 LP 음반을 수집하는 것도 좋아해요. 커버를 보고 해설지를 읽으며 들을 음반을 고르는 특별함이 있죠.*
+2. **[구체적 디테일 · 이유]** I also pay attention to the conductor, the orchestra, and the recording quality because different performances can give you completely different impressions of the same piece. / For example, when I listen to a symphony, I enjoy [comparing different interpretations]. Some conductors emphasize the dramatic side, while others bring out the softer and more emotional parts.  
+   - *같은 곡이라도 지휘자·오케스트라·녹음 품질에 따라 완전히 다른 인상을 주기 때문에 다양한 해석을 비교하며 듣습니다.*
+3. **[감정 · AL 마무리]** I think that's one of the most exciting things about classical music. / You can listen to the same composition [over and over again] and still discover something new.  
+   - *같은 곡을 반복해서 들어도 늘 새로운 점을 발견할 수 있다는 게 클래식의 가장 큰 매력이에요.*
+
+### C4·Q9 감상 공간★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Describe the place where you usually listen to music.
+- **결합 AL 표현:** `removing the TV` · `spend quality time (YT)` · `my own little sanctuary` · `can't think of a better place`
+1. **[도입 · 핵심 답변]** My favorite place to listen to music is definitely my living room. / Actually, I've made a few changes to make it more comfortable for listening to classical music.  
+   - *가장 좋아하는 감상 공간은 거실이에요. 가장 큰 변화는 TV를 없애고 책장과 오디오 시스템을 배치한 것입니다.*
+2. **[구체적 상황 · 전개]** One of the biggest changes was [removing the TV]. Instead, I put a bookshelf and an audio system in that space. I wanted to create a more relaxing atmosphere where my family and I could spend time together without being distracted by television. / I also display my classical music collection on the bookshelf, so it almost feels like a small music library.  
+   - *TV에 방해받지 않고 가족과 여유롭게 시간을 보내고 싶었고, 책장에 클래식 음반을 진열해 작은 음악 도서관처럼 꾸몄어요.*
+3. **[디테일 · 감정 확장]** The best part is my comfortable sofa and my JBL speakers. I can sit back, choose an album, and enjoy the beautiful sound. / It's not a professional music room, but it's [my own little sanctuary].  
+   - *편안한 소파와 JBL 스피커 덕분에 전문 음악실은 아니어도 저만의 작은 안식처(sanctuary)가 되었습니다.*
+4. **[AL 마무리 · 정리]** Honestly, I [can't think of a better place] to spend my free time.  
+   - *솔직히 여가 시간을 보내기에 이보다 더 좋은 곳은 생각나지 않아요.*
+
+### C4·Q10 오디오 장비 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you have any special equipment for listening to music?
+- **결합 AL 표현:** `makes a big difference` · `from the soft strings to the powerful brass` · `worth investing in` · `genuinely enjoy`
+1. **[도입 · 핵심 답변]** Yes, I do. I'm quite interested in audio equipment, especially speakers. / I currently use JBL 4312G speakers, which I really enjoy. They are a great match for my listening habits.  
+   - *오디오 장비, 특히 스피커에 관심이 많아 현재 JBL 4312G 스피커와 CD/LP 오디오 시스템을 쓰고 있어요.*
+2. **[구체적 상황 · 전개]** I also have an audio system that allows me to enjoy my CD and LP collection. / You know, I think good audio equipment [makes a big difference], especially when you're listening to classical music.  
+   - *클래식 대편성 오케스트라를 들을 때 부드러운 현악기부터 강렬한 금관악기까지 또렷하게 분리되어 들리면 큰 차이를 느낍니다.*
+3. **[디테일 · 감정 확장]** For example, when I listen to a large orchestra, I love being able to hear the different instruments clearly, [from the soft strings to the powerful brass] section. / It's not just about making the music louder. It's about enjoying the details and the overall atmosphere of the performance.  
+   - *단순히 소리를 키우는 게 아니라 연주의 디테일과 분위기를 온전히 즐기는 일이라 진심으로 좋아하는 취미에 투자할 가치가 있어요.*
+4. **[AL 마무리 · 정리]** I know high-end audio equipment can be quite expensive, but I think it's [worth investing in] something you [genuinely enjoy].  
+   - **
+
+### C4·Q11 꿈의 음악방 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What would your dream music-listening room look like?
+- **결합 AL 표현:** `dedicated music room` · `soundproof` · `disconnect from my busy daily routine` · `personal retreat`
+1. **[도입 · 핵심 답변]** If I had enough space and money, I'd love to have a [dedicated music room] at home. / First of all, I'd like to make it [soundproof] so that I could listen to music without disturbing my family or worrying about the neighbors.  
+   - *공간과 여유가 된다면 가족이나 이웃 걱정 없이 음악을 즐길 수 있는 방음 전용 음악방을 갖고 싶어요.*
+2. **[구체적 상황 · 전개]** I'd also want to install a high-quality audio system with excellent speakers and comfortable seating. / Of course, I'd need plenty of shelves for my CD and LP collection.  
+   - *뛰어난 스피커·오디오 시스템과 편안한 의자, CD/LP 컬렉션을 넉넉히 보관할 책장을 두고 앨범 커버와 아트워크로 아늑하게 꾸미고 싶습니다.*
+3. **[디테일 · 감정 확장]** I'd probably decorate the room with album covers and some music-related artwork to create a cozy atmosphere. / Most importantly, I want it to be a place where I can completely [disconnect from my busy daily routine].  
+   - *바쁜 일상에서 완전히 벗어나 커피 한 잔과 교향곡을 즐기는 완벽한 개인 휴식처(personal retreat)를 상상하곤 해요.*
+4. **[AL 마무리 · 정리]** I can already imagine myself sitting in a comfortable chair, listening to a beautiful symphony with a cup of coffee. / That would be my perfect [personal retreat].  
+   - **
+
+### C5·Q12 혼자 vs 함께 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you usually listen to music alone or with other people?
+- **결합 AL 표현:** `fully concentrate on` · `invite a close friend over` · `incredibly relaxing (YT)` · `even more meaningful`
+1. **[도입 · 핵심 답변]** Well, I actually enjoy both, but I usually listen to classical music by myself. / When I'm alone, I can [fully concentrate on] the music and pay attention to all the little details. It's a very personal experience.  
+   - *둘 다 즐기지만 보통은 혼자 클래식을 들으며 세세한 디테일에 온전히 집중하는 편이에요.*
+2. **[구체적 상황 · 전개]** But I also enjoy sharing music with my family and close friends. / For example, sometimes I [invite a close friend over] to my place. We order some food, have a glass of whiskey, and listen to classical music together.  
+   - *하지만 가끔 친한 친구를 집에 초대해 음식을 시키고 위스키 한 잔과 함께 클래식을 들으며 인생과 음악 이야기를 나누는 시간도 정말 좋아합니다.*
+3. **[디테일 · 감정 확장]** We talk about music, life, and all kinds of things. / I really enjoy those moments because music gives us something interesting to share.  
+   - *혼자 듣는 건 편안하고, 누군가와 함께 나누면 그 경험이 훨씬 더 의미 있어져요.*
+4. **[AL 마무리 · 정리]** I think listening to music alone is relaxing, but sharing it with someone makes the experience [even more meaningful].  
+   - **
+
+### C5·Q13 가족 공유 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you share your favorite music with your family?
+- **결합 AL 표현:** `I'm really into` · `expose my children to` · `bring family members together` · `develop an interest in`
+1. **[도입 · 핵심 답변]** Yes, sometimes I do. / My family knows that [I'm really into] classical music because I play it quite often at home.  
+   - *가족들도 제가 클래식에 푹 빠진 걸 잘 알아요. 똑같은 취향을 강요하진 않지만 아이들이 어릴 때부터 다양한 음악을 접하는 건 좋다고 생각합니다.*
+2. **[구체적 상황 · 전개]** I don't expect everyone in my family to have exactly the same taste as mine, of course. / But I think it's nice to [expose my children to] different kinds of music from an early age.  
+   - *거실에서 쉴 때 설명을 덧붙이지 않고 자연스럽게 아름다운 곡을 틀어주면 집안 분위기도 좋아지고 가족이 더 가까워져요.*
+3. **[디테일 · 감정 확장]** Sometimes I play a beautiful piece while we're relaxing in the living room. I don't necessarily explain the composer or the background. I just let them enjoy the music naturally. / I think music can create a nice atmosphere at home and [bring family members together].  
+   - *언젠가 아이들도 클래식에 관심을 갖게 된다면 정말 기쁠 것 같아요.*
+4. **[AL 마무리 · 정리]** And who knows? Maybe one day my children will [develop an interest in] classical music, too. / That would make me really happy.  
+   - **
+
+### C5·Q14 기억 경험★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about a memorable experience you had while listening to music.
+- **결합 AL 표현:** `take a break and catch up` · `What made the evening special was (YT)` · `ended up chatting (YT)` · `more valuable than fancy activities`
+1. **[도입 · 핵심 답변]** One of my favorite memories is having a relaxing evening with a close friend at my home. / We had both been quite busy with work, so we wanted to [take a break and catch up].  
+   - *가장 기억에 남는 경험은 바쁜 업무를 잠시 내려놓고 친한 친구와 집에서 여유로운 저녁을 보낸 날이에요.*
+2. **[구체적 상황 · 전개]** Instead of going out, we decided to stay at my place. We ordered some delicious food, opened a bottle of whiskey, and played some classical music on my audio system. / I remember sitting comfortably on the sofa and listening to the music while chatting about all kinds of things.  
+   - *밖에 나가지 않고 맛있는 음식을 주문해 위스키를 열고 제 오디오 시스템으로 클래식을 틀며 소파에 앉아 온갖 이야기를 나눴습니다.*
+3. **[디테일 · 감정 확장]** What [made the evening special] was the atmosphere. The music was playing softly in the background, and we didn't have to rush anywhere. / It was such a simple evening, but I really enjoyed it.  
+   - *그날 밤을 특별하게 만든 건(What made the evening special was) 서두를 필요 없는 아늑한 분위기였어요.*
+4. **[AL 마무리 · 정리]** I guess those little moments are sometimes more valuable than expensive trips or fancy activities. / It's definitely something I'd like to do again.  
+   - *소박하지만 비싼 여행보다 값진 순간이었고, 꼭 다시 그런 시간을 보내고 싶습니다.*
+
+### C6·Q15 집 vs 공연장 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you prefer listening to music at home or going to live concerts?
+- **결합 AL 표현:** `at my own pace` · `have their own charm` · `nothing beats` · `incredibly relaxing (YT)`
+1. **[도입 · 핵심 답변]** Well, I enjoy both, but if I had to choose, I'd probably prefer listening to music at home. / The main reason is that I can listen to music whenever I want and [at my own pace].  
+   - *둘 다 좋지만 하나를 고르자면 제 페이스대로 원하는 음반을 고르고 반복 감상할 수 있는 집이 더 좋아요.*
+2. **[구체적 상황 · 전개]** I can choose a particular recording, adjust the volume, and even listen to the same part several times if I want to. / Also, I have my own audio system and a growing collection of classical albums, so I really enjoy the sound quality at home.  
+   - *제 오디오 시스템과 음반 컬렉션이 있어 집에서도 음질을 충분히 즐길 수 있거든요.*
+3. **[디테일 · 감정 확장]** Of course, I understand that live concerts offer something recordings can't fully capture. / The atmosphere of a concert hall, the energy of the orchestra, and the feeling of sharing the experience with hundreds of other people must be amazing.  
+   - *물론 콘서트홀의 현장감과 오케스트라 에너지만의 매력이 있지만, 일상 감상으로는 집에서 편하게 듣는 것만 한 게(nothing beats) 없어요.*
+4. **[AL 마무리 · 정리]** So, I think both [have their own charm]. But for my everyday listening, [nothing beats] relaxing at home with my favorite music.  
+   - **
+
+### C6·Q16 감상 방식 변화 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How has the way people listen to music changed over the years?
+- **결합 AL 표현:** `changed dramatically` · `thanks to advances in technology (YT)` · `lost along the way` · `physical albums`
+1. **[도입 · 핵심 답변]** I think the way people listen to music has [changed dramatically] over the years. / When I was younger, people usually listened to music through CDs, radio, or other physical media.  
+   - *예전엔 CD나 라디오로 들었지만, 요즘은 기술 발전 덕분에(thanks to advances in technology) 대부분 스마트폰 스트리밍을 씁니다.*
+2. **[구체적 상황 · 전개]** But these days, [thanks to] advances in technology, almost everyone uses music streaming services on their smartphones. / The biggest advantage is convenience. You can listen to almost any song whenever and wherever you want.  
+   - *언제 어디서나 듣는 편리함이 크지만, 실물 음반의 커버와 해설지를 보며 고르는 개인적인 경험이 사라진 아쉬움도 있어요.*
+3. **[디테일 · 감정 확장]** However, I think something has been [lost along the way]. / For example, when you buy a physical album, you usually spend some time looking at the cover, reading the booklet, and choosing what to listen to. It feels like a more personal experience.  
+   - *그래서 저는 여전히 CD와 LP를 수집하며, 음악을 진심으로 사랑하는 사람들에게 실물 음반의 가치는 사라지지 않을 거라 믿어요.*
+4. **[AL 마무리 · 정리]** That's one reason why I still enjoy collecting CDs and LPs. I know streaming is convenient, but I don't think [physical albums] will completely lose their value, especially for people who truly love music.  
+   - **
+
+### C6·Q17 스트리밍 vs 음반 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you prefer listening to music on streaming services or buying albums?
+- **결합 AL 표현:** `special preference for` · `when it comes to` · `building my own collection` · `collecting memories`
+1. **[도입 · 핵심 답변]** Actually, I use both, but I have a [special preference for] physical albums. / Streaming services are incredibly convenient. They give me access to a huge library of music, and I can discover new composers and performances very easily.  
+   - *스트리밍과 실물 음반을 둘 다 쓰지만, 좋아하는 클래식 작품은 CD나 LP로 소장하는 걸 특히 선호해요.*
+2. **[구체적 디테일 · 이유]** But [when it comes to] my favorite classical pieces, I prefer owning CDs or LPs. / There's something satisfying about holding a physical album in your hands, checking the cover, and reading about the performers.  
+   - *스트리밍은 방대한 라이브러리에서 새 작곡가를 탐색하기 편하지만, 실물 음반을 손에 쥐고 컬렉션을 쌓는 건 추억을 모으는 기분입니다.*
+3. **[감정 · AL 마무리]** I also like [building my own collection] over time. It's almost like [collecting memories] because every album reminds me of a particular moment or a musical discovery. / So, I would say streaming is great for convenience, but physical albums offer a more personal and enjoyable experience.  
+   - *편리함은 스트리밍, 개인적이고 깊은 즐거움은 실물 음반이 최고예요.*
+
+### C6·Q18 일상 역할 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What role does music play in your daily life?
+- **결합 AL 표현:** `demanding and stressful (YT)` · `switch off after work` · `boost of energy` · `maintain a healthy balance`
+1. **[도입 · 핵심 답변]** Music plays a pretty important role in my daily life. / As someone who leads a software development team, I have a fairly demanding job. There are always projects to manage, technical issues to solve, and decisions to make.  
+   - *소프트웨어 개발 팀을 이끄는 꽤 바쁘고 도전적인(demanding) 일을 하다 보니 퇴근 후 스위치를 꺼줄 무언가가 꼭 필요해요.*
+2. **[구체적 디테일 · 이유]** So, I need something that helps me [switch off after work]. For me, classical music does exactly that. / When I get home, I usually sit on my sofa, turn on my audio system, and listen to my favorite pieces.  
+   - *피곤할 땐 잔잔한 곡을, 활력이 필요할 땐 강렬한 교향곡을 들으며 에너지를 얻습니다.*
+3. **[감정 · AL 마무리]** Sometimes I listen to something calm and peaceful, especially when I'm tired. Other times, I choose a powerful symphony if I need a little [boost of energy]. / I think music helps me [maintain a healthy balance] between my professional and personal life. Without it, my daily routine would probably feel a lot less enjoyable.  
+   - *음악 덕분에 일과 개인 생활의 건강한 균형을 유지할 수 있고, 음악 없는 일상은 훨씬 덜 즐거울 거예요.*
+
+### C7·Q19 감정 영향★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Does music affect your mood? How?
+- **결합 AL 표현:** `huge impact on my mood` · `exhausted (YT)` · `put into words` · `like a good friend`
+1. **[도입 · 핵심 답변]** Absolutely. Music has a [huge impact on my mood]. / One thing I love about classical music is that different compositions can create completely different feelings.  
+   - *음악은 제 기분에 아주 큰 영향을 줍니다. 스트레스를 받거나 지칠 땐 바흐의 평온한 곡을, 에너지가 필요할 땐 베토벤 교향곡을 들어요.*
+2. **[구체적 상황 · 전개]** For example, when I'm feeling stressed or exhausted, I prefer listening to something gentle and peaceful, such as Bach. / On the other hand, when I need some energy or motivation, I often choose Beethoven's powerful symphonies.  
+   - *말러의 감정적이고 극적인 음악은 삶을 깊이 돌아보게 만들고, 말로 표현하기 어려운(hard to put into words) 감정을 대변해 줍니다.*
+3. **[디테일 · 감정 확장]** I also find Mahler's music very fascinating because it's so emotional and dramatic. Sometimes it makes me think deeply about life. / I guess that's the beauty of music. It can express feelings that are sometimes difficult to [put into words].  
+   - *위로와 영감, 나만의 시간이 필요할 때마다 곁에 있는 좋은 친구 같은 존재예요.*
+4. **[AL 마무리 · 정리]** For me, music is [like a good friend]. It's always there when I need comfort, inspiration, or simply a little time for myself.  
+   - **
+
+### C7·Q20 입문자 추천 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What kind of music would you recommend to someone who doesn't listen to classical music?
+- **결합 AL 표현:** `great introduction to` · `easy to recognize` · `approach it with an open mind`
+1. **[도입 · 핵심 답변]** I'd probably recommend starting with Beethoven's Fifth Symphony. / I think it's a [great introduction to] classical music because the opening is so powerful and [easy to recognize].  
+   - *클래식 입문자에게는 강렬하고 친숙한 도입부의 베토벤 교향곡 5번 전 악장을 추천하고 싶어요.*
+2. **[구체적 디테일 · 이유]** You don't need to understand music theory or know anything about classical composers to enjoy it. I'd also suggest listening to the entire symphony rather than just the famous opening. / Another good choice would be Bach's Goldberg Variations, especially if the person prefers something more peaceful and thoughtful.  
+   - *좀 더 차분하고 사색적인 분위기를 좋아한다면 바흐의 골드베르크 변주곡도 훌륭한 선택입니다.*
+3. **[감정 · AL 마무리]** My advice would be not to force yourself to understand every detail. Just relax, listen to the music, and see how it makes you feel. / I think the best way to enjoy classical music is to [approach it with an open mind].  
+   - *음악 이론을 억지로 이해하려 애쓰지 말고, 열린 마음으로 편하게 감정을 느껴보는 게 클래식을 즐기는 최고의 방법이에요.*
 
 
 ## 🎯 Survey 핵심 해외·국내여행 (Travel — 3대 예상 질문)
