@@ -25,6 +25,19 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 ## 🎯 Survey 핵심 자기소개 (Self-Introduction)
 - **테마 뼈대:** Kai 소개 · 퇴근 후 클래식 음악 · 가족과 영화/여행 · 3-bedroom 아파트 거주.
 
+### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트
+#### 📌 테마 관통 핵심 스토리
+- **1분 AL 자기소개 4단 구조** (`Q1 자기소개`): 직업·팀 리딩(모바일 통신 SW) ➔ 가족 중심 일상(아내·두 아들) ➔ 취미(퇴근 후 클래식 음악·사이클링) ➔ 커리어와 휴식의 균형 마무리
+#### ✨ 만능 AL 핵심 문장
+- **I'm really into classical music.** — *클래식 음악에 푹 빠져 있어요.*
+- **I enjoy working with talented people from different backgrounds.** — *다양한 배경을 가진 유능한 사람들과 일하는 걸 즐깁니다.*
+- **Outside of work, I'm a family-oriented person.** — *일 밖에서는 가족 중심적인 사람이에요.*
+- **It helps me unwind and clear my mind.** — *긴장을 풀고(태엽을 풀듯) 머리를 식히는 데 도움이 돼요.*
+- **I love riding my bike when I need to take a break from my busy work schedule.** — *바쁜 업무 일정에서 잠시 벗어나고 싶을 때 자전거 타는 걸 좋아해요.*
+#### 🎯 최종 학습 전략
+- 핵심 표현 포인트: unwind = wind up(태엽을 감다)의 반대말로 '감긴 태엽을 풀다 ➔ 퇴근 후 긴장을 풀다' 뉘앙스 살리기.
+- 이름은 발음하기 쉬운 'Kai'로 통일해 첫인상을 깔끔하게 전달.
+
 ### Q1 · 💬 ChatGPT AL 자기소개★ (`v1.0 ChatGPT AL` · 오픽노잼 `ChatGPT AL`)
 > **Q:** Hi, how are you? Can you tell me a little bit about yourself?
 - **결합 AL 표현:** `I'm really into ~` · `talented people from different backgrounds` · `family-oriented` · `unwind (태엽을 풀다)` · `clear my mind` · `take a break from ~`
@@ -50,6 +63,22 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 
 ## 🎯 Survey 핵심 영화보기 (Movie — 15대 AL 질문 · 5 Categories)
 - **테마 뼈대:** 연 2~3회 두 아들과 집 근처 백화점 영화관 · 슈퍼히어로/액션 선호 · 어벤져스: 엔드게임 · 크리스마스 추첨 미니어처 피규어 당첨★ · 중학교 다이하드 ➔ 현재 OTT(넷플릭스/디즈니+) 변화.
+
+### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트
+#### 📌 테마 관통 핵심 스토리
+- **Story 1. Avengers: Endgame** (`Q1, Q5, Q9`): 두 아들과 집 근처 극장에서 본 영화. 화려한 액션과 영웅들의 희생·팀워크 메시지 ➔ 최근 본 영화/좋아하는 영화/추천
+- **Story 2. 크리스마스 영화관 추첨 이벤트★** (`Q6`): 관람 후 추첨(raffle)에서 미니어처 슈퍼히어로 피규어 당첨 ➔ 아들에게 선물하며 느낀 행복 ➔ 기억에 남는 경험 최우선!
+- **Story 3. Die Hard ➔ OTT 변화** (`Q7, Q10, Q15`): 중학교 시절 친구와 극장에서 본 '다이하드'로 액션 영화 입문 ➔ 현재 넷플릭스/디즈니+ 변화
+#### ✨ 만능 AL 핵심 문장
+- **I'm not a huge movie fan, so I go maybe two or three times a year.** — *영화광은 아니라서 연 2~3회 정도만 가요.*
+- **The fast-paced scenes really keep me on the edge of my seat.** — *빠른 전개 장면이 손에 땀을 쥐며 긴장하게 만들어요.*
+- **My number was called, and I won a miniature superhero figure!** — *제 번호가 호명되어 미니어처 슈퍼히어로 피규어에 당첨됐어요!*
+- **Seeing their happy faces made me feel even better than winning the prize itself.** — *아이들의 환한 표정을 보니 당첨 자체보다 훨씬 더 기뻤어요.*
+- **Nothing beats watching a great action movie on the big screen.** — *큰 화면으로 멋진 액션 영화를 보는 것만 한 게 없어요.*
+- **Watching movies is a great way to broaden our perspective.** — *영화 관람은 시야를 넓히는 훌륭한 방법이에요.*
+#### 🎯 최종 학습 전략
+- 최우선 연습: Q6 크리스마스 추첨 이벤트! 예상치 못한 당첨 ➔ 아들 선물 ➔ 아이 반응 ➔ 감정으로 이어지는 완벽한 AL 스토리.
+- 참고: 최근 본 영화(Q5)는 실제 최근 관람작이 바뀌면 영화 제목만 교체해서 그대로 활용 가능.
 
 ### 1·Q1 취향·장르 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
 > **Q:** Do you like watching movies? What kind of movies do you usually watch?
@@ -226,6 +255,22 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 ## 🎯 Survey 핵심 공원 · 조깅/걷기 (Parks — 15대 AL 질문 · 5 Categories)
 - **테마 뼈대:** 집 10분 거리 동네 공원 · 주말 가족 자전거/배드민턴/캐치볼/간식 · 클래식 피아노 음악 분수 쇼★(마법 같은 야경) · 봄 벚꽃/가을 단풍 · 도시 공원의 가치와 워라밸 재충전.
 
+### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트
+#### 📌 테마 관통 핵심 스토리
+- **Story 1. 가족과 공원에서 보내는 주말** (`Q1, Q4, Q6, Q9`): 집 10분 거리 동네 공원 · 아이들과 자전거/배드민턴/캐치볼 + 집에서 챙겨온 간식
+- **Story 2. 클래식 피아노 음악 분수 쇼★** (`Q5, Q7, Q13`): 클래식 피아노 리듬에 맞춰 춤추는 물줄기와 야간 조명 — 음악 주제와 Cross-Topic 연결되는 최강 스토리!
+- **Story 3. 도시 속 공원의 가치 & 워라밸** (`Q7, Q10, Q12, Q14, Q15`): 바쁜 직장 생활에서 벗어나 걷고 운동하며 재충전하는 무료 도심 휴식처
+#### ✨ 만능 AL 핵심 문장
+- **The whole place started to look almost magical.** — *(핵심 암기 문장) 공간 전체가 마치 마법처럼 아름답게 변하기 시작했어요.*
+- **Going to a park is the easiest way to recharge both physically and mentally.** — *공원은 몸과 마음을 동시에 재충전하는 가장 쉬운 방법이에요.*
+- **Even in a busy residential area, it feels like a little escape from city life.** — *번화한 주거지 안에서도 도시 생활에서 벗어나는 작은 도피처 같아요.*
+- **Whenever I visit a park, I try to leave my work behind and enjoy the moment.** — *공원에 가면 일을 잠시 내려놓고 그 순간을 즐기려고 해요.*
+- **My family takes pictures together when the cherry blossoms are in full bloom.** — *벚꽃이 활짝 만개할 때 가족들과 사진을 찍어요.*
+- **I don't need anything too fancy.** — *특별하거나 화려할 필요는 없어요.*
+#### 🎯 최종 학습 전략
+- 최우선 추천: Q5 음악 분수 쇼! ① 구체적 사건, ② 음악·물·조명·관객 반응의 오감 묘사, ③ 클래식 음악 Survey와 자연스러운 시너지.
+- 핵심 문장 'The whole place started to look almost magical.'은 공원·해변·여행 야경 어디든 재활용 가능!
+
 ### 1·Q1 선호·이유 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
 > **Q:** Do you like going to parks? Why or why not?
 - **결합 AL 표현:** `go for a walk` · `run around and have fun` · `recharge both physically and mentally` · `feel fully recharged (YT)`
@@ -387,6 +432,22 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 
 ## 🎯 Survey 핵심 해변가기 (Beach — 15대 AL 질문 · 5 Categories)
 - **테마 뼈대:** 연 1회 여름휴가 부산 해운대 · 가족 바비큐 & 불꽃놀이★ · 학생 시절 즉흥 여행 vs 현재 가족 계획 여행 · 해운대 자동차 키 분실 ➔ 해산물 식당 연락으로 극적 해결★.
+
+### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트
+#### 📌 테마 관통 핵심 스토리
+- **Story 1. 해운대 가족 바비큐 & 불꽃놀이★** (`Q7, Q8, Q9`): 가족과 바비큐 중 밤하늘을 수놓은 불꽃놀이와 바다 수면 반사 · 해외 리조트 같은 감동
+- **Story 2. 학생 시절 즉흥 여행 vs 현재 가족 여행** (`Q10, Q11, Q12`): 예전엔 친구들과 무계획 즉흥 방문 ➔ 지금은 맛집·시장·박물관까지 미리 계획하는 체계적 가족 여행
+- **Story 3. 해운대 자동차 키 분실 사건★** (`Q13`): 분실 ➔ 경찰·안전요원 도움 요청·동선 되짚기 ➔ 포기 직전 해산물 식당 전화로 극적 해결 ➔ 침착함 교훈
+#### ✨ 만능 AL 핵심 문장
+- **I was about to give up, but something unexpected happened.** — *(극적 전환 필수 문장) 막 포기하려던 찰나 예상치 못한 일이 일어났어요.*
+- **It's one of my favorite places to unwind and clear my head.** — *긴장을 풀고 머리를 식히기에 가장 좋아하는 곳 중 하나예요.*
+- **The beach has a wide stretch of golden sand and a cool sea breeze.** — *넓게 펼쳐진 황금빛 모래사장과 시원한 바닷바람이 있어요.*
+- **The fireworks lit up the night sky, and the reflection on the ocean looked absolutely magical.** — *불꽃이 밤하늘을 밝혔고 바다에 비친 모습이 정말 마법 같았어요.*
+- **We tried to retrace our steps, and when the restaurant called, I was so relieved.** — *왔던 길을 되짚어 봤고, 식당에서 전화가 왔을 때 정말 안도했어요.*
+- **There's nothing better than watching the sunset and listening to the waves.** — *파도 소리를 들으며 노을을 보는 것만큼 좋은 건 없어요.*
+#### 🎯 최종 학습 전략
+- 최우선 연습 2문항: Q7 불꽃놀이(장면·가족 반응·감정 묘사) + Q13 자동차 키 분실(문제 발생 ➔ 해결 시도 ➔ 극적 전환 ➔ 교훈).
+- Q13의 'I was about to give up, but something unexpected happened.'는 돌발/문제해결 모든 주제에 쓰는 만능 전환 문장!
 
 ### 1·Q1 선호·빈도 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
 > **Q:** Do you like going to the beach? How often do you go there?
@@ -599,6 +660,43 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 
 ## 🎯 Survey 핵심 음악감상 (Music — 20대 AL 질문 · 7 Combos)
 - **테마 뼈대:** 바흐 골드베르크 변주곡 선물 계기 · 베토벤(5번/황제)/바흐/말러/브루크너 · 평일 퇴근 후 1~2시간/주말 온종일 · 거실 TV 제거 + JBL 4312G + CD/LP 컬렉션 · 가족 공유 & 친구와 위스키+클래식 저녁.
+
+### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트
+#### 📌 테마 관통 핵심 스토리
+- **1. The Beginning** (`Q4, Q5, Q20`): 바흐의 골드베르크 변주곡 음반을 선물받으면서 클래식 음악에 관심을 갖게 된 계기
+- **2. My Musical Taste** (`Q1, Q6, Q7`): 베토벤(교향곡 5번·황제 협주곡), 바흐, 말러, 브루크너의 각기 다른 스타일 탐구
+- **3. My Daily Routine** (`Q2, Q3, Q18`): 평일 퇴근 후 1~2시간, 주말에는 온종일 교향곡 전 악장을 감상하는 생활
+- **4. My Personal Space** (`Q8, Q9, Q10, Q11`): 거실 TV를 없애고 JBL 4312G 스피커·오디오 시스템·LP/CD 책장으로 꾸민 나만의 안식처
+- **5. Sharing Music** (`Q12, Q13, Q14`): 가족에게 자연스럽게 음악을 들려주고, 친한 친구와 음식·위스키·클래식을 나누는 저녁
+- **6. My Philosophy** (`Q15, Q16, Q17, Q19`): 바쁜 직장 생활에서 스위치를 끄고(switch off) 삶의 균형을 찾게 해주는 좋은 친구 같은 존재
+#### ✨ 만능 AL 핵심 문장
+- **I'm really into classical music.** — *클래식 음악에 푹 빠져 있어.*
+- **It's become part of my daily routine.** — *일상의 일부가 되었어.*
+- **I never get tired of it.** — *아무리 들어도 질리지 않아.*
+- **It grabs my attention right away.** — *처음부터 단번에 내 관심을 사로잡아.*
+- **It gives me goosebumps.** — *소름이 돋을 정도야.*
+- **It takes me to another world.** — *나를 다른 세계로 데려가.*
+- **It helps me unwind and clear my head.** — *긴장을 풀고 머리를 맑게 해줘.*
+- **It gives me a boost of energy.** — *에너지를 북돋워 줘.*
+- **It's hard to put into words.** — *말로 표현하기 어려워.*
+- **It holds a special place in my heart.** — *내 마음속에 특별한 의미가 있어.*
+- **There's something special about it.** — *거기에는 특별한 무언가가 있어.*
+- **I can't think of a better way to relax.** — *이보다 더 좋은 휴식 방법은 생각나지 않아.*
+- **It has its own charm.** — *나름의 매력이 있어.*
+- **I genuinely enjoy every moment of it.** — *매 순간을 진심으로 즐겨.*
+- **After a hectic day at work, I just want to sit back, put on my favorite symphony, and let the music take me away.** — *(AL 업그레이드 예문) 바쁜 하루 끝에 편히 앉아 최애 교향곡을 틀고 음악에 푹 빠지고 싶어.*
+#### 🔀 돌발·응용 질문 재활용 매핑
+- `Tell me about a musician you admire.` ➔ Q6 Beethoven의 인간적 감정과 음악적 특징 재활용
+- `What was the last album you bought?` ➔ Q8 CD/LP 실물 음반 수집 & 해설지·해석 비교
+- `Do you listen to music while working?` ➔ Q18 업무 집중 vs 퇴근 후 스위치 오프 휴식
+- `Have you ever recommended music to someone?` ➔ Q20 베토벤 5번·바흐 골드베르크 입문자 추천
+- `What makes a good musical performance?` ➔ Q8 지휘자·오케스트라·녹음 품질과 해석의 차이
+- `How do you discover new music?` ➔ Q17 스트리밍 탐색 ➔ 마음에 들면 CD/LP 소장
+- `Why do people enjoy music?` ➔ Q19 감정 공유·위로·스트레스 해소
+#### 🎯 최종 학습 전략
+- 최우선 암기 (★ 6문항): Q1 음악 취향 · Q4 빠진 계기(골드베르크) · Q6 좋아하는 작곡가(베토벤) · Q9 감상 공간(TV 제거/JBL) · Q14 기억 경험(친구·위스키) · Q19 음악과 감정.
+- 확장 연습 (6문항): Q5 취향 변화 · Q8 음반 수집 · Q10 오디오 장비 · Q15 집 vs 공연장 · Q16 감상 방식 변화 · Q18 일상 역할.
+- AL 핵심 비결: 어려운 단어 대신 구체적 상황+감정 연결. 20개를 따로 외우지 말고 6단계 통합 스토리를 변형해 2분간 자연스럽게 말하기.
 
 ### C1·Q1 취향·장르★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
 > **Q:** What kind of music do you usually listen to? What is your favorite genre?
@@ -861,6 +959,26 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 
 ## 🎯 Survey 핵심 카페 & 요리하기 (Cafe 12 AL + Cooking)
 - **테마 뼈대:** 혼자(아메리카노·핸드드립·원두정보·조용한 분위기) · 동료(그룹장 업무 고민·해결책 공감) · 가족(여행 중 케이크·빵·예쁜 인테리어 힐링) · 10년 만에 미국 유학 친구와 카페 재회(AI/통신 트렌드·번아웃 위로★★) + 가족 집밥.
+
+### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트
+#### 📌 테마 관통 핵심 스토리
+- **Story 1. My Coffee, My Time (혼자)** (`Q1, Q2, Q3, Q4, Q10, Q11`): 아메리카노·핸드드립(pour-over)·원두 산지/풍미 정보·조용한 스페셜티 카페에서 나만의 의식(little ritual)
+- **Story 2. Coffee and Connection (동료 & 10년 만의 친구★★)** (`Q5, Q6, Q8`): 비슷한 보직 그룹장 동료와 업무 고민·해결책 공감 + 미국 유학 후 10년 만에 재회한 AI 그룹장 친구와 번아웃 공감·위로
+- **Story 3. Coffee and Family Time (가족 & 여행)** (`Q3, Q4, Q7, Q10`): 케이크·빵을 좋아하는 아내와 아이들을 위한 예쁘고 아늑한 디저트 카페 · 여행 중 관광 후 힐링
+#### ✨ 만능 AL 핵심 문장
+- **It's more about the experience than the coffee itself.** — *커피 자체보다 그 경험이 더 중요하다.*
+- **I really enjoy the rich aroma of freshly brewed coffee.** — *갓 내린 커피의 풍부한 향을 정말 좋아한다.*
+- **We can openly share the challenges we're facing at work.** — *직장에서 겪는 어려움을 솔직하게 공유할 수 있다.*
+- **We could really relate to each other's situations.** — *우리는 서로의 상황에 깊이 공감할 수 있었다.*
+- **It was comforting to know that I wasn't alone.** — *나만 그런 것이 아니라는 사실이 위로가 되었다.*
+- **We had almost ten years of stories to catch up on.** — *거의 10년 동안 쌓인 이야기가 있었다.*
+- **It's a nice way to unwind and recharge.** — *긴장을 풀고 재충전하기 좋은 방법이다.*
+- **It's all about creating little memories with my family.** — *가족과 소소한 추억을 만드는 것이 전부다.*
+#### 🔀 돌발·응용 질문 재활용 매핑
+- `친구 / 사람들과의 만남 / 스트레스 해소 / 기억에 남는 대화` ➔ Q6 '10년 만의 재회 ➔ AI/통신 기술 ➔ 번아웃 공감 ➔ 위로' 5단 스토리 그대로 재활용!
+#### 🎯 최종 학습 전략
+- 최강 1순위 암기: Q6 '10년 만의 재회' 5단 공식 ➔ Situation(10년 만의 재회) ➔ Connection(AI/통신 그룹장) ➔ Conversation(기술·가족) ➔ Turning Point(비슷한 번아웃) ➔ Feeling(이해·위로·용기).
+- 캐릭터 차별화: '누구와 가느냐(혼자 / 동료 / 가족)'에 따라 카페 선택 기준과 경험이 달라지는 3-Persona 구조가 AL 고득점 포인트!
 
 ### Q1 커피 취향★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
 > **Q:** What kind of coffee do you usually drink? What do you like about it?
