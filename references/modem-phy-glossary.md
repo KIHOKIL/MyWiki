@@ -159,6 +159,8 @@ summary: "모바일 모뎀 CPU·DSP·RISC-V·메모리·RTOS·IPC·Cross-Layer(L
 | **Late-Binding** | Late-Binding Hardware/Data Injection | UCI-on-PUSCH 등에서 MAC TB/LDPC를 크기 정보만으로 병렬 선행하고, 늦게 확정되는 HARQ-ACK/CSI 값만 전송 직전 HW 버퍼에 직결하는 파이프라인 기법. | PHY HW-SW Co-Design |
 | **Puncturing** | Bit/RE Puncturing (TS 38.212) | O_ACK <= 2bit 등 소량 UCI를 PUSCH에 실을 때 UL-SCH Rate-Matching을 다시 하지 않고 이미 매핑된 RE 위에 덮어써 지연을 줄이는 기법. | 3GPP PHY / Coding |
 | **RVC** | RISC-V Compressed Instruction Set Extension | 16-bit 압축 명령어를 도입하는 RISC-V 확장. Zcb/Zcmp/Zcmt와 결합해 AArch64 대비 코드 크기를 25~35% 줄여 소용량 TIM 수용력을 극대화. | RISC-V / ISA |
+| **ARM Cortex-R82** | ARM Cortex-R82 Real-Time Processor | 64-bit ARMv8-R 아키텍처 기반 최초의 실시간 프로세서로, 하드웨어 실시간성과 MMU 기반 림식 메모리 관리를 동시에 제공하여 차세대 5G 모뎀 L2/L3 통신에 활용됨. | CPU Architecture |
+| **Vector DSP** | Vector Digital Signal Processor | SIMD/VLIW 아키텍처 기반으로 기저대역(Baseband) 신호의 복소수 연산, FFT, 빔포밍 Matrix 연산을 병렬 처리하는 모뎀 core 칩셋. | Modem PHY Architecture |
 ---
 
 ## 🔗 연관 문서
