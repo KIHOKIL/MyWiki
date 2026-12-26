@@ -9,8 +9,8 @@ tags:
 sources:
   - "오픽노잼 (1).pptx (134 slides, 1차 IH 대본 정제)"
   - "https://kihokil.github.io/Report/study/opic/my-story/"
-created: 2026-12-27
-updated: 2026-12-27
+created: 2026-12-26
+updated: 2026-12-26
 summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점진적으로 결합해 진화하는 나의 OPIc 스토리북."
 ---
 
@@ -1051,7 +1051,7 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 
 
 ## 🎯 Survey 핵심 해외·국내여행 (Overseas & Domestic Travel — 6대 AL 질문)
-- **테마 뼈대:** 최근 일본 가족여행(USJ 슈퍼닌텐도월드 · 시계처럼 정확한 교통) · 최애 베트남 비치 리조트(느긋한 휴양·야시장·마사지) · 휴양+관광 균형 철학 · 베트남 택시 언어장벽 번역앱 해결 · 국내(제주/강원) vs 해외 비교 · 첫 해외여행 일본 추천.
+- **테마 뼈대:** 첫 해외여행지 일본 추천 시, 대중교통의 편리함과 USJ 등의 다양한 매력뿐만 아니라 택시 이용 중 과다 청구(overcharged)를 겪었으나 우버 앱을 통해 보상을 신청해 해결했던 에피소드를 더해 현실적인 팁까지 전달함.
 
 ### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트
 #### 📌 테마 관통 핵심 스토리
@@ -1136,17 +1136,19 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 4. **[AL 마무리 · 정리]** If you ask me which one I prefer, I'd probably choose domestic travel when I just want to relax. But when I feel like [breaking away from my routine] and experiencing something new, overseas travel is definitely more appealing. So, I guess it really [depends on my mood] and what I need at the time.  
    - **
 
-### Q6 첫 해외여행지 추천(일본) (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+### Q6 첫 해외여행지 추천(일본) (`v2.1 AL` · 오픽노잼 `ChatGPT AL + YT`)
 > **Q:** If a friend wanted to travel abroad for the first time, what country would you recommend and why?
 - **결합 AL 표현:** `get around (YT)` · `wide variety of experiences` · `great starting point` · `easy to navigate`
-1. **[도입 · 여행지/상황]** If one of my friends asked me to recommend a country for their first overseas trip, I'd definitely say Japan. The biggest reason is that it's very close to Korea, so the flight is relatively short and you don't have to spend too much time getting there.  
+1. **[도입 · 여행지 추천]** If one of my friends asked me to recommend a country for their first overseas trip, I'd definitely say Japan. / The biggest reason is that it's very close to Korea, / so the flight is relatively short and you don't have to spend too much time getting there.  
    - *첫 해외여행지로는 비행시간이 짧고 가까운 일본을 강력 추천해요.*
-2. **[구체적 활동 · 전개]** Another great thing about Japan is its transportation system. Even if you're not familiar with the country, it's pretty easy to [get around] by train or subway. The signs are well organized, and public transportation is generally reliable.  
-   - *표지판이 잘 정리되어 있고 기차·지하철이 믿을 만해서 처음 가도 이곳저곳 이동하기(get around) 아주 편합니다.*
-3. **[인상적 포인트 · 감정]** I would also recommend Japan because it offers such a [wide variety of experiences]. You can explore modern cities like Tokyo or Osaka, visit traditional temples, and enjoy delicious local food. If my friend were traveling with their family, I'd even suggest visiting Universal Studios Japan. It's a fantastic place for both adults and children.  
-   - *도쿄·오사카 같은 현대 도시, 전통 사찰, 맛있는 현지 음식, 가족이라면 USJ까지 경험의 폭(wide variety of experiences)이 넓어요.*
-4. **[AL 마무리 · 정리]** Most importantly, I think Japan is a [great starting point] for someone who hasn't traveled abroad before. It's convenient, relatively [easy to navigate], and offers plenty of things to see and do. I'm pretty sure they'd come back with some wonderful memories and a desire to travel abroad again.  
-   - *해외여행 입문자에게 가장 훌륭한 출발점(great starting point)이라 멋진 추억을 안고 돌아올 거라 확신합니다.*
+2. **[구체적 활동 · 교통/이동]** Another great thing about Japan is its transportation system. / Even if you're not familiar with the country, / it's pretty easy to [get around] by train or subway. / The signs are well organized, and public transportation is generally reliable.  
+   - *표지판이 잘 정리되어 있고 기차·지하철이 믿을 만해서 처음 가도 이곳저곳 이동하기 아주 편합니다.*
+3. **[새로운 에피소드 추가 · 주의점]** Of course, no trip is completely free of minor issues. / Once, I took a taxi and realized I had been [overcharged], / which honestly left a bad taste in my mouth. / But fortunately, I was able to request a refund through the app, / and everything got sorted out.  
+   - *물론 여행하다 보면 소소한 문제가 생기기도 해요. 택시를 탔다가 과다 청구를 당해서(overcharged) 기분이 상하기도 했지만, 다행히 앱을 통해 보상을 신청해 해결할 수 있었죠.*
+4. **[인상적 포인트 · 다양한 경험]** Aside from that, Japan offers such a [wide variety of experiences]. / You can explore modern cities like Tokyo or Osaka, / visit traditional temples, / and enjoy delicious local food. / If my friend were traveling with their family, / I'd even suggest visiting Universal Studios Japan.  
+   - *그런 소소한 일화를 빼면 도쿄·오사카 같은 현대 도시, 전통 사찰, 맛있는 현지 음식 등 경험의 폭이 넓어요.*
+5. **[AL 마무리 · 정리]** Most importantly, I think Japan is a [great starting point] for someone who hasn't traveled abroad before. / It's convenient, relatively [easy to navigate], / and offers plenty of things to see and do. / I'm pretty sure they'd come back with some wonderful memories.  
+   - *해외여행 입문자에게 가장 훌륭한 출발점이라 멋진 추억을 안고 돌아올 거라 확신합니다.*
 
 
 ## 🎯 Survey 핵심 카페 & 요리하기 (Cafe 12 AL + Cooking)
