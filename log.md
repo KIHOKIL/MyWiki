@@ -4,6 +4,9 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-27 08:36] FEAT: Merge Priority-1 Overseas & Domestic Travel AL (6 Qs ➔ 111 Total Qs) & Expand Dictionary to 196 Expressions
+  - Upgraded `survey-overseas-travel` to **🥇 Priority 1 (`ChatGPT + YT AL`)** with 6 AL questions (Japan USJ Super Nintendo World★, Vietnam Beach Resort & Massage★, Travel Philosophy, Vietnam Taxi Language Barrier★, Domestic Jeju/Gangwon vs Overseas Comparison★, First Overseas Trip Recommendation) + full `strategy_sheet` (IH vs AL philosophy + 3 AL formulas) + 12 new dictionary entries (`196 total`), verified 7/7 EDD ALL GREEN, and pushed both repos.
+
 - [2026-12-27 08:28] FEAT: Merge Priority-1 Vacation at Home AL (12 Qs ➔ 108 Total Qs) & Expand Dictionary to 180+ Expressions
   - Upgraded `survey-house-staycation` to **🥇 Priority 1 (`ChatGPT + YT AL`)** with 12 Vacation at Home AL questions (`C1 Home & Neighborhood` · `C2 Vacation at Home` · `C3 Daily & Family Life` · `C4 19th-Floor Fire Alarm False-Alarm★★`), full `strategy_sheet` (4-Combo Core Stories, 10 Power Sentences, 4-Step Practice Strategy), and 0% PII sanitization (`Pangyo` ➔ `a modern tech city near Seoul`).
   - Expanded `dictionary_data.js` with `homebody`, `Don't get me wrong`, `peace of mind`, `false alarm`, `evacuate`, `malfunction`, etc., verified 7/7 EDD ALL GREEN, and synced `Report` & `MyWiki`.

@@ -1050,38 +1050,103 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
    - *음악 이론을 억지로 이해하려 애쓰지 말고, 열린 마음으로 편하게 감정을 느껴보는 게 클래식을 즐기는 최고의 방법이에요.*
 
 
-## 🎯 Survey 핵심 해외·국내여행 (Travel — 3대 예상 질문)
-- **테마 뼈대:** 제주도(비행기 1시간·렌트카·오션뷰) · 가족 베트남 여행 · 해외여행 언어 장벽(친구가 식당에서 엉뚱한 음식 주문).
+## 🎯 Survey 핵심 해외·국내여행 (Overseas & Domestic Travel — 6대 AL 질문)
+- **테마 뼈대:** 최근 일본 가족여행(USJ 슈퍼닌텐도월드 · 시계처럼 정확한 교통) · 최애 베트남 비치 리조트(느긋한 휴양·야시장·마사지) · 휴양+관광 균형 철학 · 베트남 택시 언어장벽 번역앱 해결 · 국내(제주/강원) vs 해외 비교 · 첫 해외여행 일본 추천.
 
-### Q1 좋아하는 여행지 (제주도) (`v1.0 AL` · 오픽노잼 `S092·S093`)
-> **Q:** Tell me about a favorite place you like to travel to. Why do you recommend it?
-- **결합 AL 표현:** `get around` · `What makes it special is`
-1. **[제주도 추천 도입]** If I had to pick one favorite getaway, / it's definitely [Jeju Island]! / It's only an [hour-long flight], so it's [super easy to plan].  
-   - *최고의 여행지 한 곳을 꼽으라면 단연 제주도예요! 비행기로 딱 1시간 거리라 계획 짜기도 너무 편하거든요.*
-2. **[렌트카·오션뷰 장점]** Once you land, renting a car makes it [effortless to get around] wherever you want. / [What makes it special is] that you can find affordable [ocean-view rooms] almost everywhere.  
-   - *도착해서 렌트카를 빌리면 가고 싶은 어디든 편하게 다닐 수 있어요. 특히 어디서나 가성비 좋은 오션뷰 숙소를 쉽게 구할 수 있다는 게 매력적이죠.*
-3. **[마무리]** Honestly, it gives you that [true overseas vacation vibe] / without even leaving the country!  
-   - *솔직히 해외로 나가지 않고도 제대로 된 해외 휴양지 분위기를 만끽할 수 있어요!*
+### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트
+#### 📌 테마 관통 핵심 스토리
+- **Story 1. 일본 가족여행 (USJ 슈퍼닌텐도월드)★** (`Q1, Q5, Q6`): 가깝고 체계적인 교통(run like clockwork) · 아이들과 USJ 슈퍼닌텐도월드(비디오 게임 속 같음) · 맛있는 현지 음식
+- **Story 2. 베트남 비치 리조트 휴양★** (`Q2, Q3, Q5`): 여유로운 분위기(laid-back) · 조식 뷔페·수영/카약/스노클링 · 야시장 · 저렴하고 시원한 마사지로 완벽 재충전
+- **Story 3. 베트남 택시 언어장벽 해결★** (`Q4`): 영어 안 통하는 택시 기사님 ➔ 답답함 ➔ 번역앱 + 구글맵으로 정확히 해결 ➔ 디지털 도구 덕분에 언어장벽 극복
+- **Story 4. 국내(제주/강원) vs 해외 비교 철학** (`Q3, Q5`): 편안한 휴식 = 국내(언어/환전 걱정 무) · 새로운 문화/일상 탈출 = 해외 ➔ 기분과 필요에 따라 선택
+#### ✨ 만능 AL 핵심 문장
+- **Everything seemed to run like clockwork.** — *모든 것이 시계처럼 정확하게 돌아가는 것 같았어. (Q1)*
+- **What made it special wasn't just the destination itself, but the quality time with my family.** — *특별했던 이유는 여행지 자체보다 가족과 보낸 소중한 시간이었어. (Q1)*
+- **When I travel, I don't always want to rush around. Sometimes I just want to slow down and recharge my batteries.** — *(IH➔AL 전환 핵심!) 바쁘게 돌아다니기보다 속도를 늦추고 재충전하고 싶어. (Q2)*
+- **I used to squeeze everything into a short trip, but these days I don't like sticking to a tight schedule.** — *예전엔 짧은 여행에 모든 걸 욱여넣었지만 요즘은 빡빡한 일정에 얽매이기 싫어. (Q3)*
+- **The best part of traveling is enjoying the moment rather than checking off a list.** — *여행의 묘미는 체크리스트를 지우기보다 그 순간을 즐기는 거야. (Q3)*
+- **We just couldn't get our message across, so I opened a translation app.** — *도저히 의사 전달이 안 돼서 번역 앱을 켰어. (Q4)*
+- **To be honest, I didn't see that coming.** — *(즉흥 반응 만능 표현) 솔직히 그건 전혀 예상 못 했어. (Q4·돌발)*
+- **When I feel like breaking away from my routine, overseas travel is definitely more appealing.** — *일상에서 벗어나고 싶을 땐 해외여행이 확실히 더 매력적이야. (Q5)*
+- **Japan is a great starting point because it's convenient and easy to navigate.** — *일본은 편리하고 길 찾기가 쉬워서 첫 해외여행 출발점으로 최고야. (Q6)*
+#### 🔀 돌발·응용 질문 재활용 매핑
+- `국내여행 묘사 / 여행 준비물 / 기억에 남는 여행` ➔ 제주·강원 가족여행(Q5) · 번역앱 필수 준비물(Q4) · 일본 USJ / 베트남 리조트(Q1~2) 조합!
+#### 🎯 최종 학습 전략
+- IH ➔ AL 결정적 차이: 사실·활동 단순 나열 금지! 반드시 [여행 철학 + 개인 취향 + 구체적 이유 + 감정]을 결합하기.
+- 만능 3대 공식 암기: ① 과거 vs 현재 ('I used to..., but these days...'), ② 즉흥 반응 ('To be honest, I didn't expect that...'), ③ 개인 철학 ('What I enjoy most about traveling is...').
+- 목표: 6개 답변을 통째로 외우지 말고 4대 핵심 스토리를 자유롭게 조합해 어떤 질문에도 1분 내외로 자연스럽게 말하기.
 
-### Q2 기억에 남는 해외여행 (베트남) (`v1.0 AL` · 오픽노잼 `S096`)
-> **Q:** Tell me about a memorable overseas trip you took. Who did you go with and what did you do?
-- **결합 AL 표현:** `travel companion` · `beyond words` · `I'm quite a foodie`
-1. **[베트남 가족 여행 도입]** One trip that [really stands out] / is when I traveled to [Vietnam] with my family, / who are honestly my favorite [travel companions].  
-   - *정말 기억에 남는 여행은 제 최고의 여행 메이트인 가족들과 베트남에 갔을 때예요.*
-2. **[음식·풍경 경험]** Since [I'm quite a foodie], trying authentic local street food was [a total highlight], / and the tropical scenery was [beyond words].  
-   - *제가 꽤 미식가라 현지 로컬 길거리 음식을 맛보는 게 완전 하이라이트였고, 이국적인 풍경은 말로 다 못 할 만큼 멋졌어요.*
-3. **[마무리]** It really [washed away all my work stress] / and brought our family even closer together.  
-   - *업무 스트레스를 싹 씻어냈고 가족끼리 한층 더 가까워진 계기가 됐어요.*
+### Q1 마지막 해외여행(일본 USJ)★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** When was the last time you traveled abroad? Where did you go and what did you do?
+- **결합 AL 표현:** `run like clockwork` · `One of the highlights` · `stepping into a video game` · `What made it special wasn't just A, but B (YT)` · `spend quality time (YT)`
+1. **[도입 · 여행지/상황]** Well, the last time I traveled abroad was to Japan with my family. You know, Japan is one of the most popular destinations for Korean travelers because it's so close to Korea, and getting there is pretty convenient.  
+   - *가장 최근 해외여행은 가족과 함께한 일본 여행이었어요. 가깝고 이동이 편해서 한국 여행객에게 가장 인기 있는 곳이죠.*
+2. **[구체적 활동 · 전개]** What I really liked about the trip was how well organized everything was. The streets were clean, public transportation was incredibly efficient, and everything seemed to [run like clockwork].  
+   - *거리가 깨끗하고 대중교통이 매우 효율적이어서 모든 게 시계처럼 정확히 돌아가는(run like clockwork) 점이 인상적이었어요.*
+3. **[인상적 포인트 · 감정]** [One of the highlights] was visiting Universal Studios Japan. My kids were especially excited about Super Nintendo World. It was almost like [stepping into a video game]! We had so much fun exploring the area and enjoying the attractions.  
+   - *하이라이트는 유니버설 스튜디오 재팬(USJ)이었는데, 아이들이 슈퍼 닌텐도 월드에서 마치 비디오 게임 속으로 들어간 듯(stepping into a video game) 정말 신나했습니다.*
+4. **[AL 마무리 · 정리]** Another thing I really enjoyed was the food. We tried different local dishes, and honestly, everything tasted amazing. All in all, it was a wonderful family trip. [What made it special wasn't just] the destination itself, but the [quality time] I got to spend with my family.  
+   - *현지 음식도 훌륭했고, 그 여행을 특별하게 만든 건(What made it special wasn't just A, but B) 여행지 자체보다 가족과 보낸 소중한 시간이었어요.*
 
-### Q3 여행 중 문제 (언어 장벽) (`v1.0 AL` · 오픽노잼 `S097`)
-> **Q:** What challenges or problems do people face when traveling overseas? Give me a specific example.
-- **결합 AL 표현:** `ended up ~ing` · `thanks to advances in technology`
-1. **[언어 장벽 도입]** One [super common challenge] when traveling abroad / is definitely the [language barrier].  
-   - *해외여행할 때 정말 흔히 겪는 어려움은 단연 언어 장벽이에요.*
-2. **[친구 식당 주문 실수 일화]** For example, I once saw my friend / [end up ordering a totally different dish] at a local restaurant / because he couldn't [get his point across] to the staff.  
-   - *예를 들어 예전에 제 친구가 직원에게 의사 전달을 못 해서 현지 식당에서 완전히 엉뚱한 음식을 시켜버린 걸 본 적이 있어요.*
-3. **[번역 앱 해결 마무리]** We [had a good laugh about it] afterward, / and luckily, [thanks to advances in technology], / translation apps make traveling [so much smoother] nowadays.  
-   - *나중엔 다 같이 한바탕 웃었고, 다행히 요즘엔 기술 발전 덕분에 번역 앱이 있어서 여행이 훨씬 수월해졌죠.*
+### Q2 최애 해외여행지(베트남)★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about one of your favorite overseas travel destinations.
+- **결합 AL 표현:** `laid-back atmosphere` · `rush around` · `recharge my batteries` · `unwind` · `escape from my daily routine`
+1. **[도입 · 여행지/상황]** One of my favorite overseas destinations is definitely Vietnam. I've been there for a relaxing vacation, and I really love the [laid-back atmosphere].  
+   - *가장 좋아하는 해외여행지는 여유롭고 편안한 분위기(laid-back atmosphere)의 베트남이에요.*
+2. **[구체적 활동 · 전개]** You know, when I travel abroad, I don't always want to [rush around] and visit as many tourist attractions as possible. Sometimes, I just want to slow down and [recharge my batteries].  
+   - *해외에 가면 바쁘게 돌아다니기보다(rush around) 속도를 늦추고 재충전하고 싶을 때가 많거든요.*
+3. **[인상적 포인트 · 감정]** That's exactly why I enjoy staying at beach resorts in Vietnam. I usually spend my mornings enjoying a nice breakfast buffet, which offers all kinds of fresh food and seafood. After breakfast, I might go swimming, kayaking, or snorkeling.  
+   - *베트남 비치 리조트에서 신선한 조식 뷔페 후 수영·카약·스노클링을 즐기고, 일정 걱정 없이 온종일 쉬는 게 정말 좋아요.*
+4. **[AL 마무리 · 정리]** What I particularly enjoy is that I can spend the whole day without worrying about my schedule. In the evening, I like trying local restaurants, exploring night markets, and enjoying the local atmosphere. And there's one more thing I absolutely love about Vietnam: getting a massage. It's relatively affordable, and it's a great way to [unwind] after a long day. For me, Vietnam is the perfect place to [escape from my busy daily routine] and just enjoy life at a slower pace.  
+   - *저녁엔 현지 맛집·야시장을 둘러보고 합리적인 가격의 마사지로 긴장을 풀며(unwind) 바쁜 일상에서 완벽히 벗어날 수 있습니다.*
+
+### Q3 해외여행 활동·철학 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What kind of things do you usually do when you travel abroad?
+- **결합 AL 표현:** `combination of A and B` · `squeeze everything into a short trip` · `take it easy` · `stick to a tight schedule` · `check off a list`
+1. **[도입 · 여행지/상황]** Well, I'd say my travel style is a [combination of relaxation and sightseeing]. Actually, I used to think that traveling meant visiting as many famous places as possible. I would make a detailed schedule and try to [squeeze everything into a short trip]. But these days, I've changed my mind.  
+   - *제 여행 스타일은 휴양과 관광의 조합이에요. 예전엔 짧은 여행에 모든 일정을 욱여넣으려(squeeze everything into) 했지만 요즘은 생각이 바뀌었습니다.*
+2. **[구체적 활동 · 전개]** When I arrive at my destination, I prefer [taking it easy] for the first couple of days. For example, if I'm staying at a beach resort in Vietnam, I'll spend time by the pool, enjoy the ocean view, and maybe try some water activities.  
+   - *도착 후 첫 이틀은 리조트 수영장·바다 뷰를 보며 여유롭게(taking it easy) 충분히 쉬어요.*
+3. **[인상적 포인트 · 감정]** Once I've had enough rest, I like exploring the local area. I usually visit traditional markets, try local food, and [check out] interesting cultural attractions. I think these experiences give me a better understanding of the local lifestyle.  
+   - *충분히 쉰 뒤엔 전통 시장·현지 음식·문화 명소를 둘러보며(check out) 현지 라이프스타일을 이해합니다.*
+4. **[AL 마무리 · 정리]** But honestly, I don't like [sticking to a tight schedule] anymore. If I find a nice café or a beautiful place along the way, I don't mind changing my plans. To me, the best part of traveling is enjoying the moment rather than [checking off a list] of tourist attractions.  
+   - *이제 빡빡한 일정에 얽매이지 않고(sticking to a tight schedule) 관광지 체크리스트를 지우기보다 그 순간을 온전히 즐기는 게 여행의 묘미예요.*
+
+### Q4 여행 중 문제 해결(언어장벽)★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Talk about a problem you faced while traveling abroad and how you handled it.
+- **결합 AL 표현:** `get our message across` · `I had an idea` · `heading in the right direction` · `Looking back (YT)` · `language barrier`
+1. **[도입 · 여행지/상황]** Oh, I remember having a little trouble communicating with a taxi driver during my trip to Vietnam. We were trying to get to a particular destination, but the driver didn't really understand English. I tried explaining where we wanted to go, but we just couldn't [get our message across].  
+   - *베트남 여행 중 택시 기사님이 영어를 잘 못 알아들어 목적지 의사소통이 안 되었던(couldn't get our message across) 일이 기억나요.*
+2. **[구체적 활동 · 전개]** At first, I was a little frustrated because I wasn't sure how to explain the location. I mean, we were in a foreign country, and neither of us could really understand what the other person was saying.  
+   - *처음엔 낯선 타지에서 서로 말이 안 통해 조금 답답했습니다.*
+3. **[인상적 포인트 · 감정]** Then [I had an idea]. I took out my smartphone, opened a translation app, and showed him the exact address. I also used Google Maps to make sure we were [heading in the right direction]. Fortunately, he understood what we wanted right away, and we got to our destination without any problems.  
+   - *그때 좋은 생각이 떠올라(I had an idea) 스마트폰 번역 앱으로 정확한 주소를 보여드리고 구글 지도로 올바른 방향(heading in the right direction)인지 확인해 무사히 도착했어요.*
+4. **[AL 마무리 · 정리]** [Looking back], it wasn't a big deal, but it taught me something useful. These days, [language barriers] aren't as difficult to deal with as they used to be, thanks to translation apps and other digital tools. So, I always make sure to have a translation app ready whenever I travel abroad.  
+   - *돌이켜 보면(Looking back) 번역 앱과 디지털 도구 덕분에 언어 장벽(language barrier)이 예전만큼 어렵지 않다는 걸 배웠고, 해외여행 땐 꼭 번역 앱을 미리 준비합니다.*
+
+### Q5 해외 vs 국내여행 비교★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Compare overseas travel and domestic travel. What are the differences, and which do you prefer?
+- **결합 AL 표현:** `offer completely different experiences` · `go through too much trouble` · `breaking away from my routine` · `depends on my mood`
+1. **[도입 · 여행지/상황]** That's an interesting question. I enjoy both domestic and overseas travel, but I think they [offer completely different experiences].  
+   - *국내여행과 해외여행 둘 다 좋아하지만 완전히 다른 경험을 줘요. 국내여행은 언어·환전 걱정 없이 짐만 싸서 제주도나 강원도로 떠나 번거로움 없이(without going through too much trouble) 가족과 쉴 수 있어 편리합니다.*
+2. **[구체적 활동 · 전개]** Domestic travel is definitely more convenient. I don't have to worry about [language barriers], currency exchange, or complicated travel arrangements. I can simply pack my bags, get in the car, and head to my destination. For example, when I visit places like Jeju Island or Gangwon-do, I can enjoy beautiful scenery, delicious local food, and [quality time] with my family without going through too much trouble.  
+   - *반면 해외여행은 일본의 독특한 분위기나 베트남의 열대 휴양지 감성처럼 완전히 다른 문화와 낯선 음식을 체험할 기회를 줘요.*
+3. **[인상적 포인트 · 감정]** On the other hand, overseas travel gives me an opportunity to experience a completely different culture and lifestyle. I love trying unfamiliar food, exploring local markets, and seeing how people live in other countries. For instance, Japan has a very different atmosphere from Korea, while Vietnam offers a much more relaxed tropical vibe.  
+   - *편히 쉬고 싶을 땐 국내, 일상에서 벗어나(breaking away from my routine) 새로운 자극을 원할 땐 해외가 더 끌려서 결국 그날의 기분과 필요에 따라(depends on my mood) 달라집니다.*
+4. **[AL 마무리 · 정리]** If you ask me which one I prefer, I'd probably choose domestic travel when I just want to relax. But when I feel like [breaking away from my routine] and experiencing something new, overseas travel is definitely more appealing. So, I guess it really [depends on my mood] and what I need at the time.  
+   - **
+
+### Q6 첫 해외여행지 추천(일본) (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** If a friend wanted to travel abroad for the first time, what country would you recommend and why?
+- **결합 AL 표현:** `get around (YT)` · `wide variety of experiences` · `great starting point` · `easy to navigate`
+1. **[도입 · 여행지/상황]** If one of my friends asked me to recommend a country for their first overseas trip, I'd definitely say Japan. The biggest reason is that it's very close to Korea, so the flight is relatively short and you don't have to spend too much time getting there.  
+   - *첫 해외여행지로는 비행시간이 짧고 가까운 일본을 강력 추천해요.*
+2. **[구체적 활동 · 전개]** Another great thing about Japan is its transportation system. Even if you're not familiar with the country, it's pretty easy to [get around] by train or subway. The signs are well organized, and public transportation is generally reliable.  
+   - *표지판이 잘 정리되어 있고 기차·지하철이 믿을 만해서 처음 가도 이곳저곳 이동하기(get around) 아주 편합니다.*
+3. **[인상적 포인트 · 감정]** I would also recommend Japan because it offers such a [wide variety of experiences]. You can explore modern cities like Tokyo or Osaka, visit traditional temples, and enjoy delicious local food. If my friend were traveling with their family, I'd even suggest visiting Universal Studios Japan. It's a fantastic place for both adults and children.  
+   - *도쿄·오사카 같은 현대 도시, 전통 사찰, 맛있는 현지 음식, 가족이라면 USJ까지 경험의 폭(wide variety of experiences)이 넓어요.*
+4. **[AL 마무리 · 정리]** Most importantly, I think Japan is a [great starting point] for someone who hasn't traveled abroad before. It's convenient, relatively [easy to navigate], and offers plenty of things to see and do. I'm pretty sure they'd come back with some wonderful memories and a desire to travel abroad again.  
+   - *해외여행 입문자에게 가장 훌륭한 출발점(great starting point)이라 멋진 추억을 안고 돌아올 거라 확신합니다.*
 
 
 ## 🎯 Survey 핵심 카페 & 요리하기 (Cafe 12 AL + Cooking)
