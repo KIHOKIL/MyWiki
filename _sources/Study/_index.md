@@ -3,6 +3,7 @@
 이 폴더는 Study 관련 원본 문서들을 모아놓은 디렉토리입니다.
 
 ## 소스 파일 목록
+- [[00_My_OPIc_Story_Bank_Seed.md]] — 📖 나의 OPIc 스토리북 (My OPIc Story Bank — IH ➔ AL)
 - [[00_PHY_SW_Code_Review_Master_Blueprint.md]] — PHY 임베디드 SW 그룹 차세대 AI 코드 리뷰 마스터 블루프린트 (GitHub × OpenCode × DeepSeek/GLM/Qwen × ARM Clang × CMake)
 - [[01_Meta_Senior_2ndBrain_and_Eval_Notes.md]] — 🧠 메타 시니어 엔지니어 세미나: AI 에이전트를 위한 2nd Brain과 Eval
 - [[01_OpenSource_Code_Review_Benchmark.md]] — 25대 오픈소스 코드 리뷰 & 정적/그래프 분석 리포지토리 전수 벤치마크
@@ -81,4 +82,4 @@
 *아직 인제스트되지 않았습니다. wiki-ingest를 실행하여 지식을 wiki로 변환하세요.*
 
 ---
-*마지막 갱신: 2026-12-13*
+*마지막 갱신: 2026-12-26*

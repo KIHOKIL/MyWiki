@@ -4,6 +4,10 @@ updated: 2026-12-13
 ---
 
 ## Recent Activity
+- **OPIc Study v3.0 전면 업그레이드 — 독립 「나의 OPIc 스토리북(IH➔AL)」 · Overall 통합 표현 은행 · 중복 차단/문법 QA · 갤럭시 PWA 앱 & 1초 빠른 입력 구축 완료 (2026-12-26):**
+  - **강의 파이프라인 보강 (`opic_youtube_agent.py`):** YouTube `video_id` 중복 차단(API 절감·기존 링크 안내) + **2-Pass 문법 QA 게이트** + 전 강의 72개 AL 표현 자동 집계 **Overall 표현 은행(`study/opic/overall.html`)** 구축.
+  - **독립 리포트 「나의 OPIc 스토리북 (`study/opic-my-story/`)」:** `오픽노잼 (1).pptx`(134슬라이드) 1차 IH 대본을 문법 교정·익명화해 **11개 핵심 스토리(Survey 10종 + 돌발 3줄 방어 + RP + 만능 무기)**로 정제(`_sources/Study/Opic/My-Story/00_My_OPIc_Story_Bank_Seed.md` 미러링)하고 **스토리별 집중 + 전체 연속 플레이리스트 2모드 쉐도잉** 및 **`[MyStory]` 점진적 진화 IssueOps** 구축.
+  - **모바일 UX 혁신 (PWA + 1초 자동 발행):** `manifest.json` · 앱 아이콘 · `sw.js` · 모바일 하단 5-Tab 바 · Fine-Grained PAT 로컬 저장 기반 1초 빠른 입력 모달 탑재 + **5-Gate EDD 검증(`test_opic_upgrade_edd.py`) 100% PASS**.
 - **Tech Study 누적 아카이브 3호 노트 발행 & 용어 사전 113종 확장 (`TIM/TCM PHY 이관 · DCI-to-UL Zero-IPC & UCI-on-PUSCH MSP/HW 4단 분할`, 2026-12-13):**
   - `_sources/Study/Modem-CPU-Architecture/03_FullStack-SW-and-RTOS/20261213_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-.md` 및 `KIHOKIL/Report/tech-research/studies/2026-12-13_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-/index.html` 발행 + [[references/modem-phy-glossary]] 7종(`UCI`, `K0/K1/K2`, `Demand Paging`, `Overlay`, `Late-Binding`, `Puncturing`, `RVC`) 추가·동기화 완료.
 - **2027년 공식 선행 과제 제안서 확정 — `A안 타이틀(1+4 과제, 과제 1 '1CC' 제거)` · `41명 + 기술 TL(간사)`[직속 3 · Power KPI 3 · 5개 그룹 35, 180.4~188.6 PM] & Phase 1("첫 단추", 12주) 6대 Evaluation Tool · 6단계 실행 가이드 반영 (2026-12-13):**

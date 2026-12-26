@@ -4,6 +4,11 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-26 10:25] FEAT + ORGANIZE: OPIc Study v3.0 Upgrade (Dedup · 2-Pass Grammar QA · Overall Expression Bank · Independent My OPIc Story Bank · PWA + 1-Sec Quick Capture · 5-Gate EDD)
+  - Upgraded `KIHOKIL/Report/scripts/opic_youtube_agent.py` with YouTube `video_id` duplicate blocking, 2-Pass Grammar QA Gate, and auto-generated `study/opic/overall.html` (72 unique expressions across 6 functional categories).
+  - Extracted & purified 11 IH➔AL personal stories from `오픽노잼 (1).pptx` (134 slides) into `KIHOKIL/Report/study/opic-my-story/` (2-mode shadowing: Story Focus + Full Continuous Playlist), `scripts/opic_mystory_agent.py` (`[MyStory]` IssueOps), and mirrored to `MyWiki/_sources/Study/Opic/My-Story/00_My_OPIc_Story_Bank_Seed.md`.
+  - Added PWA (`manifest.json`, `sw.js`, 192/512px icons), mobile Bottom 5-Tab Bar, and 1-Second Direct GitHub Issue Quick Capture (`assets/pwa_shell.js`), verified via `test_opic_upgrade_edd.py` (5/5 PASS), `test_opic_study_edd.py` (100/100 PASS), and `run_maintenance_loop.py` (5/5 ALL GREEN).
+
 - [2026-12-13 23:52] STUDY + ORGANIZE: Publish Tech Study Archive #3 (`TIM/TCM PHY Sizing · DCI-to-UL Zero-IPC & UCI-on-PUSCH MSP/HW Split`) & Run `wiki-organize`
   - **Step 1 (`wiki-ingest`):** Generated `KIHOKIL/Report/tech-research/studies/2026-12-13_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-/` (`index.html`, `notes.md`, `data.json`), mirrored to `MyWiki/_sources/Study/Modem-CPU-Architecture/03_FullStack-SW-and-RTOS/20261213_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-.md`, linked in [[Projects/Modem-CPU-Optimization]], and registered in `.manifest.json` (57 entries).
   - **Step 2 (`Glossary & Index Sync`):** Expanded `references/modem-phy-glossary.md` by 7 terms (`UCI`, `K0/K1/K2`, `Demand Paging`, `Overlay`, `Late-Binding`, `Puncturing`, `RVC`) → synced `glossary.json`/`glossary_data.js`, and rebuilt `_sources/` indexes (121 files: Study 73).
