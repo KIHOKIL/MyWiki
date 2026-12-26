@@ -214,6 +214,15 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
    - **
 
 
+### ✨ 추가 AL 답변 #1: 영화 관람 습관 심화 묘사 (`2026-12-26`)
+> **Q:** How often do you usually go to the movies, and what kind of movies do you and your movie companions typically enjoy watching together?
+1. **[ 도입 및 빈도 언급]** To be completely honest with you, / [I don't get to go to the movies all that often] these days, / maybe just two or three times a year at most. /  
+   - *솔직히 말씀드리면, 요즘 영화관에 그렇게 자주 가지는 못해요, 기해봐야 일년에 두세 번 정도죠.*
+2. **[ 동반자 및 장소 설명]** Whenever I do go, / [I'm almost always accompanied by my two boys], / since we live right next to a department store that has a fantastic theater inside. /  
+   - *영화관에 갈 때마다, 거의 항상 두 아들과 함께 가요, 백화점 바로 옆에 살고 그 안에 멋진 영화관이 있거든요.*
+3. **[ 선호하는 장르 및 변화]** We [tend to gravitate toward action-packed blockbuster movies] like superhero flicks, / though we've also started streaming a lot more content at home lately. /  
+   - *우리는 슈퍼히어로 영화 같은 액션 블록버스터에 끌리는 편이에요, 물론 요즘은 집에서 스트리밍으로 콘텐츠를 훨씬 더 많이 보게 되었지만요.*
+
 ## 🎯 Survey 핵심 공원 · 조깅/걷기 (Parks — 15대 AL 질문 · 5 Categories)
 - **테마 뼈대:** 집 10분 거리 동네 공원 · 주말 가족 자전거/배드민턴/캐치볼/간식 · 클래식 피아노 음악 분수 쇼★(마법 같은 야경) · 봄 벚꽃/가을 단풍 · 도시 공원의 가치와 워라밸 재충전.
 
