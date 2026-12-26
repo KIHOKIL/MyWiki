@@ -35,6 +35,18 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 3. **[가족 · 마무리]** To [wrap it all up], I live with my family in a cozy apartment, / and honestly, watching movies or traveling with my sons / are the moments I [truly treasure].  
    - *정리하자면 가족들과 아늑한 아파트에 살고 있고, 아들들과 영화를 보거나 여행을 가는 게 제가 정말 소중히 여기는 순간들이에요.*
 
+### 💬 ChatGPT · AL 자기소개 (`v1.0 ChatGPT AL` · 오픽노잼 `ChatGPT AL`)
+> **Q:** Hi, how are you? Can you tell me a little bit about yourself?
+- **결합 AL 표현:** `I'm really into ~` · `talented people from different backgrounds` · `family-oriented` · `unwind (태엽을 풀다)` · `clear my mind` · `take a break from ~`
+1. **[오프닝 · 직업 & 팀 리딩]** Hi, nice to meet you! / Well, my name is [Kai], / and I'm a software engineer working for a [global IT company]. / I currently lead a team that develops mobile communication software. / It's a pretty challenging job, / but I enjoy solving problems and working with [talented people from different backgrounds].  
+   - *안녕하세요, 만나서 반갑습니다! 제 이름은 Kai이고, 글로벌 IT 기업에서 일하는 소프트웨어 엔지니어입니다. 현재 모바일 통신 소프트웨어를 개발하는 팀을 이끌고 있어요. 꽤 도전적인 일이지만, 문제를 해결하고 다양한 배경을 가진 유능한 사람들과 함께 일하는 걸 즐깁니다.*
+2. **[가족 중심적인 일상]** Outside of work, / I'm a [family-oriented] person. / I live with my wife and two sons, / and we enjoy spending time together, especially on weekends.  
+   - *일 밖에서는 가족 중심적인 사람이에요. 아내와 두 아들과 함께 살고 있고, 특히 주말에 다 같이 시간을 보내는 걸 좋아합니다.*
+3. **[취미 · 클래식 음악 & 사이클링]** As for my hobbies, / [I'm really into] classical music. / I usually listen to it at home after work / because it helps me [unwind] and [clear my mind]. / I'm also a big fan of cycling. / I love riding my bike outdoors, / especially when I need to [take a break from] my busy work schedule.  
+   - *취미로는 클래식 음악에 푹 빠져 있어요. 퇴근 후 집에서 자주 듣는데, 긴장을 풀고(태엽을 풀고) 머리를 식히는 데 정말 도움이 되거든요. 사이클링도 아주 좋아해서 바쁜 업무 일정에서 잠시 벗어나고 싶을 때 야외에서 자전거 타는 걸 즐깁니다.*
+4. **[세련된 마무리]** So, that's a little bit about me. / I guess I'm someone who enjoys both / a [challenging career] and a [relaxing personal life]!  
+   - *여기까지가 제 소개입니다. 저는 도전적인 커리어와 여유로운 개인 생활을 모두 즐기는 사람인 것 같아요!*
+
 
 ## 🎯 Survey 핵심 영화보기 (Movie — 4대 예상 질문)
 - **테마 뼈대:** 백화점 영화관(집 바로 옆) · 연 2~3회 아들들과 방문 · 어벤져스 엔드게임 · 크리스마스 추첨 피규어 당첨 · OTT(넷플릭스/디즈니+) 변화.
