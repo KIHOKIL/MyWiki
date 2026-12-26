@@ -33,6 +33,7 @@
 - [[20261213_arm-a55-to-c1nano-r82-custom-cpu-and-core-qa.md]] — 🧠 ARM Cortex-A55 ➔ A510/A520/C1-Nano · Cortex-R82 비교, Custom vs ARM 판단 및 핵심 CPU/HW 용어 6대 Q&A
 - [[20261213_scu-and-noc-modem-architecture.md]] — 🧠 SCU(Snoop Control Unit)와 Interconnect(NoC)의 하드웨어 구조 및 모뎀 서브시스템 동작 원리
 - [[20261213_tim-tcm-sizing-dci-ul-zero-ipc-and-uci-on-pusch-.md]] — 🧠 소용량 TIM/TCM PHY 코드 이관 · DCI-to-UL Zero-IPC & UCI-on-PUSCH MSP/HW 4단 분할 아키텍처
+- [[20261218_mediatek-5g-modem-architecture-arm-dsp.md]] — 🧠 MediaTek 5G 모뎀(M80·M85·M90·T900) 아키텍처 분석: ARM CPU 및 Vector DSP 하이브리드 구조와 HW-SW Co-design
 - [[AGENTS.md]] — AGENTS.md — PHY Embedded SW Group Code Review Harness Rules
 - [[AI_시대_새로운_패러다임_Spec_Driven_Development_실밸개발자.md]] — AI 시대의 새로운 패러다임 | Spec-Driven Development (스펙 주도 개발과 하네스 프레임워크)
 - [[AI_시대에_상위_1퍼센트가_되는_법.md]] — AI 시대에 상위 1%가 되는 법 — 메타 개발자의 커리어 팁 12가지
@@ -45,6 +46,7 @@
 - [[LLM_Wiki와_RAG_비교.md]] — LLM Wiki와 RAG의 차이 및 구축 전략
 - [[Obsidian_LLM_Wiki_Comparison.md]] — 🧠 Obsidian LLM Wiki 3종 구현체 심층 비교 분석
 - [[OpenHuman_심층분석_및_사내_Group_2nd_Brain_연계.md]] — 🧠 OpenHuman 심층 분석 및 사내 Group 2nd Brain 연계 구축 전략
+- [[README.md]] — 오건영 단장 강연 및 거시경제 스터디 아카이브
 - [[README.md]] — 오건영 단장 강연 및 거시경제 스터디 아카이브
 - [[README.md]] — 오건영 단장 강연 및 거시경제 스터디 아카이브
 - [[README.md]] — 오건영 단장 강연 및 거시경제 스터디 아카이브
@@ -73,6 +75,7 @@
 - [[오픽_coffee-transit-health-experience-jihye.md]] — 오픽 돌발·경험 문제 완벽 대비! 특별한 일화가 없을 때 IH/AL 답변 전략
 - [[오픽_community-al-lim-jihye.md]] — 오픽 '커뮤니티&돌발주제' 완벽 대비! IH/AL 실전 공략
 - [[오픽_fashion-al-jihye.md]] — 오픽 패션 돌발주제 완벽 대비! AL 실전 공략
+- [[오픽_industry-workplace-trend-jihye.md]] — 요즘 OPIc 돌발주제는 이렇게 나옵니다⚠ | 해커스 임지혜
 - [[오픽_technology-al-jihye.md]] — 오픽 돌발 주제 '기술(Technology)' 완벽 대비! IH/AL 실전 공략
 - [[오픽_건강_돌발주제_클로이.md]] — 오픽 건강 돌발 주제: 표현 & 답변 구조 총정리 (해커스 클로이)
 - [[오픽_자유시간_돌발주제_AL공략_임지혜.md]] — 오픽 '자유시간(Free Time)' 돌발주제 완벽 대비! AL은 이렇게 말해요 (해커스 임지혜)
