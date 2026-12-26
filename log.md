@@ -4,6 +4,10 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-27 08:05] FEAT: Merge Priority-1 Cafe AL (12 Qs ➔ 100 Total Qs) & Add Built-in 170+ OPIc Expression Dictionary
+  - Upgraded `survey-cafe-cooking` to **🥇 Priority 1 (`ChatGPT + YT AL`)** with 12 Cafe AL questions (`Q1`~`Q10` Alone/Coworkers/Family + 10-Year Friend Reunion Burnout★★ + RolePlay `Q11`~`Q12`, preserving Cooking PPT as `Q13`) ➔ **11 Themes · 100 Expected AL Questions** total.
+  - Built `study/opic/my-story/dictionary_data.js` (170 curated AL expressions + YouTube 90 expressions) and added 1-tap click-to-lookup dictionary modal (Korean meanings, 🔊 TTS, live `dictionaryapi.dev` IPA/English lookup, Naver/Daum/Cambridge 1-tap links) in `study/opic/my-story/index.html`.
+
 - [2026-12-26 21:50] FEAT: Merge Priority-1 ChatGPT AL + YouTube AL Expressions into My OPIc Story Bank (11 Themes · 89 Questions)
   - Applied strict 2-tier merge policy across `KIHOKIL/Report/study/opic/my-story/` (`stories.json`, `stories_data.js`, `index.html`) and mirrored to `MyWiki/_sources/Study/Opic/My-Story/00_My_OPIc_Story_Bank_Seed.md`:
     - **Priority 1 (`🥇 ChatGPT + YT AL`, 67 Qs):** `intro-kai` (2 Qs, ChatGPT AL primary), `survey-music` (20 Qs · 7 Combos), `survey-movie` (15 Qs · 5 Categories), `survey-park` (15 Qs · 5 Categories), `survey-beach` (15 Qs · 5 Categories) — all grammar-checked & 0% PII verified.

@@ -9,8 +9,8 @@ tags:
 sources:
   - "오픽노잼 (1).pptx (134 slides, 1차 IH 대본 정제)"
   - "https://kihokil.github.io/Report/study/opic/my-story/"
-created: 2026-12-26
-updated: 2026-12-26
+created: 2026-12-27
+updated: 2026-12-27
 summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점진적으로 결합해 진화하는 나의 OPIc 스토리북."
 ---
 
@@ -213,6 +213,15 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 3. **[감정 · AL 마무리]** So, I think it really [depends on the situation]. If I want convenience, I'd watch a movie at home. But if I want a special movie experience with my sons, I'd definitely choose the theater.  
    - **
 
+
+### ✨ 추가 AL 답변 #1: 영화 관람 습관 심화 묘사 (`2026-12-26`)
+> **Q:** How often do you usually go to the movies, and what kind of movies do you and your movie companions typically enjoy watching together?
+1. **[ 도입 및 빈도 언급]** To be completely honest with you, / [I don't get to go to the movies all that often] these days, / maybe just two or three times a year at most. /  
+   - *솔직히 말씀드리면, 요즘 영화관에 그렇게 자주 가지는 못해요, 기해봐야 일년에 두세 번 정도죠.*
+2. **[ 동반자 및 장소 설명]** Whenever I do go, / [I'm almost always accompanied by my two boys], / since we live right next to a department store that has a fantastic theater inside. /  
+   - *영화관에 갈 때마다, 거의 항상 두 아들과 함께 가요, 백화점 바로 옆에 살고 그 안에 멋진 영화관이 있거든요.*
+3. **[ 선호하는 장르 및 변화]** We [tend to gravitate toward action-packed blockbuster movies] like superhero flicks, / though we've also started streaming a lot more content at home lately. /  
+   - *우리는 슈퍼히어로 영화 같은 액션 블록버스터에 끌리는 편이에요, 물론 요즘은 집에서 스트리밍으로 콘텐츠를 훨씬 더 많이 보게 되었지만요.*
 
 ## 🎯 Survey 핵심 공원 · 조깅/걷기 (Parks — 15대 AL 질문 · 5 Categories)
 - **테마 뼈대:** 집 10분 거리 동네 공원 · 주말 가족 자전거/배드민턴/캐치볼/간식 · 클래식 피아노 음악 분수 쇼★(마법 같은 야경) · 봄 벚꽃/가을 단풍 · 도시 공원의 가치와 워라밸 재충전.
@@ -850,20 +859,144 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
    - *나중엔 다 같이 한바탕 웃었고, 다행히 요즘엔 기술 발전 덕분에 번역 앱이 있어서 여행이 훨씬 수월해졌죠.*
 
 
-## 🎯 Survey 핵심 카페 & 요리하기 (Cafe & Cooking — 2대 예상 질문)
-- **테마 뼈대:** Survey 선택 항목(카페·요리) — 유튜브 7강 핵심 표현(앱 주문 실수 20분 허비 · wholesome 집밥/comfort food) 직결.
+## 🎯 Survey 핵심 카페 & 요리하기 (Cafe 12 AL + Cooking)
+- **테마 뼈대:** 혼자(아메리카노·핸드드립·원두정보·조용한 분위기) · 동료(그룹장 업무 고민·해결책 공감) · 가족(여행 중 케이크·빵·예쁜 인테리어 힐링) · 10년 만에 미국 유학 친구와 카페 재회(AI/통신 트렌드·번아웃 위로★★) + 가족 집밥.
 
-### Q1 카페 습관 & 앱 주문 실수 (`v1.0 AL` · 오픽노잼 `S002 + YT강의`)
-> **Q:** Tell me about your favorite coffee shop or a memorable experience you had at a cafe.
-- **결합 AL 표현:** `the other day` · `ended up wasting` · `nothing really special pops into my head`
-1. **[도입 · 자연스러운 전환]** At first, [nothing really special pops into my head], / oh wait — actually, [something funny just came to mind]!  
-   - *처음엔 특별히 떠오르는 게 없는데, 아 잠깐 — 사실 재밌는 일이 하나 딱 생각났어요!*
-2. **[앱 주문 실수 일화 (유튜브 7강 이식)]** [The other day], I was craving an iced coffee / and accidentally ordered from a [different branch] on the mobile app. / I had to walk all the way over and [ended up wasting] 20 minutes!  
-   - *요전 날 아이스 커피가 땡겨서 앱으로 주문했는데 실수로 다른 지점에 시켜버린 거예요. 거기까지 걸어가느라 20분이나 허비했죠!*
-3. **[마무리]** It was a silly mistake, / but I still love stopping by my [cozy neighborhood cafe] to catch my breath.  
-   - *엉뚱한 실수였지만 여전히 동네 아늑한 카페에 들러 숨 돌리는 걸 정말 좋아해요.*
+### Q1 커피 취향★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What kind of coffee do you usually drink? What do you like about it?
+- **결합 AL 표현:** `rich aroma` · `pour-over coffee` · `freshly brewed coffee` · `little ritual` · `tend to look for (YT)`
+1. **[도입 · 핵심 답변]** Well, I'm a big fan of Americano. I know some people prefer sweet coffee drinks, but I personally enjoy the [rich aroma] and slightly bitter taste of a good cup of coffee.  
+   - *저는 아메리카노 팬이에요. 달콤한 음료보다 좋은 커피의 풍부한 향(rich aroma)과 은은한 씁쓸함을 즐깁니다.*
+2. **[상황 전개 · 스토리]** Actually, I'm quite interested in the quality of coffee beans. When I visit a coffee shop by myself, I tend to look for places that serve good [pour-over coffee] and provide information about their beans.  
+   - *혼자 카페에 갈 땐 핸드드립(pour-over coffee)을 잘 내리고 원두 정보를 제공하는 곳을 찾아요.*
+3. **[감정 · 공감 포인트]** I enjoy learning about where the beans come from and what makes their flavor different.  
+   - *원두의 산지와 풍미 차이를 알아가는 게 참 흥미롭습니다.*
+4. **[AL 마무리 · 정리]** You know, there's something really satisfying about taking a sip of [freshly brewed coffee] and enjoying its rich aroma. For me, drinking coffee isn't just about getting caffeine. It's more like a [little ritual] that helps me relax and enjoy my own time.  
+   - *갓 내린 커피 한 모금의 향을 즐기는 건 단순한 카페인 섭취가 아니라 휴식과 나만의 시간을 주는 작은 의식(little ritual)이에요.*
 
-### Q2 요리하기 · 가족 집밥 (`v1.0 AL` · 오픽노잼 `S002 + YT강의`)
+### Q2 선호 카페 묘사 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Describe the kind of coffee shop you like to visit.
+- **결합 AL 표현:** `pour-over coffee` · `flavor characteristics` · `peaceful atmosphere` · `sit back`
+1. **[도입 · 핵심 답변]** I'm particularly fond of quiet and cozy coffee shops. / When I go to a café alone, I prefer places that specialize in good-quality coffee, especially places that serve [pour-over coffee].  
+   - *조용하고 아늑한 카페를 특히 좋아해요. 혼자 갈 땐 핸드드립 등 커피 품질에 집중하는 스페셜티 카페를 선호합니다.*
+2. **[구체적 디테일 · 이유]** I also like cafés that provide information about their coffee beans, such as their origin and [flavor characteristics]. I find that kind of information quite interesting because it helps me appreciate the coffee even more. / Another important thing is the atmosphere. I don't really like noisy or crowded places when I'm alone. I'd rather find a quiet corner, [sit back], and enjoy my coffee without being disturbed.  
+   - *원두의 원산지와 풍미 특성 정보를 제공하면 커피를 더 깊이 음미할 수 있어 흥미로워요.*
+3. **[감정 · AL 마무리]** I guess what I'm looking for is a place where I can enjoy both good coffee and some peaceful time to myself. That's my idea of a perfect coffee shop.  
+   - *시끄러운 곳보다 조용한 구석에 편히 앉아(sit back) 방해받지 않고 좋은 커피와 평화로운 시간을 함께 누리는 게 제 이상적인 카페입니다.*
+
+### Q3 방문 3가지 이유★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Why do you like going to coffee shops?
+- **결합 AL 표현:** `rich aroma` · `have a lot in common` · `work-related challenges` · `spend quality time (YT)`
+1. **[도입 · 핵심 답변]** Well, there are actually three main reasons why I enjoy visiting coffee shops. / First, I sometimes go there by myself. I really enjoy the [rich aroma] of coffee, especially a good Americano or freshly brewed drip coffee. I like finding a quiet café where I can enjoy my own coffee preferences and organize my thoughts.  
+   - *카페를 즐기는 세 가지 이유가 있어요. 첫째, 혼자 조용한 카페에서 아메리카노·드립 커피 향을 즐기며 생각을 정리합니다.*
+2. **[구체적 디테일 · 이유]** Second, I sometimes visit cafés with my coworkers, especially people who have similar roles and responsibilities at work. We [have a lot in common], so we can talk openly about our [work-related challenges] and share ideas on how to deal with them. It's actually quite helpful because we can learn from each other's experiences. / And finally, I love visiting cafés with my family. My wife and kids aren't really into coffee as much as I am. They prefer cakes, pastries, and other sweet treats. So we usually look for cozy and beautiful cafés where everyone can enjoy something they like.  
+   - *둘째, 비슷한 직무·보직의 동료들과 업무상 어려움(work-related challenges)을 솔직히 나누고 해결책을 함께 고민해요.*
+3. **[감정 · AL 마무리]** So, as you can see, I enjoy coffee shops for different reasons. They give me a chance to relax, connect with my coworkers, and [spend quality time] with my family.  
+   - *셋째, 케이크와 빵을 좋아하는 아내·아이들과 예쁘고 아늑한 카페에서 소중한 가족 시간(spend quality time)을 보냅니다.*
+
+### Q4 혼자 vs 함께 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Do you prefer going to coffee shops alone or with other people?
+- **결합 AL 표현:** `specialty coffee` · `own little escape` · `work-related concerns` · `take my time (YT)`
+1. **[도입 · 핵심 답변]** Actually, I enjoy both, but the experience is quite different depending on who I'm with. / When I go alone, I prefer quiet [specialty coffee] shops. I usually order an Americano or pour-over coffee and take my time enjoying its aroma and flavor. It's my [own little escape] from a busy work schedule.  
+   - *누구와 가느냐에 따라 완전히 다른 매력이 있어 둘 다 즐겨요. 혼자 갈 땐 조용한 스페셜티 카페가 바쁜 업무에서 벗어나는 작은 도피처가 됩니다.*
+2. **[구체적 디테일 · 이유]** When I go with my coworkers, I usually choose a comfortable café where we can have a good conversation. Since we have similar job responsibilities, we can share our [work-related concerns] and give each other useful advice. / But when I go with my family, things are a little different. My wife and kids love cakes and pastries, so we tend to choose pretty and cozy cafés with a nice selection of desserts.  
+   - *동료와 갈 땐 대화하기 편한 곳에서 업무 고민과 조언을 나누고, 가족과 갈 땐 디저트가 맛있고 예쁜 카페를 골라요.*
+3. **[감정 · AL 마무리]** So, I wouldn't say I prefer one over the other. Each experience gives me something different, and that's what makes visiting cafés enjoyable.  
+   - *각각 다른 즐거움을 주기 때문에 어느 한쪽만 고르기 어렵습니다.*
+
+### Q5 동료와 대화 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What do you usually do when you visit a coffee shop with your coworkers?
+- **결합 AL 표현:** `quite demanding (YT)` · `share our experiences` · `come up with practical solutions (YT)` · `what you're going through` · `recharge both mentally and emotionally`
+1. **[도입 · 핵심 답변]** Well, I sometimes visit coffee shops with coworkers who have similar roles and responsibilities to mine. / You know, working in the mobile communications industry can be [quite demanding]. As group leaders, we have to deal with all kinds of challenges, from technical problems to managing people and meeting project deadlines.  
+   - *모바일 통신 업계에서 그룹장으로서 기술 문제·인력 관리·마감 등 까다로운 과제(quite demanding)를 다루는 비슷한 보직 동료들과 카페에 자주 가요.*
+2. **[구체적 디테일 · 이유]** So, when we get together at a café, we often talk about the difficulties we're facing at work. / What's interesting is that we can really understand each other's situations because we have similar responsibilities. We [share our experiences], exchange ideas, and sometimes even [come up with practical solutions].  
+   - *입장이 비슷해 서로 상황을 깊이 이해하고, 경험을 나누다 보면 실용적인 해결책(come up with practical solutions)이 나오기도 합니다.*
+3. **[감정 · AL 마무리]** It's not always about work, though. We also talk about our families and everyday lives. / I think these conversations are really valuable because sometimes all you need is someone who understands [what you're going through]. In that sense, having coffee with coworkers is a great way to [recharge both mentally and emotionally].  
+   - *가족과 일상 이야기도 나누며 내 상황을 이해해 주는 사람과 대화하는 것만으로 정신적·감정적으로 큰 재충전이 돼요.*
+
+### Q6 10년 만의 재회★★ (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about a memorable experience you had at a coffee shop.
+- **결합 AL 표현:** `catch up on` · `What made the meeting even more interesting (YT)` · `go through burnout` · `relate to each other's situations` · `looking back (YT)`
+1. **[도입 · 핵심 답변]** Oh, I have a really memorable experience I'd like to share. / A while ago, I met one of my close friends at a coffee shop. He had spent many years studying and working in the United States, so we hadn't seen each other in almost ten years. Can you imagine that? Ten whole years!  
+   - *미국 유학과 직장 생활을 마친 친한 친구를 무려 10년 만에 카페에서 재회한 기억이 가장 남아요.*
+2. **[상황 전개 · 스토리]** We had so much to [catch up on]. We talked about our families, our daily lives, and what had happened over the years. / But what made the meeting even more interesting was that we were both working as group leaders in different technology fields. He's in the AI field, while I'm in mobile communications. So naturally, we spent quite a bit of time discussing the latest technology trends and what the future might look like.  
+   - *밀린 가족·일상 이야기를 나누다 보니, 친구는 AI 분야·저는 모바일 통신 분야의 그룹장으로 일하고 있어 자연스럽게 최신 기술 트렌드를 깊이 토론했습니다.*
+3. **[감정 · 공감 포인트]** But there was something even more meaningful about that conversation. He told me that he had recently gone through a [period of burnout], which was surprisingly similar to what I had been experiencing. / As a result, we could really [relate to each other's situations]. It was comforting to realize that I wasn't the only one going through that kind of experience.  
+   - *무엇보다 친구가 최근 겪은 번아웃(period of burnout)이 제 경험과 놀랍도록 닮아 서로의 상황에 깊이 공감(relate to each other's situations)하며 혼자가 아니라는 큰 위로를 받았어요.*
+4. **[AL 마무리 · 정리]** I left the café feeling much better and more encouraged. [Looking back], it wasn't just a coffee meeting. It was a meaningful conversation with an old friend who truly understood me. That's definitely one of my most memorable coffee shop experiences.  
+   - *돌이켜 보면(looking back) 단순한 커피 만남을 넘어 나를 진심으로 이해해 주는 오랜 친구에게 큰 힘을 얻은 최고의 기억입니다.*
+
+### Q7 가족·여행 힐링 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What do you enjoy about visiting coffee shops with your family?
+- **결합 AL 표현:** `specialty coffee` · `take a break from sightseeing` · `incredibly relaxing (YT)` · `creating little memories`
+1. **[도입 · 핵심 답변]** I really enjoy visiting cozy and beautiful coffee shops with my wife and kids, especially when we're traveling. / Actually, my family has a slightly different taste in cafés compared to me. I'm more interested in coffee itself, especially Americano and [specialty coffee]. But my wife and kids are more into cakes, pastries, and other sweet desserts.  
+   - *저는 커피 자체를 좋아하지만 아내와 아이들은 케이크·빵 등 달콤한 디저트를 좋아해, 함께 갈 땐 디저트가 맛있고 인테리어가 아늑한 카페를 찾아요.*
+2. **[구체적 디테일 · 이유]** So, when we choose a café together, we usually look for a place with delicious desserts, a comfortable atmosphere, and a nice interior. / You know, when we're traveling, visiting a beautiful café gives us a chance to [take a break from sightseeing] and just enjoy the moment. We can sit down, have some delicious treats, take pictures, and talk about our trip.  
+   - *특히 여행 중 관광하다 잠시 쉬며(take a break from sightseeing) 디저트를 먹고 사진 찍고 여행 이야기를 나누는 순간이 정말 힐링됩니다.*
+3. **[감정 · AL 마무리]** I find those moments really relaxing and healing. For me, it's not just about having coffee or dessert. It's about [creating little memories] with my family.  
+   - *단순히 커피와 디저트를 먹는 게 아니라 가족과 소소한 추억을 만드는 시간이에요.*
+
+### Q8 의미 있는 대화 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Tell me about a time when you had a meaningful conversation at a coffee shop.
+- **결합 AL 표현:** `catch up on` · `stuck with me` · `work-related stress` · `feel understood` · `reconnecting with an old friend`
+1. **[도입 · 핵심 답변]** I remember meeting an old friend at a coffee shop after almost ten years. He had been living in the United States for many years, studying and working there, so we had a lot to [catch up on].  
+   - *미국에서 오래 지내다 10년 만에 만난 오랜 친구와 가족·근황에 이어 AI와 모바일 통신 분야 그룹장으로서의 커리어와 최신 기술을 이야기했어요.*
+2. **[상황 전개 · 스토리]** At first, we talked about our families and how our lives had changed over the years. Then we started talking about our careers and the latest developments in technology. Interestingly, we're both group leaders now, although we work in different fields. He's involved in AI, and I'm working in mobile communications.  
+   - *가장 기억에 남은(stuck with me) 건 업무 스트레스와 번아웃에 대한 대화였는데, 비슷한 시기를 겪은 친구 덕분에 이해받고 혼자가 아니라는 느낌(feel understood)을 받았습니다.*
+3. **[감정 · 공감 포인트]** One thing that really stuck with me was our conversation about [work-related stress]. He shared his recent [experience with burnout], and I realized that he had gone through something very similar to what I was experiencing. That made me feel understood and less alone.  
+   - *다른 사람에겐 쉽게 못 할 속마음을 털어놓을 수 있었던 정말 값진 재회였어요.*
+4. **[AL 마무리 · 정리]** I think that's one of the best things about [reconnecting with an old friend]. You can share things that you might not easily talk about with other people. It was a really meaningful meeting, and I'm glad we had that chance to [catch up].  
+   - **
+
+### Q9 카페 문화 변화 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** How have coffee shops changed over the years?
+- **결합 AL 표현:** `specialty coffee` · `brewing methods` · `become much more popular (YT)` · `important part of our lifestyle`
+1. **[도입 · 핵심 답변]** I think coffee shops have changed quite a lot over the years. In the past, people mainly visited cafés to have a quick cup of coffee or meet their friends for a casual conversation.  
+   - *과거엔 간단히 커피를 마시거나 수다 떠는 공간이었지만, 요즘은 원두 원산지와 추출 방식에 집중하는 스페셜티 카페와 가족·여행객을 위한 대형 디저트 카페로 크게 발전했어요.*
+2. **[상황 전개 · 스토리]** But these days, coffee shops offer much more than that. For example, there are [specialty coffee] shops that focus on the quality of their beans and [brewing methods]. They even provide detailed information about where the beans come from and how they taste.  
+   - *각자의 취향과 목적에 맞춰 카페를 고를 수 있게 된 변화가 좋고, 이제 카페는 우리 라이프스타일의 중요한 일부가 되었습니다.*
+3. **[감정 · 공감 포인트]** Also, many cafés have become popular places for families and travelers. They offer beautiful interiors, comfortable seating, and all kinds of desserts.  
+   - **
+4. **[AL 마무리 · 정리]** Personally, I really like this change because people can now choose a café based on their own interests and preferences. Some people want a quiet place to relax, while others want to enjoy desserts with their families or [catch up] with friends. I think coffee shops have become an [important part of our lifestyle].  
+   - **
+
+### Q10 카페의 의미 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** What makes a coffee shop special to you?
+- **결합 AL 표현:** `aromatic coffee` · `more than enough` · `create meaningful memories` · `just as much as`
+1. **[도입 · 핵심 답변]** For me, a special coffee shop is not necessarily a famous or expensive one. It really depends on the experience I have there.  
+   - *유명하거나 비싼 곳보다 그곳에서 하는 경험이 카페를 특별하게 만들어요. 혼자일 땐 향긋한 커피와 고요함이면 충분합니다(more than enough).*
+2. **[상황 전개 · 스토리]** When I'm alone, a good cup of [aromatic coffee] and a quiet atmosphere are [more than enough] to make me happy.  
+   - *동료와는 서로를 지지하는 소통, 가족과는 달콤한 디저트와 휴식이 특별함을 만들어 주죠.*
+3. **[감정 · 공감 포인트]** When I'm with my coworkers, it's the opportunity to share our challenges and support each other that makes the experience special. And when I'm with my family, it's all about enjoying delicious desserts and spending relaxing time together.  
+   - *결국 커피 자체만큼이나 함께하는 사람과 분위기가 중요하며, 평범한 일상 속에서 의미 있는 추억을 만드는 공간이 좋은 카페입니다.*
+4. **[AL 마무리 · 정리]** Actually, I think the people you're with and the atmosphere of the place matter [just as much as] the coffee itself. That's why I believe a good coffee shop is a place where you can [create meaningful memories], even through simple everyday moments.  
+   - **
+
+### RP·Q11 카페 문의 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** Call a coffee shop and ask three or four questions about its coffee and atmosphere.
+- **결합 AL 표현:** `I just had a couple of quick questions (YT)` · `pour-over coffee` · `flavor profiles` · `peaceful atmosphere`
+1. **[도입 · 핵심 답변]** Hello! I heard that your café serves [specialty coffee], and I'm interested in visiting. I just had a couple of quick questions.  
+   - *안녕하세요! 스페셜티 커피를 판다고 해서 몇 가지 여쭤보려고(just had a couple of quick questions) 전화드렸습니다.*
+2. **[상황 전개 · 스토리]** First, do you serve [pour-over coffee] as well as regular Americano? Also, do you provide information about the coffee beans, such as their origin and [flavor profiles]? I'm quite interested in trying different kinds of coffee beans.  
+   - *일반 아메리카노 외에 핸드드립 커피도 있는지, 원두 산지와 풍미 특성(flavor profiles) 정보도 제공하시는지 궁금해요.*
+3. **[감정 · 공감 포인트]** And one more thing. Is your café usually quiet, especially during the afternoon? I prefer a [peaceful atmosphere] where I can enjoy my coffee.  
+   - *그리고 오후 시간대에 보통 조용한 편인가요? 평화로운 분위기에서 커피를 즐기고 싶거든요. 안내 감사합니다, 곧 방문할게요!*
+4. **[AL 마무리 · 정리]** Oh, that sounds great! Thank you so much for the information. I hope to visit your café soon. Have a great day!  
+   - **
+
+### RP·Q12 주문 오류 해결 (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+> **Q:** You ordered a coffee, but received the wrong drink. Explain the problem and suggest a solution.
+- **결합 AL 표현:** `a little mistake with my order` · `Would you mind checking` · `replace it with` · `I really appreciate it`
+1. **[도입 · 핵심 답변]** Excuse me! I think there might be [a little mistake with my order]. I actually ordered an Americano, but I received a latte instead.  
+   - *실례합니다! 주문에 작은 착오가 있는 것 같아요. 아메리카노를 주문했는데 라떼가 나왔습니다.*
+2. **[상황 전개 · 스토리]** I'm sorry, but I don't think this is what I ordered. [Would you mind checking] my order again?  
+   - *주문을 다시 한 번 확인해 주실 수 있을까요? 가능하면 아메리카노로 바꿔 주시면 감사하겠습니다.*
+3. **[감정 · 공감 포인트]** If possible, could you [replace it with] an Americano? I understand that mistakes can happen, so there's no problem at all.  
+   - *실수는 누구나 할 수 있으니 괜찮아요. 새로 만들어 주시는 동안 기꺼이 기다리겠습니다. 도와주셔서 정말 감사해요!*
+4. **[AL 마무리 · 정리]** I'll be happy to wait while you prepare the correct drink. Thanks for your help. [I really appreciate it]!  
+   - **
+
+### 요리·Q13 가족 집밥 (PPT) (`v1.0 AL` · 오픽노잼 `S002 + YT강의`)
 > **Q:** Do you like cooking? Tell me about a healthy or memorable meal you cooked or ate at home.
 - **결합 AL 표현:** `wholesome / comfort food` · `ended up pigging out` · `I'm quite a foodie`
 1. **[도입 · 주말 요리]** I'm [no professional chef], / but on weekends, I love [whipping up simple meals] for my family at home.  
