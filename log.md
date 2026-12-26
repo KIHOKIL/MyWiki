@@ -4,6 +4,10 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-26 21:35] CI + MAINTENANCE: Wire 7-Gate OPIc v3.0 EDD & 5-Gate TechStudy EDD into GitHub Actions CI & Unified Maintenance Loop (7/7 ALL GREEN)
+  - Upgraded `KIHOKIL/Report/.github/workflows/sys_opic_study_ci.yml` (`Report EDD & Maintenance CI Gatekeeper`) to trigger on all OPIc/MyStory/TechStudy/PWA paths and run all 3 suites (`test_opic_study_edd.py`, `test_opic_upgrade_edd.py`, `test_tech_study_edd.py`).
+  - Upgraded `MyWiki/scripts/run_maintenance_loop.py` from 5/5 to **7/7 Suites ALL GREEN** (added Check #6 `7-Gate OPIc v3.0 Upgrade EDD`, Check #7 `5-Gate TechStudy EDD`, and `agent_opic_mystory.yml` Owner-Only/`[MyStory]` static guard).
+
 - [2026-12-26 10:25] FEAT + ORGANIZE: OPIc Study v3.0 Upgrade (Dedup · 2-Pass Grammar QA · Overall Expression Bank · Independent My OPIc Story Bank · PWA + 1-Sec Quick Capture · 5-Gate EDD)
   - Upgraded `KIHOKIL/Report/scripts/opic_youtube_agent.py` with YouTube `video_id` duplicate blocking, 2-Pass Grammar QA Gate, and auto-generated `study/opic/overall.html` (72 unique expressions across 6 functional categories).
   - Extracted & purified 11 IH➔AL personal stories from `오픽노잼 (1).pptx` (134 slides) into `KIHOKIL/Report/study/opic-my-story/` (2-mode shadowing: Story Focus + Full Continuous Playlist), `scripts/opic_mystory_agent.py` (`[MyStory]` IssueOps), and mirrored to `MyWiki/_sources/Study/Opic/My-Story/00_My_OPIc_Story_Bank_Seed.md`.

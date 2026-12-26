@@ -9,6 +9,8 @@ Validates ALL supported automation features across BOTH repositories
   3. Cross-Repo GitHub Actions YAML & Issue Non-Interference Static Audit
   4. MyWiki Knowledge Graph Wikilink Integrity Audit (0 Broken Links)
   5. KIHOKIL/Report OPIc Study & 6-Feature Shadowing EDD (15-TC + 100-Pt Rubric)
+  6. KIHOKIL/Report OPIc v3.0 Upgrade EDD (7-Gate: Dup/Grammar/MyStory/PWA)
+  7. KIHOKIL/Report Tech Study EDD (5-Gate: Mermaid/Lightbox/Glossary/Pipeline)
 """
 import re
 import sys
@@ -61,6 +63,13 @@ def audit_workflows_static() -> Tuple[bool, str]:
             errors.append("agent_opic_study.yml missing Owner-Only guard")
         if "!startsWith(github.event.issue.title, '[독서]')" not in opic_wf:
             errors.append("agent_opic_study.yml missing '[독서]' exclusion guard")
+
+    if (REPORT_ROOT / ".github" / "workflows" / "agent_opic_mystory.yml").exists():
+        ms_wf = (REPORT_ROOT / ".github" / "workflows" / "agent_opic_mystory.yml").read_text(encoding="utf-8")
+        if "github.event.issue.user.login == 'KIHOKIL'" not in ms_wf:
+            errors.append("agent_opic_mystory.yml missing Owner-Only guard")
+        if "'[MyStory]'" not in ms_wf:
+            errors.append("agent_opic_mystory.yml missing '[MyStory]' trigger guard")
 
     return len(errors) == 0, (
         f"Audited {len(wf_paths)} workflow YAMLs across MyWiki & Report; 0 syntax/interference defects."
@@ -121,6 +130,16 @@ def main():
     if (REPORT_ROOT / "tests" / "test_opic_study_edd.py").exists():
         ok, msg = run_step([sys.executable, "tests/test_opic_study_edd.py"], REPORT_ROOT)
         checks.append(("5. Report OPIc Study EDD (15-TC + 100pt)", ok, msg))
+
+    # 6. Report OPIc v3.0 Upgrade EDD (7-Gate)
+    if (REPORT_ROOT / "tests" / "test_opic_upgrade_edd.py").exists():
+        ok, msg = run_step([sys.executable, "tests/test_opic_upgrade_edd.py"], REPORT_ROOT)
+        checks.append(("6. Report OPIc v3.0 Upgrade EDD (7-Gate)", ok, msg))
+
+    # 7. Report Tech Study EDD (5-Gate)
+    if (REPORT_ROOT / "tests" / "test_tech_study_edd.py").exists():
+        ok, msg = run_step([sys.executable, "tests/test_tech_study_edd.py"], REPORT_ROOT)
+        checks.append(("7. Report Tech Study EDD (5-Gate)", ok, msg))
 
     all_ok = True
     for name, ok, msg in checks:
