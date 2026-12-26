@@ -4,6 +4,10 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-27 08:28] FEAT: Merge Priority-1 Vacation at Home AL (12 Qs ➔ 108 Total Qs) & Expand Dictionary to 180+ Expressions
+  - Upgraded `survey-house-staycation` to **🥇 Priority 1 (`ChatGPT + YT AL`)** with 12 Vacation at Home AL questions (`C1 Home & Neighborhood` · `C2 Vacation at Home` · `C3 Daily & Family Life` · `C4 19th-Floor Fire Alarm False-Alarm★★`), full `strategy_sheet` (4-Combo Core Stories, 10 Power Sentences, 4-Step Practice Strategy), and 0% PII sanitization (`Pangyo` ➔ `a modern tech city near Seoul`).
+  - Expanded `dictionary_data.js` with `homebody`, `Don't get me wrong`, `peace of mind`, `false alarm`, `evacuate`, `malfunction`, etc., verified 7/7 EDD ALL GREEN, and synced `Report` & `MyWiki`.
+
 - [2026-12-27 08:05] FEAT: Merge Priority-1 Cafe AL (12 Qs ➔ 100 Total Qs) & Add Built-in 170+ OPIc Expression Dictionary
   - Upgraded `survey-cafe-cooking` to **🥇 Priority 1 (`ChatGPT + YT AL`)** with 12 Cafe AL questions (`Q1`~`Q10` Alone/Coworkers/Family + 10-Year Friend Reunion Burnout★★ + RolePlay `Q11`~`Q12`, preserving Cooking PPT as `Q13`) ➔ **11 Themes · 100 Expected AL Questions** total.
   - Built `study/opic/my-story/dictionary_data.js` (170 curated AL expressions + YouTube 90 expressions) and added 1-tap click-to-lookup dictionary modal (Korean meanings, 🔊 TTS, live `dictionaryapi.dev` IPA/English lookup, Naver/Daum/Cambridge 1-tap links) in `study/opic/my-story/index.html`.
