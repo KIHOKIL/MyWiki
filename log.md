@@ -4,6 +4,9 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-28 23:20] FEAT: Merge Authentic Travel Master Pack (Domestic 6 + Overseas 6 + Taiwan 5 = 17 AL Qs ➔ 122 Total Qs · 216 Dictionary)
+  - Upgraded `survey-overseas-travel` with the user's authentic 2025-10-20 original stories (Jeju Island, Gangwon-do Lighthouse/Fireworks/King Crab & Sauvignon Blanc★★, Vietnam Beach Resort/Massage, Japan USJ) + recent Taiwan family trip (Jiufen postcard view, Kavalan whisky, Oolong tea, weather adjustment, TSMC/semiconductor reflection, last-day family recharge★★) + full 5-Story Strategy Sheet & 15 new dictionary entries (`216 total`), verified **9/9 EDD ALL GREEN**, and synced `Report` & `MyWiki`.
+
 - [2026-12-28 22:57] FEAT: Add 5 Domestic Travel AL Questions (Jeju · Gangwon Drive · Packing · Busan Fireworks · Lost Car Keys ➔ 116 Total Qs · 201 Dictionary)
   - Expanded `survey-overseas-travel` from 6 to **11 AL questions (Overseas 6 + Domestic 5)** using existing personal stories across Beach/Cafe/Music + YouTube AL expressions, updated strategy sheet, expanded `dictionary_data.js` to **201 expressions**, verified **9/9 EDD ALL GREEN**, and synced `Report` & `MyWiki`.
 
