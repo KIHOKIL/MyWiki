@@ -4,6 +4,9 @@ title: Wiki Log
 
 # Wiki Log
 
+- [2026-12-28 22:57] FEAT: Add 5 Domestic Travel AL Questions (Jeju · Gangwon Drive · Packing · Busan Fireworks · Lost Car Keys ➔ 116 Total Qs · 201 Dictionary)
+  - Expanded `survey-overseas-travel` from 6 to **11 AL questions (Overseas 6 + Domestic 5)** using existing personal stories across Beach/Cafe/Music + YouTube AL expressions, updated strategy sheet, expanded `dictionary_data.js` to **201 expressions**, verified **9/9 EDD ALL GREEN**, and synced `Report` & `MyWiki`.
+
 - [2026-12-27 08:36] FEAT: Merge Priority-1 Overseas & Domestic Travel AL (6 Qs ➔ 111 Total Qs) & Expand Dictionary to 196 Expressions
   - Upgraded `survey-overseas-travel` to **🥇 Priority 1 (`ChatGPT + YT AL`)** with 6 AL questions (Japan USJ Super Nintendo World★, Vietnam Beach Resort & Massage★, Travel Philosophy, Vietnam Taxi Language Barrier★, Domestic Jeju/Gangwon vs Overseas Comparison★, First Overseas Trip Recommendation) + full `strategy_sheet` (IH vs AL philosophy + 3 AL formulas) + 12 new dictionary entries (`196 total`), verified 7/7 EDD ALL GREEN, and pushed both repos.
 

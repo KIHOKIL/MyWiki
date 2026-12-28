@@ -9,8 +9,8 @@ tags:
 sources:
   - "오픽노잼 (1).pptx (134 slides, 1차 IH 대본 정제)"
   - "https://kihokil.github.io/Report/study/opic/my-story/"
-created: 2026-12-27
-updated: 2026-12-27
+created: 2026-12-28
+updated: 2026-12-28
 summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점진적으로 결합해 진화하는 나의 OPIc 스토리북."
 ---
 
@@ -1050,8 +1050,8 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
    - *음악 이론을 억지로 이해하려 애쓰지 말고, 열린 마음으로 편하게 감정을 느껴보는 게 클래식을 즐기는 최고의 방법이에요.*
 
 
-## 🎯 Survey 핵심 해외·국내여행 (Overseas & Domestic Travel — 6대 AL 질문)
-- **테마 뼈대:** 최근 일본 가족여행(USJ 슈퍼닌텐도월드 · 시계처럼 정확한 교통) · 최애 베트남 비치 리조트(느긋한 휴양·야시장·마사지) · 휴양+관광 균형 철학 · 베트남 택시 언어장벽 번역앱 해결 · 국내(제주/강원) vs 해외 비교 · 첫 해외여행 일본 추천.
+## 🎯 Survey 핵심 해외·국내여행 (Overseas 6 + Domestic 5 — 11대 AL 질문)
+- **테마 뼈대:** [해외 6] 일본 가족여행(USJ 슈퍼닌텐도월드) · 베트남 비치 리조트/마사지 · 베트남 택시 언어장벽 번역앱 해결 · 해외 vs 국내 비교 | [국내 5] 최애 제주도(1시간 비행/오션뷰 카페) · 강원도 동해안 드라이브 · 가족 여행 준비/클래식 플리 · 부산 해운대 불꽃놀이★ · 차키 분실 해결★.
 
 ### 🧭 AL 전략 · 핵심 스토리 · 만능 문장 치트시트
 #### 📌 테마 관통 핵심 스토리
@@ -1059,6 +1059,8 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 - **Story 2. 베트남 비치 리조트 휴양★** (`Q2, Q3, Q5`): 여유로운 분위기(laid-back) · 조식 뷔페·수영/카약/스노클링 · 야시장 · 저렴하고 시원한 마사지로 완벽 재충전
 - **Story 3. 베트남 택시 언어장벽 해결★** (`Q4`): 영어 안 통하는 택시 기사님 ➔ 답답함 ➔ 번역앱 + 구글맵으로 정확히 해결 ➔ 디지털 도구 덕분에 언어장벽 극복
 - **Story 4. 국내(제주/강원) vs 해외 비교 철학** (`Q3, Q5`): 편안한 휴식 = 국내(언어/환전 걱정 무) · 새로운 문화/일상 탈출 = 해외 ➔ 기분과 필요에 따라 선택
+- **Story 5. 최애 제주도 & 강원도 드라이브 (국내)★** (`Q7, Q8, Q9`): 언어·환전 걱정 없는 1시간 제주도(오션뷰 디저트 카페) + 주말 강원도 동해안 드라이브
+- **Story 6. 부산 해운대 불꽃놀이 & 차키 분실 (국내)★** (`Q10, Q11`): 해변 테마의 핵심 에피소드 2종을 국내여행 기억/돌발 질문에 100% 교차 재활용!
 #### ✨ 만능 AL 핵심 문장
 - **Everything seemed to run like clockwork.** — *모든 것이 시계처럼 정확하게 돌아가는 것 같았어. (Q1)*
 - **What made it special wasn't just the destination itself, but the quality time with my family.** — *특별했던 이유는 여행지 자체보다 가족과 보낸 소중한 시간이었어. (Q1)*
@@ -1136,17 +1138,79 @@ summary: "1차 IH 달성 대본과 매일 단편 생각·강의 AL 표현을 점
 4. **[AL 마무리 · 정리]** If you ask me which one I prefer, I'd probably choose domestic travel when I just want to relax. But when I feel like [breaking away from my routine] and experiencing something new, overseas travel is definitely more appealing. So, I guess it really [depends on my mood] and what I need at the time.  
    - **
 
-### Q6 첫 해외여행지 추천(일본) (`v2.0 ChatGPT+YT AL` · 오픽노잼 `ChatGPT AL + YT`)
+### Q6 첫 해외여행지 추천(일본) (`v2.1 AL` · 오픽노잼 `ChatGPT AL + YT`)
 > **Q:** If a friend wanted to travel abroad for the first time, what country would you recommend and why?
 - **결합 AL 표현:** `get around (YT)` · `wide variety of experiences` · `great starting point` · `easy to navigate`
-1. **[도입 · 여행지/상황]** If one of my friends asked me to recommend a country for their first overseas trip, I'd definitely say Japan. The biggest reason is that it's very close to Korea, so the flight is relatively short and you don't have to spend too much time getting there.  
+1. **[도입 · 여행지 추천]** If one of my friends asked me to recommend a country for their first overseas trip, I'd definitely say Japan. / The biggest reason is that it's very close to Korea, / so the flight is relatively short and you don't have to spend too much time getting there.  
    - *첫 해외여행지로는 비행시간이 짧고 가까운 일본을 강력 추천해요.*
-2. **[구체적 활동 · 전개]** Another great thing about Japan is its transportation system. Even if you're not familiar with the country, it's pretty easy to [get around] by train or subway. The signs are well organized, and public transportation is generally reliable.  
-   - *표지판이 잘 정리되어 있고 기차·지하철이 믿을 만해서 처음 가도 이곳저곳 이동하기(get around) 아주 편합니다.*
-3. **[인상적 포인트 · 감정]** I would also recommend Japan because it offers such a [wide variety of experiences]. You can explore modern cities like Tokyo or Osaka, visit traditional temples, and enjoy delicious local food. If my friend were traveling with their family, I'd even suggest visiting Universal Studios Japan. It's a fantastic place for both adults and children.  
-   - *도쿄·오사카 같은 현대 도시, 전통 사찰, 맛있는 현지 음식, 가족이라면 USJ까지 경험의 폭(wide variety of experiences)이 넓어요.*
-4. **[AL 마무리 · 정리]** Most importantly, I think Japan is a [great starting point] for someone who hasn't traveled abroad before. It's convenient, relatively [easy to navigate], and offers plenty of things to see and do. I'm pretty sure they'd come back with some wonderful memories and a desire to travel abroad again.  
-   - *해외여행 입문자에게 가장 훌륭한 출발점(great starting point)이라 멋진 추억을 안고 돌아올 거라 확신합니다.*
+2. **[구체적 활동 · 교통/이동]** Another great thing about Japan is its transportation system. / Even if you're not familiar with the country, / it's pretty easy to [get around] by train or subway. / The signs are well organized, and public transportation is generally reliable.  
+   - *표지판이 잘 정리되어 있고 기차·지하철이 믿을 만해서 처음 가도 이곳저곳 이동하기 아주 편합니다.*
+3. **[새로운 에피소드 추가 · 주의점]** Of course, no trip is completely free of minor issues. / Once, I took a taxi and realized I had been [overcharged], / which honestly left a bad taste in my mouth. / But fortunately, I was able to request a refund through the app, / and everything got sorted out.  
+   - *물론 여행하다 보면 소소한 문제가 생기기도 해요. 택시를 탔다가 과다 청구를 당해서(overcharged) 기분이 상하기도 했지만, 다행히 앱을 통해 보상을 신청해 해결할 수 있었죠.*
+4. **[인상적 포인트 · 다양한 경험]** Aside from that, Japan offers such a [wide variety of experiences]. / You can explore modern cities like Tokyo or Osaka, / visit traditional temples, / and enjoy delicious local food. / If my friend were traveling with their family, / I'd even suggest visiting Universal Studios Japan.  
+   - *그런 소소한 일화를 빼면 도쿄·오사카 같은 현대 도시, 전통 사찰, 맛있는 현지 음식 등 경험의 폭이 넓어요.*
+5. **[AL 마무리 · 정리]** Most importantly, I think Japan is a [great starting point] for someone who hasn't traveled abroad before. / It's convenient, relatively [easy to navigate], / and offers plenty of things to see and do. / I'm pretty sure they'd come back with some wonderful memories.  
+   - *해외여행 입문자에게 가장 훌륭한 출발점이라 멋진 추억을 안고 돌아올 거라 확신합니다.*
+
+### 국내·Q7 최애 국내여행지(제주도)★ (`v2.0 AL` · 오픽노잼 `Domestic AL + YT`)
+> **Q:** Tell me about your favorite domestic travel destination in Korea. Why do you like it?
+- **결합 AL 표현:** `breathtaking (YT)` · `On top of that (YT)` · `tropical getaway` · `language barriers` · `spend quality time (YT)`
+1. **[도입 · 핵심 답변]** If I had to pick my favorite domestic travel destination, I'd definitely say Jeju Island. It's only about a one-hour flight from Seoul, so it's super easy to get there with my family.  
+   - *가장 좋아하는 국내여행지는 서울에서 비행기로 1시간이면 갈 수 있는 제주도예요.*
+2. **[구체적 활동 · 디테일]** What I love most about Jeju is its [breathtaking] natural scenery. You can see emerald beaches, dramatic volcanic coastlines, and lush green hills all in one place.  
+   - *에메랄드빛 바다와 화산 해안선, 푸른 오름 같은 숨 막히는 자연 풍경(breathtaking)을 한곳에서 볼 수 있다는 점이 최고입니다.*
+3. **[감정 · 차별화 포인트]** On top of that, there are so many cozy ocean-view cafés and great local restaurants. My wife and kids love trying sweet pastries and cakes at pretty cafés, while I enjoy fresh seafood and a good cup of coffee.  
+   - *게다가(On top of that) 예쁜 오션뷰 카페와 맛집이 많아 아내와 아이들은 디저트를, 저는 신선한 해산물과 커피를 즐겨요.*
+4. **[AL 마무리 · 정리]** Honestly, Jeju feels like a tropical getaway without having to worry about [language barriers] or currency exchange. It's the perfect place to slow down and [spend quality time] with my family.  
+   - *언어 장벽이나 환전 걱정 없이 해외 휴양지(tropical getaway)에 온 기분으로 가족과 소중한 시간을 보낼 수 있는 완벽한 곳입니다.*
+
+### 국내·Q8 최근 국내여행(강원도 드라이브) (`v2.0 AL` · 오픽노잼 `Domestic AL + YT`)
+> **Q:** Tell me about the last domestic trip you took. Where did you go and what did you do?
+- **결합 AL 표현:** `road trip` · `without much hassle` · `scenic coastal drive` · `take a break from sightseeing` · `feel fully recharged (YT)`
+1. **[도입 · 핵심 답변]** The last domestic trip I took was a weekend [road trip] to Gangwon-do with my wife and two sons. Since we didn't have to book flights or plan anything complicated, we simply packed our bags, loaded the car, and headed east [without much hassle].  
+   - *가장 최근 국내여행은 가족과 함께한 강원도 주말 자동차 여행(road trip)이었어요. 복잡한 예약 없이 번거로움 없이(without much hassle) 짐만 실어 동해안으로 떠났습니다.*
+2. **[구체적 활동 · 디테일]** What I really enjoyed was the [scenic coastal drive] along the East Sea. The ocean looked so clear and blue, and just breathing in the cool sea breeze made me feel instantly refreshed.  
+   - *동해안을 따라 달리는 해안 드라이브(scenic coastal drive)와 시원한 바닷바람만으로도 단번에 상쾌해졌어요.*
+3. **[감정 · 차별화 포인트]** We took a relaxing walk along the beach, tried some fresh local seafood, and stopped by a cozy bakery café to [take a break from sightseeing]. My kids loved the cakes, and I got to enjoy a freshly brewed Americano while looking out at the ocean.  
+   - *해변 산책과 신선한 해산물 식사 후 아늑한 베이커리 카페에서 바다를 보며 커피와 케이크로 쉬었습니다.*
+4. **[AL 마무리 · 정리]** We didn't stick to a [tight schedule] at all. It was just a short two-day trip, but coming back home, I felt fully recharged and ready for the week ahead.  
+   - *빡빡한 일정 없이 보낸 짧은 1박 2일이었지만 완벽히 재충전(feel fully recharged)되어 돌아왔어요.*
+
+### 국내·Q9 국내여행 준비·짐 싸기 (`v2.0 AL` · 오픽노잼 `Domestic AL + YT`)
+> **Q:** What do you usually do to prepare for a domestic trip? What do you pack?
+- **결합 AL 표현:** `in advance` · `look up (YT)` · `portable charger` · `without much planning`
+1. **[도입 · 핵심 답변]** Well, when I was younger, I used to go on domestic trips [without much planning]. But now that I travel with my family, I tend to prepare a few things [in advance] so everyone can have a smooth and comfortable trip.  
+   - *어릴 땐 무계획으로 떠났지만 이제는 가족 여행이라 모두가 편하도록 몇 가지를 미리(in advance) 준비해요.*
+2. **[구체적 활동 · 디테일]** First, I book a clean, family-friendly hotel or resort, and I [look up] a couple of good local restaurants and pretty dessert cafés nearby. I don't make a super [tight schedule], though—I just pick two or three main spots.  
+   - *깨끗한 가족 숙소를 예약하고 근처 현지 맛집과 예쁜 디저트 카페 몇 곳을 찾아보지만(look up), 빡빡한 일정은 짜지 않습니다.*
+3. **[감정 · 차별화 포인트]** As for packing, I keep it pretty simple. I pack comfortable casual clothes, toiletries, a [portable charger], and some snacks for the kids in the car.  
+   - *짐은 편한 캐주얼 옷·세면도구·보조배터리(portable charger)·아이들 차 안 간식 정도로 단출하게 챙겨요.*
+4. **[AL 마무리 · 정리]** Oh, and one thing I never forget is downloading a playlist of my favorite classical music for the drive. Good music makes even a long highway drive feel relaxing and enjoyable.  
+   - *그리고 장거리 운전도 즐겁게 만들어 주는 클래식 음악 플레이리스트는 절대 빼놓지 않습니다.*
+
+### 국내·Q10 기억에 남는 국내여행(부산 불꽃놀이)★ (`v2.0 AL` · 오픽노잼 `Domestic AL + YT`)
+> **Q:** Tell me about a memorable domestic trip you had with your family or friends.
+- **결합 AL 표현:** `incredibly relaxing (YT)` · `lit up the night sky` · `absolutely magical` · `Looking back (YT)`
+1. **[도입 · 핵심 답변]** One domestic trip I will never forget was a summer vacation to Haeundae Beach in Busan with my family.  
+   - *결코 잊지 못할 국내여행은 가족과 함께한 부산 해운대 여름휴가였어요.*
+2. **[구체적 활동 · 디테일]** During the day, we walked along the wide sandy beach, took tons of family photos, and enjoyed fresh seafood at a local restaurant. We didn't have to rush anywhere, which made the whole trip incredibly relaxing.  
+   - *낮에는 넓은 모래사장을 걷고 사진을 잔뜩 찍으며 신선한 해산물을 여유롭게(incredibly relaxing) 즐겼습니다.*
+3. **[감정 · 차별화 포인트]** What made the trip truly unforgettable happened in the evening. We were having a barbecue near the beach when a spectacular fireworks show suddenly [lit up the night sky]. The colorful [reflection on the ocean] looked absolutely magical.  
+   - *저녁에 바비큐를 먹던 중 화려한 불꽃놀이가 갑자기 밤하늘을 밝히고 바다에 비친 모습이 마법처럼(absolutely magical) 아름다웠어요.*
+4. **[AL 마무리 · 정리]** My two sons were running around and cheering with excitement. Looking back, I felt like we were at a famous overseas resort, and it reminded me how precious those simple family moments are.  
+   - *돌이켜 보면(Looking back) 두 아들이 환호하던 그 순간이 해외 리조트 못지않은 소중한 가족 추억이 되었습니다.*
+
+### 국내·Q11 국내여행 돌발 문제(차키 분실)★ (`v2.0 AL` · 오픽노잼 `Domestic AL + YT`)
+> **Q:** Have you ever experienced an unexpected problem during a domestic trip? How did you handle it?
+- **결합 AL 표현:** `retrace our steps` · `about to give up` · `It turned out (YT)` · `I was so relieved` · `stay calm`
+1. **[도입 · 핵심 답변]** Oh, yes! I once had a pretty stressful experience during a family trip to Busan. I actually lost my car keys somewhere around Haeundae Beach.  
+   - *부산 가족 여행 중 해운대 근처에서 자동차 키를 잃어버린 아찔한 경험이 있어요.*
+2. **[구체적 활동 · 디테일]** At first, we tried to [retrace our steps] and searched everywhere we had visited, even asking the lifeguards and local police for help. Hours passed, and I started getting really anxious because we had to drive all the way back home.  
+   - *왔던 길을 되짚어 보고(retrace our steps) 안전요원과 경찰에게도 도움을 청했지만 찾지 못해 집에 돌아갈 길이 막막했습니다.*
+3. **[감정 · 차별화 포인트]** I was [about to give up], but something unexpected happened. Later that evening, a seafood restaurant we had visited for lunch called my phone! It [turned out] that I had left my keys on the table, and luckily, I had my phone number written on the keychain.  
+   - *막 포기하려던 찰나(about to give up) 점심에 갔던 해산물 식당에서 전화가 왔는데, 알고 보니(It turned out) 열쇠고리에 적어둔 번호를 보고 연락해 주신 거였어요!*
+4. **[AL 마무리 · 정리]** [I was so relieved] when I finally got them back. That incident taught me to double-check my belongings when traveling and to [stay calm] even when things don't go as planned.  
+   - *정말 안도했고(so relieved), 여행 중 소지품을 꼭 재확인하고 계획대로 안 돼도 침착함을 유지해야 한다는 교훈을 얻었습니다.*
 
 
 ## 🎯 Survey 핵심 카페 & 요리하기 (Cafe 12 AL + Cooking)
